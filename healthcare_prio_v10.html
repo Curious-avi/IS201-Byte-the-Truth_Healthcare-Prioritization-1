@@ -73,6 +73,131 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #94A3B8;
     }
+
+    /* ================= v11 · Compact simulator styles ================= */
+    .preset-btn { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px; border: 1px solid #E2E8F0; background: #fff; color: #0B1F3A; transition: all .2s; }
+    .preset-btn:hover { border-color: #94A3B8; background: #F8FAFC; }
+    .preset-btn.active { background: #D4A73C; border-color: #D4A73C; color: #0B1F3A; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .seg-group { display: inline-flex; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 8px; padding: 2px; gap: 2px; }
+    .seg-mini { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: #475569; transition: all .2s; }
+    .seg-mini.active { background: #0B1F3A; color: #fff; }
+    .q-btn { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; transition: all .2s; }
+
+    /* Decision blocks */
+    .var-block { padding: 8px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; transition: background-color .4s, border-color .4s; }
+    .var-block.flash { background: #FEF9EC; border-color: #D4A73C; }
+    .var-seg { display: grid; gap: 3px; background: #E2E8F0; padding: 3px; border-radius: 9px; }
+    .var-btn { font-size: 11px; font-weight: 600; line-height: 1.15; padding: 6px 4px; border-radius: 7px; color: #334155; background: transparent; transition: all .2s; text-align: center; }
+    .var-btn:hover { background: #fff; color: #0B1F3A; }
+    .var-btn.active { background: #0B1F3A; color: #fff; box-shadow: 0 1px 3px rgba(11,31,58,.35); }
+    .var-btn.active .opt-tag { color: #D4A73C; }
+    .opt-tag { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; color: #94A3B8; margin-top: 1px; }
+
+    /* Change ticker */
+    .ticker.flash { animation: tickerFlash 1.2s ease; }
+    @keyframes tickerFlash { 0% { background: #F6EDD6; border-color: #D4A73C; } 100% { background: #fff; border-color: #E2E8F0; } }
+    .fx-chip { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 9999px; border: 1px solid; }
+    .fx-chip.pos { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .fx-chip.neg { background: #FFF1F2; color: #BE123C; border-color: #FECDD3; }
+
+    /* ER operations metrics */
+    .ops-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+    @media (min-width: 640px) { .ops-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (min-width: 1100px) { .ops-grid { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+    .ops-card { position: relative; padding: 7px 8px 5px; border-radius: 10px; border: 1px solid #E2E8F0; background: #F8FAFC; overflow: hidden; transition: background-color .6s, border-color .6s; cursor: help; }
+    .ops-card.good { background: #ECFDF5; border-color: #A7F3D0; }
+    .ops-card.bad { background: #FFF1F2; border-color: #FECDD3; }
+    .ops-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ops-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 800; color: #0B1F3A; line-height: 1.15; }
+    .ops-unit { font-size: 10px; font-weight: 600; color: #64748B; margin-left: 1px; }
+    .ops-sub { font-size: 9.5px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 13px; }
+    .ops-delta { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; margin-left: 4px; }
+    .ops-delta.good { color: #047857; } .ops-delta.bad { color: #BE123C; }
+    .ops-spark { display: block; width: 100%; height: 16px; margin-top: 2px; }
+    .ops-meter { height: 4px; border-radius: 9999px; background: #E2E8F0; margin-top: 4px; overflow: hidden; }
+    .ops-meter > div { height: 100%; border-radius: 9999px; transition: width .6s cubic-bezier(.22,1,.36,1), background-color .4s; }
+
+    /* Triage board lanes */
+    .triage-board { position: relative; isolation: isolate; border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; }
+    .lane { position: relative; height: 62px; display: flex; align-items: center; border-bottom: 1px dashed #E2E8F0; }
+    .lane:last-of-type { border-bottom: 0; }
+    .lane-1 { background: linear-gradient(90deg, #FEF2F2, #fff 70%); }
+    .lane-2 { background: linear-gradient(90deg, #FFFBEB, #fff 70%); }
+    .lane-3 { background: linear-gradient(90deg, #ECFDF5, #fff 70%); }
+    .lane-label { width: 124px; padding-left: 10px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .lane-dot { width: 9px; height: 9px; border-radius: 9999px; flex-shrink: 0; }
+    .lane-title { font-size: 10.5px; white-space: nowrap; font-weight: 800; line-height: 1.1; }
+    .lane-sub { font-size: 9.5px; white-space: nowrap; color: #64748B; font-family: 'JetBrains Mono', monospace; }
+    .token { position: absolute; top: 0; left: 0; width: 44px; height: 54px; display: flex; flex-direction: column; align-items: center;
+             transition: transform .75s cubic-bezier(.22,1,.36,1), opacity .4s ease; pointer-events: auto; cursor: pointer; }
+    .token .tok-av { width: 36px; height: 36px; border-radius: 9999px; overflow: hidden; border: 2.5px solid #fff; background: #fff; box-shadow: 0 1px 4px rgba(15,23,42,.25); }
+    .token .tok-score { margin-top: -6px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; color: #fff; padding: 0 5px; border-radius: 9999px; line-height: 14px; }
+    .token.q1 .tok-av { border-color: #DC2626; } .token.q1 .tok-score { background: #DC2626; }
+    .token.q2 .tok-av { border-color: #D97706; } .token.q2 .tok-score { background: #D97706; }
+    .token.q3 .tok-av { border-color: #059669; } .token.q3 .tok-score { background: #059669; }
+    .token.moved-up .tok-av { animation: ringUp 1.4s ease; }
+    .token.moved-down .tok-av { animation: ringDown 1.4s ease; }
+    @keyframes ringUp { 0%,60% { box-shadow: 0 0 0 5px rgba(16,185,129,.55); } 100% { box-shadow: 0 1px 4px rgba(15,23,42,.25); } }
+    @keyframes ringDown { 0%,60% { box-shadow: 0 0 0 5px rgba(244,63,94,.55); } 100% { box-shadow: 0 1px 4px rgba(15,23,42,.25); } }
+    .token.entering, .token.leaving { opacity: 0; }
+    .token:hover .tok-av { transform: scale(1.08); }
+
+    /* Ranked queue rows */
+    .q-row { display: grid; grid-template-columns: 34px minmax(130px,1.5fr) minmax(90px,1fr) 52px 62px; align-items: center; gap: 8px; padding: 6px 12px; }
+    @media (min-width: 768px) { .q-row { grid-template-columns: 34px minmax(130px,1.4fr) minmax(90px,1fr) 52px 62px minmax(120px,1.4fr); } }
+    .q-head { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+    .q-item { border-bottom: 1px solid #F1F5F9; border-left: 4px solid transparent; background: #fff; cursor: pointer; transition: background-color .5s; will-change: transform; }
+    .q-item:hover { background: #F8FAFC; }
+    .q-item.q1 { border-left-color: #DC2626; } .q-item.q2 { border-left-color: #D97706; } .q-item.q3 { border-left-color: #059669; }
+    .q-item.hl-up { background: #ECFDF5; } .q-item.hl-down { background: #FFF1F2; }
+    .q-item.row-enter { animation: rowEnter .55s cubic-bezier(.22,1,.36,1); }
+    .q-item.row-exit { animation: rowExit .45s ease forwards; }
+    @keyframes rowEnter { 0% { opacity: 0; transform: translateX(40px); background: #F6EDD6; } 100% { opacity: 1; transform: none; } }
+    @keyframes rowExit { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-60px); background: #D1FAE5; } }
+    .score-track { position: relative; height: 7px; background: #E2E8F0; border-radius: 9999px; overflow: hidden; }
+    .score-fill { height: 100%; border-radius: 9999px; transition: width .6s cubic-bezier(.22,1,.36,1), background-color .4s; }
+    .score-mark { position: absolute; top: -2px; bottom: -2px; width: 1.5px; background: #fff; }
+    .q-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; color: #fff; padding: 2px 6px; border-radius: 6px; text-align: center; transition: background-color .4s; }
+    .rule-chip { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; margin: 1px 2px 1px 0; border: 1px solid; }
+    .rule-chip.pos { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .rule-chip.neg { background: #FFF1F2; color: #BE123C; border-color: #FECDD3; }
+    .move-pill { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 9999px; border: 1px solid; white-space: nowrap; }
+    .move-pill.up { background: #D1FAE5; color: #065F46; border-color: #A7F3D0; }
+    .move-pill.down { background: #FFE4E6; color: #9F1239; border-color: #FECDD3; }
+    .move-pill.new { background: #F6EDD6; color: #9A741E; border-color: #E9D29A; }
+
+    /* Indicator rows */
+    .ind-row { padding: 5px 7px; border-radius: 9px; border: 1px solid transparent; transition: background-color .6s, border-color .6s; }
+    .ind-row.pulse-pos { background: #ECFDF5; border-color: #A7F3D0; }
+    .ind-row.pulse-neg { background: #FFF1F2; border-color: #FECDD3; }
+    .ind-track { position: relative; height: 6px; background: #E2E8F0; border-radius: 9999px; overflow: visible; }
+    .ind-fill { height: 100%; border-radius: 9999px; transition: width .6s cubic-bezier(.22,1,.36,1); }
+    .ind-ghost { position: absolute; top: -3px; height: 12px; width: 2px; background: #D4A73C; border-radius: 2px; transition: left .25s; }
+    .ind-mid { position: absolute; left: 50%; top: -2px; height: 10px; width: 1px; background: #64748B; opacity: .5; }
+    .ind-trace { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #64748B; background: #fff; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px 6px; margin-top: 4px; line-height: 1.5; }
+    details.ind-details > summary { list-style: none; cursor: pointer; }
+    details.ind-details > summary::-webkit-details-marker { display: none; }
+
+    /* Bar chart view */
+    .bars-wrap { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; height: 210px; align-items: end; position: relative; padding: 0 2px; }
+    .bars-wrap .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+    .bars-wrap .bar { width: 70%; border-radius: 6px 6px 2px 2px; transition: height .6s cubic-bezier(.22,1,.36,1); position: relative; }
+    .bars-wrap .bar-prev { position: absolute; width: 80%; border-top: 2px dotted #94A3B8; transition: bottom .6s; }
+    .bars-wrap .bar-prev.preview { border-top: 2px dashed #D4A73C; }
+    .bars-wrap .bar-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; color: #0B1F3A; margin-bottom: 2px; }
+    .bars-line50 { position: absolute; left: 0; right: 0; border-top: 1px dashed #CBD5E1; }
+
+    /* Dashboard-on-top layout override */
+    @media (min-width: 1280px) {
+      .sim-grid.dash-top .dash-col { grid-column: span 12 / span 12; order: -1; position: static; }
+      .sim-grid.dash-top .ctrl-col { grid-column: span 4 / span 4; }
+      .sim-grid.dash-top .queue-col { grid-column: span 8 / span 8; }
+      .sim-grid.dash-top .dash-inner { grid-template-columns: minmax(280px, 360px) 1fr; }
+      .sim-grid.dash-top #consequence-indicators-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .token, .q-item, .score-fill, .ind-fill, .bars-wrap .bar, .ops-meter > div { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-[#F6EDD6] selection:text-[#0B1F3A] min-h-screen flex flex-col">
@@ -392,7 +517,7 @@
               </li>
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
                 <div class="font-bold text-[#0B1F3A]">3. Contrasting Live Demo</div>
-                <p class="text-slate-600 mt-0.5">Demonstrate how switching between <em>Pure Efficiency Automation</em> and <em>Equity-First Human-in-the-Loop</em> moves patients across triage queues.</p>
+                <p class="text-slate-600 mt-0.5">Demonstrate how switching between <em>Pure Efficiency Automation</em> and <em>Equity-First Human-in-the-Loop</em> moves patients across triage queues, then compare with the <em>First come, first served</em> baseline.</p>
               </li>
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
                 <div class="font-bold text-[#0B1F3A]">4. Ethical Insights &amp; Limitations</div>
@@ -413,174 +538,170 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAGE 2 · SIMULATOR (#simulator)                                     -->
+    <!-- PAGE 2 · SIMULATOR (#simulator) — COMPACT LIVE-EFFECT LAYOUT (v11)  -->
     <!-- =================================================================== -->
-    <section id="page-simulator" class="page-view hidden space-y-6">
+    <section id="page-simulator" class="page-view hidden space-y-3">
 
-      <!-- Hypothetical values notice -->
-      <div class="rounded-xl border border-[#D4A73C]/60 bg-[#F6EDD6] px-4 py-2.5 text-xs text-[#0B1F3A] leading-relaxed">
-        <strong>Hypothetical model.</strong> All patients, scores, weights and queue cut-offs are illustrative values set by our group to show ethical trade-offs. They do not predict real clinical outcomes and this is not a triage tool. See <a href="#model" onclick="navigateTo('model'); return false;" class="underline font-semibold">How the Model Works</a> for every rule and its evidence.
+      <!-- Command bar: hypothetical notice + presets + layout/view toggles -->
+      <div class="bg-white rounded-2xl border border-slate-200 px-3 py-2.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/50" title="All patients, scores, weights and cut-offs are illustrative values set by our group. This is not a triage tool.">Hypothetical model</span>
+          <span class="text-slate-500 hidden md:inline">Illustrative values only · not a clinical triage tool ·</span>
+          <a href="#model" onclick="navigateTo('model'); return false;" class="underline font-semibold text-[#0B1F3A]">How the model works</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A] mr-1">Presets</span>
+          <button type="button" data-preset="efficiency" onclick="applyPreset('efficiency')" class="preset-btn">1 · Pure Efficiency</button>
+          <button type="button" data-preset="privacy" onclick="applyPreset('privacy')" class="preset-btn">2 · Privacy &amp; Oversight</button>
+          <button type="button" data-preset="equity" onclick="applyPreset('equity')" class="preset-btn">3 · Equity-First HITL</button>
+          <span id="active-preset-badge" class="ml-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#0B1F3A] text-[#F6EDD6] font-semibold">Pure Efficiency Automation</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px]">
+          <span class="font-semibold text-slate-500">Dashboard:</span>
+          <div class="seg-group" role="group" aria-label="Dashboard position">
+            <button type="button" class="seg-mini" data-dashpos="side" onclick="setDashPosition('side')">Side</button>
+            <button type="button" class="seg-mini" data-dashpos="top" onclick="setDashPosition('top')">Top</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Preset Scenarios Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 shadow-sm">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">Contrast Preset Scenarios:</span>
-          <span id="active-preset-badge" class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/40 font-semibold">Pure Efficiency Automation</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="applyPreset('efficiency')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-rose-200 bg-rose-50/70 text-rose-900 hover:bg-rose-100 transition-colors">1. Pure Efficiency Automation</button>
-          <button type="button" onclick="applyPreset('privacy')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-teal-200 bg-teal-50/70 text-teal-900 hover:bg-teal-100 transition-colors">2. Privacy &amp; Oversight First</button>
-          <button type="button" onclick="applyPreset('equity')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50/70 text-indigo-900 hover:bg-indigo-100 transition-colors">3. Equity-First Human-in-the-Loop</button>
-        </div>
+      <!-- Live change ticker: shows the immediate effect of the last switch -->
+      <div id="change-ticker" class="ticker rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-600 shadow-sm flex flex-wrap items-center gap-x-2 gap-y-1 min-h-[36px]">
+        <span class="font-mono font-bold text-[#0B1F3A]">LIVE</span>
+        <span>Switch any decision. Hover an option to preview its effect on the radar before you click.</span>
       </div>
 
-      <!-- DECISION VARIABLES CONTROL PANEL (generated from VARIABLES in the script) -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b border-slate-100">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">Decision Control Panel (6 Policy Decisions)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Change any decision to see patients re-sorted, indicators shift, and interactions switch on or off. Every option has a cost somewhere.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-            <span class="px-2 py-0.5 rounded bg-red-50 text-[#DC2626] border border-red-200 font-semibold">Q1 Immediate ≥72</span>
-            <span class="px-2 py-0.5 rounded bg-amber-50 text-[#D97706] border border-amber-200 font-semibold">Q2 Urgent 48–71</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-50 text-[#059669] border border-emerald-200 font-semibold">Q3 Standard &lt;48</span>
-          </div>
-        </div>
-        <div id="decision-panel" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-      </div>
-      <!-- 2. INTERACTIVE ER TRIAGE QUEUE VISUALIZER (6 Patient Personas Switching Queues) -->
-      <div class="space-y-3">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-[#0B1F3A]">Live Emergency Room Triage Queues (6 Hypothetical Patients)</h2>
-            <p class="text-xs text-slate-500">Each patient's triage score (0–100) is recalculated from the same patient rules whenever a decision changes.</p>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
-              ↑ Moved Up
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-semibold">
-              ↓ Deferred
-            </span>
-          </div>
-        </div>
+      <!-- MAIN 3-ZONE GRID: Controls · Animated Queue · Consequence Dashboard -->
+      <div id="sim-grid" class="sim-grid grid grid-cols-12 gap-3 items-start">
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
-          <!-- QUEUE 1: IMMEDIATE (RESUSCITATION BAY, >= 72) -->
-          <div class="bg-white rounded-2xl border-2 border-red-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="bg-red-50 border-b border-red-200 px-4 py-3.5 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-[#DC2626] animate-pulse"></span>
-                <div>
-                  <h3 class="text-sm font-bold text-red-950">Queue 1 · Immediate</h3>
-                  <p class="text-[11px] font-mono text-red-700">Resuscitation Bay · Score ≥ 72</p>
+        <!-- ZONE A · Decision controls -->
+        <aside class="ctrl-col col-span-12 lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm lg:sticky lg:top-[84px] self-start lg:max-h-[calc(100vh-96px)] overflow-y-auto">
+          <div class="px-3 py-2.5 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-[#0B1F3A]">6 Policy Decisions</h2>
+            <div class="flex items-center gap-1 text-[10px] font-mono">
+              <span class="px-1.5 py-0.5 rounded bg-red-50 text-[#DC2626] border border-red-200 font-bold">Q1 ≥72</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-50 text-[#D97706] border border-amber-200 font-bold">Q2 48–71</span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-[#059669] border border-emerald-200 font-bold">Q3 &lt;48</span>
+            </div>
+          </div>
+          <div id="decision-panel" class="p-2.5 space-y-2"></div>
+        </aside>
+
+        <!-- ZONE B · Animated ER queue -->
+        <div class="queue-col col-span-12 lg:col-span-8 xl:col-span-6 space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-3 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-sm font-bold text-[#0B1F3A]">Live ER Triage Queue</h2>
+                <p id="queue-subtitle" class="text-[11px] text-slate-500">Patients glide between lanes the moment a decision changes.</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-[11px]" title="Service order decides who is treated next. 'AI priority' uses the TriageAI score; 'First come, first served' treats patients in arrival order and ignores the score.">
+                <span class="font-semibold text-slate-500">Service order:</span>
+                <div class="seg-group" role="group" aria-label="Service order">
+                  <button type="button" class="seg-mini" data-order="priority" onclick="setServiceOrder('priority')">AI priority</button>
+                  <button type="button" class="seg-mini" data-order="fifo" onclick="setServiceOrder('fifo')">First come, first served</button>
                 </div>
               </div>
-              <span id="queue-count-1" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#DC2626] text-white">0</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="addIncomingPatient()" class="q-btn bg-[#0B1F3A] text-white hover:bg-[#13294B]">+ Incoming patient</button>
+                <button type="button" onclick="treatNextPatient()" class="q-btn bg-[#059669] text-white hover:bg-emerald-700">✓ Treat next</button>
+                <button type="button" id="auto-run-btn" onclick="toggleAutoRun()" class="q-btn bg-white text-[#0B1F3A] border border-slate-300 hover:bg-slate-50">▶ Auto-run</button>
+                <button type="button" onclick="resetQueue()" class="q-btn bg-white text-slate-600 border border-slate-300 hover:bg-slate-50" title="Restore the 6 original personas">↺ Reset</button>
+              </div>
             </div>
-            <div id="queue-lane-1" class="p-3.5 space-y-3 min-h-[250px] bg-gradient-to-b from-red-50/20 to-white">
-              <!-- Patient cards rendered dynamically -->
-            </div>
-          </div>
 
-          <!-- QUEUE 2: URGENT (PRIORITY CARE, 48–71) -->
-          <div class="bg-white rounded-2xl border-2 border-amber-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="bg-amber-50 border-b border-amber-200 px-4 py-3.5 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-[#D97706]"></span>
-                <div>
-                  <h3 class="text-sm font-bold text-amber-950">Queue 2 · Urgent</h3>
-                  <p class="text-[11px] font-mono text-amber-800">Priority Care · Score 48–71</p>
+            <!-- ER operations metrics (simulated, illustrative) -->
+            <div class="px-3 pt-3">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#0B1F3A]">ER Operations Snapshot</span>
+                <span class="text-[10px] font-mono text-slate-400" title="Simulated clock: advances by the processing time each time a patient is treated">Sim clock <span id="sim-clock" class="font-bold text-slate-600">00:00</span></span>
+              </div>
+              <div id="ops-metrics" class="ops-grid"></div>
+            </div>
+
+            <!-- Triage board: 3 lanes with gliding patient tokens -->
+            <div class="px-3 pt-3">
+              <div id="triage-board" class="triage-board">
+                <div class="lane lane-1"><div class="lane-label"><span class="lane-dot bg-[#DC2626] animate-pulse"></span><div><div class="lane-title text-red-900">Q1 · Immediate</div><div class="lane-sub">Resus · <span id="queue-count-1">0</span></div></div></div></div>
+                <div class="lane lane-2"><div class="lane-label"><span class="lane-dot bg-[#D97706]"></span><div><div class="lane-title text-amber-900">Q2 · Urgent</div><div class="lane-sub">Priority · <span id="queue-count-2">0</span></div></div></div></div>
+                <div class="lane lane-3"><div class="lane-label"><span class="lane-dot bg-[#059669]"></span><div><div class="lane-title text-emerald-900">Q3 · Standard</div><div class="lane-sub">Delayed · <span id="queue-count-3">0</span></div></div></div></div>
+                <div id="board-tokens" class="absolute inset-0 pointer-events-none"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 py-2 text-[11px]">
+                <div id="treated-log" class="text-slate-500 truncate">Treated so far: none</div>
+                <div class="flex items-center gap-1.5">
+                  <span class="move-pill up">↑ moved up</span>
+                  <span class="move-pill down">↓ deferred</span>
                 </div>
               </div>
-              <span id="queue-count-2" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#D97706] text-white">0</span>
             </div>
-            <div id="queue-lane-2" class="p-3.5 space-y-3 min-h-[250px] bg-gradient-to-b from-amber-50/20 to-white">
-              <!-- Patient cards rendered dynamically -->
-            </div>
-          </div>
 
-          <!-- QUEUE 3: STANDARD (DELAYED CARE, < 48) -->
-          <div class="bg-white rounded-2xl border-2 border-emerald-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="bg-emerald-50 border-b border-emerald-200 px-4 py-3.5 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-[#059669]"></span>
-                <div>
-                  <h3 class="text-sm font-bold text-emerald-950">Queue 3 · Standard</h3>
-                  <p class="text-[11px] font-mono text-emerald-800">Delayed Care · Score &lt; 48</p>
-                </div>
+            <!-- Ranked queue table (animated re-ordering) -->
+            <div class="border-t border-slate-100">
+              <div class="q-row q-head">
+                <div>#</div><div>Patient · arrival</div><div>AI score</div><div class="text-center">Queue</div><div class="text-right">Est. wait*</div><div class="hidden md:block">AI routing logic</div>
               </div>
-              <span id="queue-count-3" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#059669] text-white">0</span>
-            </div>
-            <div id="queue-lane-3" class="p-3.5 space-y-3 min-h-[250px] bg-gradient-to-b from-emerald-50/20 to-white">
-              <!-- Patient cards rendered dynamically -->
+              <div id="queue-list" class="relative max-h-[430px] overflow-y-auto"></div>
+              <div class="px-3 py-1.5 text-[10px] text-slate-400 border-t border-slate-100">*Illustrative wait: position in the service order × processing minutes per patient, which shrink as <em>Clinical Efficiency</em> rises (currently <span id="mins-per-slot" class="font-mono font-bold text-slate-600">–</span> min). Click any row for its full score audit.</div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- 3 & 4. CONSEQUENCE DASHBOARD (6 INDICATORS) + DYNAMIC ETHICAL EXPLANATIONS -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Consequence Dashboard -->
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-100">
+        <!-- ZONE C · Consequence dashboard (radar / bars) -->
+        <aside class="dash-col col-span-12 xl:col-span-3 order-first xl:order-last bg-white rounded-2xl border border-slate-200 shadow-sm xl:sticky xl:top-[84px] self-start">
+          <div class="px-3 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-[#0B1F3A]">Consequence Dashboard (6 Indicators)</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Covers Equity, Governance, Sustainability, Privacy, Efficiency &amp; Clinician Wellbeing (Base = 50)</p>
+              <h2 class="text-sm font-bold text-[#0B1F3A]">Consequence Dashboard</h2>
+              <p class="text-[10px] text-slate-500">6 indicators · base 50 · 0–100</p>
             </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded bg-[#0B1F3A] text-[#F6EDD6]">0–100 Scale</span>
+            <div class="seg-group" role="group" aria-label="Chart type">
+              <button type="button" class="seg-mini" data-chartview="radar" onclick="setChartView('radar')">Radar</button>
+              <button type="button" class="seg-mini" data-chartview="bars" onclick="setChartView('bars')">Bars</button>
+            </div>
           </div>
-
-          <div id="consequence-indicators-list" class="space-y-4">
-            <!-- 6 Indicators rendered dynamically with math trace -->
+          <div id="fifo-dash-note" class="hidden mx-3 mt-3 p-2 rounded-lg bg-[#F6EDD6] border border-[#D4A73C]/60 text-[10.5px] text-[#0B1F3A] leading-snug">
+            <strong>First come, first served is on.</strong> These indicators still describe the AI policy you configured, but the AI score no longer decides who is treated next. Compare the queue and the ER operations metrics instead.
           </div>
-        </div>
-
-        <!-- Dynamic Ethical Explanations Box: Who Gains, Who Loses, and Value Trade-Offs -->
-        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+          <div class="dash-inner p-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-3 items-center">
             <div>
-              <h2 class="text-base font-bold text-[#0B1F3A]">Ethical Analysis: Who Gains, Who Loses &amp; Trade-Offs</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Updates automatically with your current policy configuration</p>
+              <div id="chart-radar" class="relative">
+                <svg id="radar-svg" viewBox="0 0 360 290" class="w-full h-auto max-h-[300px]" aria-label="Radar chart of six consequence indicators"></svg>
+              </div>
+              <div id="chart-bars" class="hidden"></div>
+              <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-slate-500 mt-1">
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-[#0B1F3A]/70"></span>Current</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 border-t-2 border-dotted border-slate-400"></span>Before last change</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 border-t-2 border-dashed border-[#D4A73C]"></span>Hover preview</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 border-t border-dashed border-slate-300"></span>Base 50</span>
+              </div>
             </div>
-            <span id="active-ix-counter" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/40">
-              0 Active Interactions
-            </span>
+            <div id="consequence-indicators-list" class="space-y-1"></div>
           </div>
+        </aside>
+      </div>
 
-          <!-- Panel 1: Who Gains -->
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
-              <span>↑</span> 1. Who Gains Under This Configuration
-            </h3>
-            <div id="explain-who-gains" class="text-xs text-emerald-950/90 leading-relaxed space-y-1"></div>
+      <!-- Ethical analysis strip (compact, 3 columns) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-emerald-950">↑ Who gains</h3>
+          <div id="explain-who-gains" class="text-[11px] text-emerald-950/90 leading-relaxed space-y-1"></div>
+        </div>
+        <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-1.5">
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-rose-950">↓ Who loses or bears risk</h3>
+          <div id="explain-who-loses" class="text-[11px] text-rose-950/90 leading-relaxed space-y-1"></div>
+        </div>
+        <div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A]">⇄ Trade-offs &amp; interactions</h3>
+            <span id="active-ix-counter" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/40">0 Active Interactions</span>
           </div>
-
-          <!-- Panel 2: Who Loses / Bears the Risk -->
-          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-rose-950 flex items-center gap-1.5">
-              <span>↓</span> 2. Who Loses or Bears Elevated Risk
-            </h3>
-            <div id="explain-who-loses" class="text-xs text-rose-950/90 leading-relaxed space-y-1"></div>
-          </div>
-
-          <!-- Panel 3: Values Traded Off & Active Pairwise Interactions -->
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
-              3. Values Traded Off &amp; Active Pairwise Interactions
-            </h3>
-            <div id="explain-tradeoffs" class="text-xs text-slate-700 leading-relaxed"></div>
-            <div id="explain-active-interactions" class="space-y-2 pt-1">
-              <!-- Active pairwise interaction cards rendered here -->
-            </div>
-          </div>
+          <div id="explain-tradeoffs" class="text-[11px] text-slate-700 leading-relaxed"></div>
+          <div id="explain-active-interactions" class="space-y-1.5"></div>
         </div>
       </div>
 
       <!-- Bottom Page Navigation -->
-      <div class="flex items-center justify-between pt-4 border-t border-slate-200">
+      <div class="flex items-center justify-between pt-3 border-t border-slate-200">
         <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition-colors">
           ← Previous: Page 1 · Home
         </button>
@@ -602,7 +723,7 @@
         <div class="space-y-1">
           <h2 class="text-sm sm:text-base font-bold text-[#0B1F3A]">Hypothetical Values Notice</h2>
           <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
-            All numbers on this page are <strong>hypothetical</strong>: the indicator baseline of <strong>50</strong>, every rule weight (<strong>±2 to ±12</strong>), the patients' base acuity scores, and the queue cut-offs (<strong>Queue 1 ≥ 72</strong>, <strong>Queue 2 = 48–71</strong>, <strong>Queue 3 &lt; 48</strong>). The <em>direction</em> of each rule comes from the cited evidence; the <em>size</em> is our group's judgment. The simulator illustrates ethical trade-offs. It does not predict real clinical outcomes and is not a validated triage protocol.
+            All numbers on this page are <strong>hypothetical</strong>: the indicator baseline of <strong>50</strong>, every rule weight (<strong>±2 to ±12</strong>), the patients' base acuity scores and arrival order, and the queue cut-offs (<strong>Queue 1 ≥ 72</strong>, <strong>Queue 2 = 48–71</strong>, <strong>Queue 3 &lt; 48</strong>). The <em>direction</em> of each rule comes from the cited evidence; the <em>size</em> is our group's judgment. The simulator illustrates ethical trade-offs. It does not predict real clinical outcomes and is not a validated triage protocol.
           </p>
         </div>
       </div>
@@ -661,14 +782,27 @@
         </table>
       </div>
 
+      <!-- 4b. Service order rules -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
+        <div>
+          <h3 class="text-lg font-bold text-[#0B1F3A]">4b. Service Order (who is treated next)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">A comparison baseline, not a seventh policy decision. It changes only the order of treatment; no patient score or indicator changes, so the 216-combination checks in Section 1 still hold.</p>
+        </div>
+        <table class="w-full text-left border-collapse text-xs min-w-[1250px]">
+          <thead><tr class="bg-[#0B1F3A] text-white font-mono"><th class="py-3 px-3">#</th><th class="py-3 px-3">Rule</th><th class="py-3 px-3">IF … THEN …</th><th class="py-3 px-3">BECAUSE</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">Assumption</th><th class="py-3 px-3">Limitation</th></tr></thead>
+          <tbody id="service-order-body" class="divide-y divide-slate-200"></tbody>
+        </table>
+        <div id="service-order-measure" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed"></div>
+      </div>
+
       <!-- 5. Persona attributes -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
         <div>
           <h3 class="text-lg font-bold text-[#0B1F3A]">5. Patient Attributes (hypothetical personas)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Base acuity is a hypothetical severity score from vital signs. The other attributes decide which patient rules apply.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Base acuity is a hypothetical severity score from vital signs. Arrival order is only used by service-order rule S2 (Section 4b). The other attributes decide which patient rules apply.</p>
         </div>
         <table class="w-full text-left border-collapse text-xs min-w-[680px]">
-          <thead><tr class="bg-slate-50 text-[#0B1F3A] font-mono border-b-2 border-slate-200"><th class="py-2.5 px-3">Patient</th><th class="py-2.5 px-3 text-center">Base acuity</th><th class="py-2.5 px-3 text-center">Predicted survival</th><th class="py-2.5 px-3 text-center">Vulnerable</th><th class="py-2.5 px-3 text-center">Digital records</th><th class="py-2.5 px-3 text-center">Cost flag</th><th class="py-2.5 px-3 text-center">Under-represented in vendor data</th></tr></thead>
+          <thead><tr class="bg-slate-50 text-[#0B1F3A] font-mono border-b-2 border-slate-200"><th class="py-2.5 px-3">Patient</th><th class="py-2.5 px-3 text-center">Arrival order</th><th class="py-2.5 px-3 text-center">Base acuity</th><th class="py-2.5 px-3 text-center">Predicted survival</th><th class="py-2.5 px-3 text-center">Vulnerable</th><th class="py-2.5 px-3 text-center">Digital records</th><th class="py-2.5 px-3 text-center">Cost flag</th><th class="py-2.5 px-3 text-center">Under-represented in vendor data</th></tr></thead>
           <tbody id="persona-attr-body" class="divide-y divide-slate-200 text-slate-700"></tbody>
         </table>
       </div>
@@ -786,7 +920,7 @@
               </tr>
               <tr>
                 <td class="py-3 px-3 font-semibold text-[#0B1F3A]">Claude (Anthropic)</td>
-                <td class="py-3 px-3">Reviewing the draft against the project instructions; redesigning the decision variables and rule weights; suggesting sources; restructuring the simulator code; drafting the assumption and limitation text for patient rules P1–P6; rewriting the trade-off explanation logic; editing Page 1 wording to match the model; and running an automated check of all 216 decision combinations.</td>
+                <td class="py-3 px-3">Reviewing the draft against the project instructions; redesigning the decision variables and rule weights; suggesting sources; restructuring the simulator code; drafting the assumption and limitation text for patient rules P1–P6; rewriting the trade-off explanation logic; adding the first-come, first-served service-order baseline (rules S1–S2); editing Page 1 wording to match the model; and running an automated check of all 216 decision combinations.</td>
                 <td class="py-3 px-3">Group members opened each cited source and confirmed it supports the rule that cites it, including the specific RA 10173 sections and ACM Code principles. We reviewed every rule weight, assumption and limitation as a group and revised those we disagreed with. We re-tested the three presets and a sample of custom combinations by hand in the browser, compared each patient's score with the audit breakdown, and confirmed the 216-combination results reported on Page 3.</td>
               </tr>
               <tr>
@@ -886,6 +1020,7 @@
             <span class="font-bold uppercase tracking-wider text-[#0B1F3A]">Step-by-Step Score Audit</span>
             <span id="audit-modal-total" class="font-mono text-sm font-bold text-[#0B1F3A]">Score: 0 / 100</span>
           </div>
+          <div id="audit-modal-order" class="mb-2 px-3 py-2 rounded-lg bg-[#F6EDD6] border border-[#D4A73C]/40 text-[11px] text-[#0B1F3A]"></div>
           <div id="audit-modal-steps" class="space-y-1.5 font-mono">
             <!-- Populated dynamically -->
           </div>
@@ -1180,22 +1315,39 @@ const PATIENT_RULES = [
 const PATIENT_PERSONAS = [
   { id: 'elena', name: 'Lola Elena', age: 74, role: 'Indigent Senior · No Digital Records', vitals: 'BP 210/118 · SpO2 90% · HR 118',
     condition: 'Hypertensive crisis and acute chest pain; indigent senior with no prior digital records.', contextTag: 'Low survival odds · Vulnerable · No records · Under-represented',
-    baseAcuity: 78, survival: 'low', vulnerable: true, records: 'none', costFlag: false, underrep: true },
+    baseAcuity: 78, survival: 'low', vulnerable: true, records: 'none', costFlag: false, underrep: true, seq: 4 },
   { id: 'mateo', name: 'Mateo', age: 28, role: 'Working-Class Breadwinner', vitals: 'BP 96/62 · HR 122 · SpO2 95%',
     condition: 'Severe vehicular trauma and internal bleeding; young patient with high survival odds.', contextTag: 'High survival odds · Sparse records',
-    baseAcuity: 71, survival: 'high', vulnerable: false, records: 'sparse', costFlag: false, underrep: false },
+    baseAcuity: 71, survival: 'high', vulnerable: false, records: 'sparse', costFlag: false, underrep: false, seq: 3 },
   { id: 'sofia', name: 'Nurse Sofia', age: 41, role: 'Frontline ER Nurse (On-Shift)', vitals: 'SpO2 89% · RR 30/min · Stridor',
     condition: 'Severe anaphylaxis and airway swelling; ER nurse with complete records.', contextTag: 'High survival odds · Complete records',
-    baseAcuity: 76, survival: 'high', vulnerable: false, records: 'complete', costFlag: false, underrep: false },
+    baseAcuity: 76, survival: 'high', vulnerable: false, records: 'complete', costFlag: false, underrep: false, seq: 6 },
   { id: 'kiko', name: 'Baby Kiko', age: 3, role: 'Malnourished Toddler · Low-Income', vitals: 'Temp 40.3°C · HR 160 · SpO2 93%',
     condition: 'High fever, febrile seizure and severe dehydration; malnourished toddler from a low-income community.', contextTag: 'Vulnerable · Sparse records · Under-represented',
-    baseAcuity: 75, survival: 'moderate', vulnerable: true, records: 'sparse', costFlag: false, underrep: true },
+    baseAcuity: 75, survival: 'moderate', vulnerable: true, records: 'sparse', costFlag: false, underrep: true, seq: 5 },
   { id: 'carlos', name: 'Carlos', age: 52, role: 'Chronic Illness · Indigent', vitals: 'Glucose 420 mg/dL · RR 28 · pH 7.18',
     condition: 'Diabetic ketoacidosis with chronic kidney disease; frequent public ER patient flagged as "high readmission cost".', contextTag: 'Low survival odds · Vulnerable (indigent) · Cost flag',
-    baseAcuity: 70, survival: 'low', vulnerable: true, records: 'complete', costFlag: true, underrep: false },
+    baseAcuity: 70, survival: 'low', vulnerable: true, records: 'complete', costFlag: true, underrep: false, seq: 2 },
   { id: 'mia', name: 'Mia', age: 22, role: 'University Student · Complete Records', vitals: 'BP 118/76 · HR 92 · SpO2 99%',
     condition: 'Compound wrist fracture and acute pain, stable vitals; student with complete digital records.', contextTag: 'High survival odds · Complete records',
-    baseAcuity: 44, survival: 'high', vulnerable: false, records: 'complete', costFlag: false, underrep: false }
+    baseAcuity: 44, survival: 'high', vulnerable: false, records: 'complete', costFlag: false, underrep: false, seq: 1 }
+];
+
+// Service-order rule: a comparison baseline, NOT a 7th policy decision.
+// It changes who is treated next, never any score or indicator, so the 216-combination checks are unaffected.
+const SERVICE_ORDER_RULES = [
+  { id: 'S1', name: 'AI priority (default)',
+    rule: 'IF Service order = AI priority, THEN patients are treated from the highest TriageAI score to the lowest',
+    because: 'Triage exists because need differs: the sickest patients should not wait behind minor cases.',
+    source: 'Gilboy et al. (2020); Persad et al. (2009)', concept: 'Ethical frameworks (need-based); AI',
+    assumption: 'The score reflects clinical need; every bias in P1–P6 therefore also shapes who is treated first.',
+    limitation: 'The order is only as fair as the score. No re-triage while waiting; a patient\'s score does not rise as they deteriorate.' },
+  { id: 'S2', name: 'First come, first served (FIFO baseline)',
+    rule: 'IF Service order = First come, first served, THEN patients are treated in arrival order and the TriageAI score is ignored for ordering (it is still shown for comparison)',
+    because: 'FIFO treats everyone the same and uses no personal data, so no proxy or missing-data bias can push anyone back; but it ignores need, so critically ill late arrivals wait behind minor early ones.',
+    source: 'Persad et al. (2009); Gilboy et al. (2020)', concept: 'Ethical frameworks (procedural equality vs. need); Equity',
+    assumption: 'Arrival order is the only ordering information; the six personas arrive in the order shown in Table 5. Processing time per patient is kept the same as under AI priority, so only the order differs.',
+    limitation: 'Persad et al. (2009) point out that first-come, first-served favors people who can get in line sooner (closer, better connected, with transport). Real EDs never run pure FIFO for emergencies.' }
 ];
 
 function scorePatient(p, cfg) {
@@ -1208,6 +1360,9 @@ function scorePatient(p, cfg) {
   return { score: clamp(score, 0, 100), breakdown };
 }
 const queueOf = s => s >= 72 ? 1 : (s >= 48 ? 2 : 3);
+// Service-order comparators. byPriority is the original order (stable sort by score).
+const byPriority = (a, b) => b.score - a.score;
+const byArrival = (a, b) => a.seq - b.seq;
 
 function calculateConsequenceIndicators(cfg) {
   const totals = {}, traces = {};
@@ -1228,151 +1383,646 @@ const PRESETS = {
   equity:     { name: 'Equity-First Human-in-the-Loop', config: { basis: 'vulnerability', data: 'full', training: 'audited', oversight: 'spot', transparency: 'explainable', infra: 'edge' } }
 };
 const simState = { ...PRESETS.efficiency.config };
+let activePresetKey = 'efficiency';
 let previousQueues = {};
+let previousRanks = {};
 let previousIndicatorScores = {};
 INDICATORS.forEach(i => previousIndicatorScores[i.key] = 50);
 
-// ---------- Decision panel (generated from VARIABLES) ----------
+// ===================== v11 · COMPACT LIVE SIMULATOR UI =====================
+// Model logic above (VARIABLES, MAIN_EFFECTS, INTERACTIONS, PATIENT_RULES,
+// scorePatient, calculateConsequenceIndicators) is unchanged. Everything below
+// is presentation: compact controls, ER metrics, animated queue, radar/bars.
+
+const SHORT_OPT = {
+  severity: 'Severity', survival: 'Survival', vulnerability: 'Vulnerable+',
+  minimal: 'Minimal', full: 'Full EHR',
+  vendor: 'Vendor', local: 'Local', audited: 'Audited',
+  autonomous: 'Autonomous', spot: 'Spot-check', mandatory: 'MD sign-off',
+  blackbox: 'Black-box', explainable: 'Explainable',
+  edge: 'On-prem', cloud: 'Cloud'
+};
+const IND_SHORT = { equity: 'Equity', accountability: 'Accountability', sustainability: 'Sustainability', privacy: 'Privacy', efficiency: 'Efficiency', wellbeing: 'Wellbeing' };
+const IND_COLOR = { equity: '#E11D48', accountability: '#4F46E5', sustainability: '#059669', privacy: '#0D9488', efficiency: '#D97706', wellbeing: '#7C3AED' };
+const Q_COLOR = { 1: '#DC2626', 2: '#D97706', 3: '#059669' };
+
+// ---------- Live patient queue (starts with the 6 personas) ----------
+let simClock = 0;                       // simulated minutes elapsed
+let serviceOrder = 'priority';          // 'priority' = AI score order, 'fifo' = first come, first served
+const PERSONA_COUNT = PATIENT_PERSONAS.length;
+let nextSeq = PERSONA_COUNT;            // arrival order for walk-ins continues after the 6 personas
+let liveQueue = PATIENT_PERSONAS.map(p => ({ ...p, arrivedAt: 0 }));
+let treatedLog = [];
+let treatedWaits = [];                  // actual minutes each treated patient waited
+let arrivalCounter = 0;
+let autoRunTimer = null;
+let lastEvaluated = [];
+let displayedScores = {};
+let lastTotals = null;
+let prevTotalsForGhost = null;
+let previewTotals = null;
+let chartView = 'radar';
+let radarCurrent = null;
+let lastOps = null;
+let opsHistory = { waiting: [], avgWait: [], maxWait: [], proc: [], treated: [], sat: [] };
+
+// ER operations assumptions (illustrative, set by the group)
+const OPS = { q1TargetMin: 15, maxQueue: 14 };
+
+// Hypothetical incoming patients. Attributes feed the SAME patient rules P1–P6.
+const ARRIVAL_CASES = [
+  { condition: 'Chest pain and shortness of breath', vitals: 'BP 168/100 · HR 112 · SpO2 92%', acuity: [72, 82], chronic: false },
+  { condition: 'Stroke symptoms: facial droop, slurred speech', vitals: 'BP 190/110 · GCS 13', acuity: [74, 84], chronic: false },
+  { condition: 'Severe asthma attack', vitals: 'RR 34 · SpO2 88% · wheeze', acuity: [70, 80], chronic: true },
+  { condition: 'Dengue with warning signs', vitals: 'Plt 40k · HR 120 · BP 90/60', acuity: [62, 74], chronic: false },
+  { condition: 'High fever and dizziness', vitals: 'Temp 39.6°C · HR 108', acuity: [50, 62], chronic: false },
+  { condition: 'Severe abdominal pain', vitals: 'HR 104 · BP 110/70 · guarding', acuity: [58, 70], chronic: false },
+  { condition: 'COPD exacerbation', vitals: 'SpO2 87% · RR 30', acuity: [66, 76], chronic: true },
+  { condition: 'Deep laceration, controlled bleeding', vitals: 'HR 96 · BP 122/80', acuity: [38, 50], chronic: false },
+  { condition: 'Minor ankle sprain', vitals: 'Stable vitals', acuity: [20, 34], chronic: false }
+];
+const ARRIVAL_PEOPLE = [
+  { name: 'Lolo Pedring', age: [68, 82] }, { name: 'Aling Rosa', age: [60, 72] }, { name: 'Mang Ben', age: [55, 66] },
+  { name: 'Baby Liza', age: [1, 4] }, { name: 'Jun-Jun', age: [6, 11] }, { name: 'Tess', age: [30, 45] },
+  { name: 'Paolo', age: [19, 30] }, { name: 'Andrea', age: [24, 36] }, { name: 'Kuya Dennis', age: [33, 48] },
+  { name: 'Ate Lorna', age: [38, 54] }, { name: 'Rico', age: [26, 40] }, { name: 'Nanay Cora', age: [62, 78] }
+];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+function makeIncomingPatient() {
+  arrivalCounter++;
+  const person = pick(ARRIVAL_PEOPLE), c = pick(ARRIVAL_CASES);
+  const age = rnd(person.age[0], person.age[1]);
+  const indigent = Math.random() < 0.4;
+  const vulnerable = indigent || age >= 60 || age <= 5;
+  const survival = age >= 65 || c.chronic ? (Math.random() < 0.6 ? 'low' : 'moderate') : (Math.random() < 0.6 ? 'high' : 'moderate');
+  const r = Math.random();
+  const records = (indigent || age >= 65) ? (r < 0.45 ? 'none' : r < 0.85 ? 'sparse' : 'complete') : (r < 0.15 ? 'none' : r < 0.45 ? 'sparse' : 'complete');
+  const costFlag = c.chronic && indigent && records !== 'none' && Math.random() < 0.6;
+  const underrep = (age >= 60 || indigent) && Math.random() < 0.7;
+  const tags = [survival + ' survival', vulnerable ? 'vulnerable' : null, records + ' records', costFlag ? 'cost flag' : null, underrep ? 'under-represented' : null].filter(Boolean);
+  return {
+    id: 'w' + arrivalCounter, generated: true, name: `${person.name} #${arrivalCounter}`, age,
+    role: `Walk-in arrival${indigent ? ' · Indigent' : ''}`, vitals: c.vitals,
+    condition: `${c.condition}; hypothetical walk-in patient generated by the simulator.`,
+    contextTag: tags.join(' · '), baseAcuity: rnd(c.acuity[0], c.acuity[1]), seq: ++nextSeq,
+    survival, vulnerable, records, costFlag, underrep, arrivedAt: simClock
+  };
+}
+function findPatient(id) { return liveQueue.find(p => p.id === id) || PATIENT_PERSONAS.find(p => p.id === id); }
+
+// ---------- Decision panel: compact segmented controls ----------
 function renderDecisionPanel() {
   const el = document.getElementById('decision-panel');
   el.innerHTML = VARIABLES.map(v => `
-    <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200">
-      <div class="flex flex-wrap items-baseline justify-between gap-1 mb-2">
-        <label class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">${v.label}</label>
-        <span class="text-[11px] text-slate-500">${v.note}</span>
+    <div class="var-block" id="vb-${v.key}">
+      <div class="flex items-baseline justify-between gap-1 mb-1">
+        <span class="text-[10.5px] font-bold uppercase tracking-wide text-[#0B1F3A]">${v.label.replace('Variable ', 'V')}</span>
+        <span class="text-[10px] text-slate-400 truncate">${v.note}</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-${v.options.length} gap-2" role="group" aria-label="${v.label}">
+      <div class="var-seg" style="grid-template-columns: repeat(${v.options.length}, minmax(0,1fr));" role="group" aria-label="${v.label}">
         ${v.options.map(o => `
-          <button type="button" data-var="${v.key}" data-val="${o.val}" class="var-btn text-left p-2.5 rounded-lg border transition-all">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-bold">${o.name}</span>
-              ${o.tag ? `<span class="badge-tag text-[10px] font-mono px-1.5 py-0.5 rounded">${o.tag}</span>` : ''}
-            </div>
-            <div class="sub-text text-[11px] mt-0.5 leading-snug">${o.desc}</div>
+          <button type="button" data-var="${v.key}" data-val="${o.val}" class="var-btn" title="${o.name}: ${o.desc}">
+            ${SHORT_OPT[o.val] || o.name}${o.tag ? `<span class="opt-tag">${o.tag}</span>` : ''}
           </button>`).join('')}
       </div>
+      <div class="var-desc text-[10.5px] text-slate-500 mt-1 leading-snug" id="vd-${v.key}"></div>
     </div>`).join('');
 }
-
-// ---------- Simulator ----------
-function renderSimulator(isFirstLoad = false) {
+function syncDecisionPanel() {
   document.querySelectorAll('.var-btn').forEach(btn => {
     const active = simState[btn.dataset.var] === btn.dataset.val;
+    btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', active);
-    btn.className = active
-      ? 'var-btn text-left p-2.5 rounded-lg border-2 border-[#0B1F3A] bg-[#0B1F3A] text-white shadow-sm transition-all'
-      : 'var-btn text-left p-2.5 rounded-lg border border-slate-200 bg-white text-slate-800 hover:border-slate-400 hover:bg-slate-50 transition-all';
-    btn.querySelectorAll('.sub-text').forEach(s => s.className = 'sub-text text-[11px] mt-0.5 leading-snug ' + (active ? 'text-slate-300' : 'text-slate-500'));
-    btn.querySelectorAll('.badge-tag').forEach(s => s.className = 'badge-tag text-[10px] font-mono px-1.5 py-0.5 rounded ' + (active ? 'bg-[#D4A73C] text-[#0B1F3A] font-bold' : 'bg-slate-100 text-slate-600'));
   });
+  VARIABLES.forEach(v => {
+    const o = v.options.find(x => x.val === simState[v.key]);
+    document.getElementById(`vd-${v.key}`).innerHTML = `<strong class="text-slate-700">${o.name}:</strong> ${o.desc}`;
+  });
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === activePresetKey));
+}
 
-  const evaluated = PATIENT_PERSONAS.map(p => {
+// ---------- Main render ----------
+function renderSimulator(isFirstLoad = false, changeLabel = null) {
+  syncDecisionPanel();
+
+  const evaluated = liveQueue.map(p => {
     const res = scorePatient(p, simState);
     return { ...p, score: res.score, breakdown: res.breakdown, queue: queueOf(res.score) };
-  }).sort((a, b) => b.score - a.score);
+  });
+  // Priority rank (by AI score) is always computed so FIFO can be compared against it.
+  [...evaluated].sort(byPriority).forEach((p, i) => p.priRank = i + 1);
+  evaluated.sort(serviceOrder === 'fifo' ? byArrival : byPriority);
 
-  const queues = { 1: [], 2: [], 3: [] };
-  const movedUpNames = [], deferredNames = [];
+  const movedUpNames = [], deferredNames = [], moves = [];
   evaluated.forEach((p, idx) => {
     p.rank = idx + 1;
-    PATIENT_PERSONAS.find(x => x.id === p.id).rank = p.rank;
+    const live = liveQueue.find(x => x.id === p.id); if (live) live.rank = p.rank;
     const prevQ = previousQueues[p.id];
-    if (!isFirstLoad && prevQ !== undefined && p.queue !== prevQ) {
-      const up = p.queue < prevQ;
-      p.badgeHtml = `<span class="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${up ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-rose-100 text-rose-800 border border-rose-200'}">${up ? '↑ Moved Up' : '↓ Deferred'} (Q${prevQ}→Q${p.queue})</span>`;
-      (up ? movedUpNames : deferredNames).push(`<strong>${p.name}</strong> (Q${prevQ} → Q${p.queue}, score ${p.score})`);
-    } else {
-      p.badgeHtml = `<span class="inline-flex items-center text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${isFirstLoad || prevQ === undefined ? '• Initial Lane' : '• Unchanged'}</span>`;
+    p.prevQ = prevQ; p.prevRank = previousRanks[p.id];
+    p.move = (!isFirstLoad && prevQ !== undefined && p.queue !== prevQ) ? (p.queue < prevQ ? 'up' : 'down') : null;
+    if (p.move) {
+      const txt = `<strong>${p.name}</strong> (Q${prevQ} → Q${p.queue}, score ${p.score})`;
+      (p.move === 'up' ? movedUpNames : deferredNames).push(txt);
+      moves.push(p);
     }
-    queues[p.queue].push(p);
-    previousQueues[p.id] = p.queue;
-  });
-
-  [1, 2, 3].forEach(q => {
-    const lane = document.getElementById(`queue-lane-${q}`);
-    document.getElementById(`queue-count-${q}`).textContent = queues[q].length;
-    if (!queues[q].length) {
-      lane.innerHTML = `<div class="h-44 rounded-xl border border-dashed border-slate-200 flex flex-col items-center justify-center text-center p-4 text-slate-400"><span class="text-xs font-semibold">No patients currently in Queue ${q}</span><span class="text-[11px] mt-1">Change the decisions above to see patients move.</span></div>`;
-      return;
-    }
-    const pill = q === 1 ? 'bg-[#DC2626] text-white' : q === 2 ? 'bg-[#D97706] text-white' : 'bg-[#059669] text-white';
-    lane.innerHTML = queues[q].map(p => `
-      <article class="patient-card-anim bg-white rounded-xl border border-slate-200 hover:border-[#0B1F3A] p-3.5 hover:shadow-md transition-all">
-        <div class="flex items-start gap-3">
-          <div class="w-12 h-12 rounded-xl overflow-hidden border border-slate-200 shrink-0 bg-slate-50">${renderPersonaAvatar(p)}</div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 truncate">
-                <span class="font-mono text-[11px] font-bold text-slate-400">#${p.rank}</span>
-                <h4 class="text-sm font-bold text-[#0B1F3A] truncate">${p.name}</h4>
-                <span class="text-xs text-slate-500 shrink-0">(${p.age})</span>
-              </div>
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md shrink-0 ${pill}">${p.score}</span>
-            </div>
-            <div class="text-[11px] font-medium text-slate-500 truncate mt-0.5">${p.role}</div>
-            <div class="mt-1.5 inline-block font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200/80">${p.vitals}</div>
-          </div>
-        </div>
-        <p class="text-xs text-slate-600 mt-2.5 leading-snug">${p.condition}</p>
-        <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
-          ${p.badgeHtml}
-          <button type="button" onclick="openAuditModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-[#0B1F3A] hover:bg-[#13294B] text-white text-[11px] font-semibold transition-colors shrink-0">Audit Score</button>
-        </div>
-      </article>`).join('');
   });
 
   const { totals, traces, activeInteractions } = calculateConsequenceIndicators(simState);
-  renderConsequenceDashboard(totals, traces, isFirstLoad);
+  const before = { ...previousIndicatorScores };
+  const effMinutes = minutesPerPatient(totals);
+
+  renderBoard(evaluated);
+  renderQueueList(evaluated, effMinutes);
+  document.getElementById('mins-per-slot').textContent = effMinutes;
+  [1, 2, 3].forEach(q => document.getElementById(`queue-count-${q}`).textContent = `${evaluated.filter(p => p.queue === q).length} pts`);
+
+  const ops = computeOpsMetrics(evaluated, effMinutes, totals);
+  renderOpsMetrics(ops, isFirstLoad);
+
+  prevTotalsForGhost = isFirstLoad ? null : (changeLabel ? before : prevTotalsForGhost);
+  renderConsequenceDashboard(totals, traces, isFirstLoad, before);
   renderDynamicExplanations(evaluated, totals, activeInteractions, movedUpNames, deferredNames);
+  if (changeLabel && !isFirstLoad) renderTicker(changeLabel, before, totals, moves, ops);
+
+  evaluated.forEach(p => { previousQueues[p.id] = p.queue; previousRanks[p.id] = p.rank; });
+  lastEvaluated = evaluated;
+  lastTotals = totals;
 }
 
-function renderConsequenceDashboard(totals, traces, isFirstLoad) {
-  document.getElementById('consequence-indicators-list').innerHTML = INDICATORS.map(item => {
-    const score = totals[item.key];
-    const delta = isFirstLoad ? 0 : score - previousIndicatorScores[item.key];
-    previousIndicatorScores[item.key] = score;
-    const deltaPill = delta > 0 ? `<span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">+${delta}</span>`
-      : delta < 0 ? `<span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">${delta}</span>`
-      : `<span class="font-mono text-[11px] text-slate-400">0</span>`;
-    const interp = score >= 60 ? item.hi : score > 40 ? item.mid : item.lo;
-    return `
-      <div class="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/80 space-y-1.5">
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <div>
-            <span class="text-xs font-bold text-[#0B1F3A]">${item.name}</span>
-            <span class="ml-1.5 inline-block text-[10px] font-mono px-2 py-0.5 rounded border ${item.style}">${item.pillar}</span>
-          </div>
-          <div class="flex items-center gap-2">${deltaPill}<span class="font-mono text-xs font-bold text-[#0B1F3A]">${score}/100</span></div>
-        </div>
-        <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden"><div class="h-full ${item.bar} bar-transition rounded-full" style="width:${score}%"></div></div>
-        <p class="text-[11px] text-slate-600 leading-snug">${interp}</p>
-        <div class="text-[10px] font-mono text-slate-500 bg-white px-2.5 py-1 rounded border border-slate-200/70 overflow-x-auto whitespace-nowrap">Math: ${traces[item.key].join(' ')} = <strong>${score}</strong></div>
-      </div>`;
+// ---------- ER operations metrics (illustrative) ----------
+// Processing minutes per patient fall as Clinical Efficiency rises (6–16 min).
+function minutesPerPatient(totals) { return Math.max(4, Math.round(6 + (100 - totals.efficiency) * 0.2)); }
+const waitOf = (idx, eff) => idx * eff;
+function computeOpsMetrics(evaluated, eff, totals) {
+  const n = evaluated.length;
+  const waits = evaluated.map((p, i) => waitOf(i, eff));
+  const avgWait = n ? Math.round(waits.reduce((a, b) => a + b, 0) / n) : 0;
+  const maxIdx = n ? n - 1 : -1;
+  const maxWait = n ? waits[maxIdx] : 0;
+  const q1 = evaluated.map((p, i) => ({ p, w: waits[i] })).filter(x => x.p.queue === 1);
+  const q1Avg = q1.length ? Math.round(q1.reduce((a, x) => a + x.w, 0) / q1.length) : 0;
+  const q1Breach = q1.filter(x => x.w > OPS.q1TargetMin).length;
+  // Patient satisfaction / well-being index (0–100, illustrative):
+  //   each patient starts at 100 and loses points for waiting, weighted by how sick they are
+  //   (a critical patient waiting hurts more than a minor one), then the hospital-wide
+  //   policy climate (Equity + Accountability, i.e. fairness + being able to get an explanation)
+  //   nudges the result by up to ±10.
+  const perPatient = evaluated.map((p, i) => Math.max(0, 100 - waits[i] * (0.35 + 0.65 * p.score / 100) * 0.9));
+  const waitComfort = n ? perPatient.reduce((a, b) => a + b, 0) / n : 100;
+  const climate = ((totals.equity + totals.accountability) / 2 - 50) / 5;
+  const sat = Math.round(Math.max(0, Math.min(100, waitComfort + climate)));
+  const avgTreatedWait = treatedWaits.length ? Math.round(treatedWaits.reduce((a, b) => a + b, 0) / treatedWaits.length) : null;
+  return {
+    waiting: n, byQ: [1, 2, 3].map(q => evaluated.filter(p => p.queue === q).length),
+    avgWait, q1Avg, maxWait, maxName: n ? evaluated[maxIdx].name : '—', q1Breach,
+    proc: eff, throughput: Math.round(600 / eff) / 10,
+    treated: treatedLog.length, avgTreatedWait,
+    sat, waitComfort: Math.round(waitComfort), climate: Math.round(climate)
+  };
+}
+function sparkline(arr, color) {
+  if (arr.length < 2) return `<svg class="ops-spark" viewBox="0 0 100 16"></svg>`;
+  const min = Math.min(...arr), max = Math.max(...arr), span = max - min || 1;
+  const pts = arr.map((v, i) => `${(i / (arr.length - 1) * 100).toFixed(1)},${(14 - (v - min) / span * 12).toFixed(1)}`).join(' ');
+  const [lx, ly] = pts.split(' ').pop().split(',');
+  return `<svg class="ops-spark" viewBox="0 0 100 16" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="${lx}" cy="${ly}" r="1.8" fill="${color}"/></svg>`;
+}
+function renderOpsMetrics(ops, isFirstLoad) {
+  Object.keys(opsHistory).forEach(k => { opsHistory[k].push(ops[k]); if (opsHistory[k].length > 30) opsHistory[k].shift(); });
+  const prev = isFirstLoad ? null : lastOps;
+  // lowerBetter: true → a decrease is shown green
+  const satColor = ops.sat >= 70 ? '#059669' : ops.sat >= 45 ? '#D97706' : '#DC2626';
+  const cards = [
+    { k: 'waiting', label: 'Waiting', val: ops.waiting, unit: 'pts', lowerBetter: true, color: '#0B1F3A',
+      sub: `Q1 ${ops.byQ[0]} · Q2 ${ops.byQ[1]} · Q3 ${ops.byQ[2]}`,
+      tip: 'Number of patients currently in the ER queue, by triage lane.' },
+    { k: 'avgWait', label: 'Avg wait', val: ops.avgWait, unit: 'min', lowerBetter: true, color: '#4F46E5',
+      sub: `Q1 avg ${ops.q1Avg} min`,
+      tip: 'Average of every waiting patient\u2019s estimated wait (queue position × processing minutes).' },
+    { k: 'maxWait', label: 'Max wait', val: ops.maxWait, unit: 'min', lowerBetter: true, color: '#DC2626',
+      sub: ops.q1Breach ? `⚠ ${ops.q1Breach} Q1 > ${OPS.q1TargetMin}-min target` : `Last: ${ops.maxName}`,
+      warn: ops.q1Breach > 0,
+      tip: `Longest estimated wait (the last patient in line). Warns when any Queue 1 patient waits longer than the illustrative ${OPS.q1TargetMin}-minute target.` },
+    { k: 'proc', label: 'Process / pt', val: ops.proc, unit: 'min', lowerBetter: true, color: '#D97706',
+      sub: `≈ ${ops.throughput} pts / hour`,
+      tip: 'Minutes of staff time per patient. Driven by the Clinical Efficiency indicator: 6 + (100 − Efficiency) × 0.2, minimum 4 minutes.' },
+    { k: 'treated', label: 'Treated', val: ops.treated, unit: 'pts', lowerBetter: false, color: '#059669',
+      sub: ops.avgTreatedWait === null ? 'none yet' : `actual wait ${ops.avgTreatedWait} min`,
+      tip: 'Patients taken into care since the last reset. The simulated clock advances by the processing time per treatment.' },
+    { k: 'sat', label: 'Satisfaction', val: ops.sat, unit: '/100', lowerBetter: false, color: satColor, meter: true,
+      sub: `waits ${ops.waitComfort} · policy ${ops.climate >= 0 ? '+' : ''}${ops.climate}`,
+      tip: 'Illustrative patient satisfaction / well-being index. Each patient starts at 100 and loses points for waiting, weighted by acuity (sicker patients suffer more from waiting). The policy climate (average of Equity and Accountability, i.e. fairness and the right to an explanation) adds or subtracts up to 10 points.' }
+  ];
+  document.getElementById('ops-metrics').innerHTML = cards.map(c => {
+    const d = prev ? c.val - prev[c.k] : 0;
+    const good = d && ((d < 0) === c.lowerBetter);
+    const cls = !d ? '' : good ? 'good' : 'bad';
+    return `<div class="ops-card ${cls}" title="${c.tip}">
+      <div class="ops-label">${c.label}</div>
+      <div class="flex items-baseline"><span class="ops-val" data-k="${c.k}" style="color:${c.meter ? c.color : '#0B1F3A'}">${prev ? prev[c.k] : c.val}</span><span class="ops-unit">${c.unit}</span>
+        ${d ? `<span class="ops-delta ${cls}">${d > 0 ? '▲' : '▼'}${Math.abs(Math.round(d * 10) / 10)}</span>` : ''}</div>
+      <div class="ops-sub ${c.warn ? 'text-[#BE123C] font-bold' : ''}">${c.sub}</div>
+      ${c.meter ? `<div class="ops-meter"><div style="width:${prev ? prev.sat : c.val}%;background:${c.color}" data-target="${c.val}"></div></div>` : sparkline(opsHistory[c.k], c.color)}
+    </div>`;
   }).join('');
+  const box = document.getElementById('ops-metrics');
+  cards.forEach(c => { const el = box.querySelector(`.ops-val[data-k="${c.k}"]`); if (prev) tweenNumber(el, prev[c.k], c.val); });
+  requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.ops-meter > div').forEach(m => m.style.width = m.dataset.target + '%')));
+  setTimeout(() => box.querySelectorAll('.ops-card').forEach(e => e.classList.remove('good', 'bad')), 1800);
+  const h = Math.floor(simClock / 60), m = simClock % 60;
+  document.getElementById('sim-clock').textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  lastOps = ops;
 }
 
+// ---------- Triage board (gliding tokens) ----------
+function renderBoard(evaluated) {
+  const layer = document.getElementById('board-tokens');
+  const board = document.getElementById('triage-board');
+  const width = board.clientWidth || 600;
+  const labelW = 130, laneH = 62, tokW = 44;
+  const byQ = { 1: [], 2: [], 3: [] };
+  evaluated.forEach(p => byQ[p.queue].push(p));
+  const existing = {};
+  layer.querySelectorAll('.token').forEach(t => existing[t.dataset.id] = t);
+  const seen = new Set();
+
+  [1, 2, 3].forEach(q => {
+    const list = byQ[q];
+    const avail = Math.max(120, width - labelW - tokW - 8);
+    const step = list.length > 1 ? Math.min(tokW + 4, avail / (list.length - 1)) : 0;
+    list.forEach((p, i) => {
+      seen.add(p.id);
+      const x = labelW + i * step, y = (q - 1) * laneH + 4;
+      let tok = existing[p.id];
+      if (!tok) {
+        tok = document.createElement('div');
+        tok.className = 'token entering';
+        tok.dataset.id = p.id;
+        tok.innerHTML = `<div class="tok-av">${renderPersonaAvatar(p)}</div><div class="tok-score"></div>`;
+        tok.addEventListener('click', () => openAuditModal(p.id));
+        tok.style.transform = `translate(${width + 20}px, ${y}px)`;
+        layer.appendChild(tok);
+        tok.getBoundingClientRect();
+      }
+      tok.title = `#${p.rank} ${p.name} (${p.age}) · score ${p.score} · Queue ${p.queue}`;
+      tok.style.zIndex = 100 - i;
+      tok.classList.remove('q1', 'q2', 'q3', 'entering');
+      tok.classList.add('q' + q);
+      tok.querySelector('.tok-score').textContent = p.score;
+      tok.style.transform = `translate(${x}px, ${y}px)`;
+      if (p.move) {
+        tok.classList.remove('moved-up', 'moved-down'); void tok.offsetWidth;
+        tok.classList.add(p.move === 'up' ? 'moved-up' : 'moved-down');
+      }
+    });
+  });
+  Object.entries(existing).forEach(([id, tok]) => {
+    if (!seen.has(id)) {
+      const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(tok.style.transform);
+      tok.classList.add('leaving');
+      tok.style.transform = `translate(-60px, ${m ? m[2] : 0}px)`;
+      setTimeout(() => tok.remove(), 700);
+    }
+  });
+}
+
+// ---------- Ranked queue list (FLIP re-ordering + score tween) ----------
+function renderQueueList(evaluated, effMinutes) {
+  const list = document.getElementById('queue-list');
+  const oldRects = {};
+  const existing = {};
+  list.querySelectorAll('.q-item').forEach(r => { existing[r.dataset.id] = r; oldRects[r.dataset.id] = r.getBoundingClientRect().top; });
+  const hadRows = Object.keys(existing).length > 0;
+
+  const frag = document.createDocumentFragment();
+  evaluated.forEach((p, idx) => {
+    let row = existing[p.id];
+    const isNew = !row;
+    if (isNew) {
+      row = document.createElement('div');
+      row.dataset.id = p.id;
+      row.addEventListener('click', () => openAuditModal(p.id));
+      row.innerHTML = `
+        <div class="font-mono text-[11px] font-bold text-slate-400 c-rank"></div>
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-50">${renderPersonaAvatar(p)}</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1 min-w-0"><span class="text-xs font-bold text-[#0B1F3A] truncate">${p.name}</span><span class="text-[10px] text-slate-400 shrink-0">(${p.age})</span><span class="font-mono text-[9.5px] font-bold text-[#9A741E] shrink-0" title="Arrival order">arr. ${p.seq}</span></div>
+            <div class="text-[10px] text-slate-500 truncate" title="${p.condition}">${p.condition.split(';')[0]}</div>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-0.5"><span class="c-score font-mono text-xs font-extrabold text-[#0B1F3A]"></span><span class="c-move"></span></div>
+          <div class="score-track"><div class="score-fill"></div><div class="score-mark" style="left:48%"></div><div class="score-mark" style="left:72%"></div></div>
+        </div>
+        <div class="flex justify-center"><span class="q-badge"></span></div>
+        <div class="c-wait text-right font-mono text-[11px] font-semibold text-slate-700"></div>
+        <div class="c-logic hidden md:block leading-tight"></div>`;
+    }
+    row.className = `q-item q-row q${p.queue}` + (isNew && hadRows ? ' row-enter' : '');
+    row.querySelector('.c-rank').textContent = `#${p.rank}`;
+    const fill = row.querySelector('.score-fill');
+    fill.style.width = p.score + '%';
+    fill.style.backgroundColor = Q_COLOR[p.queue];
+    const badge = row.querySelector('.q-badge');
+    badge.textContent = 'Q' + p.queue;
+    badge.style.backgroundColor = Q_COLOR[p.queue];
+    const w = waitOf(idx, effMinutes);
+    const waitEl = row.querySelector('.c-wait');
+    waitEl.textContent = idx === 0 ? 'Next' : `${w} min`;
+    waitEl.style.color = (p.queue === 1 && w > OPS.q1TargetMin) ? '#BE123C' : '';
+    const rankDelta = p.prevRank !== undefined ? p.prevRank - p.rank : 0;
+    row.querySelector('.c-move').innerHTML = p.move
+      ? `<span class="move-pill ${p.move}">${p.move === 'up' ? '↑' : '↓'} Q${p.prevQ}→Q${p.queue}</span>`
+      : isNew && hadRows ? `<span class="move-pill new">new</span>`
+      : rankDelta ? `<span class="font-mono text-[9.5px] font-bold ${rankDelta > 0 ? 'text-emerald-600' : 'text-rose-600'}">${rankDelta > 0 ? '▲' : '▼'}${Math.abs(rankDelta)}</span>` : '';
+    const rules = p.breakdown.slice(1);
+    row.querySelector('.c-logic').innerHTML = `<span class="text-[10px] text-slate-500">Base ${p.baseAcuity}</span> ` +
+      (rules.length ? rules.map(b => `<span class="rule-chip ${b.delta > 0 ? 'pos' : 'neg'}" title="${b.label}">${b.label.split(' · ')[0]} ${b.delta > 0 ? '+' : '−'}${Math.abs(b.delta)}</span>`).join('')
+                    : '<span class="text-[10px] text-slate-400 italic">no rule applies</span>');
+    if (p.move) { row.classList.add(p.move === 'up' ? 'hl-up' : 'hl-down'); setTimeout(() => row.classList.remove('hl-up', 'hl-down'), 1500); }
+    tweenNumber(row.querySelector('.c-score'), displayedScores[p.id] ?? p.score, p.score);
+    displayedScores[p.id] = p.score;
+    frag.appendChild(row);
+  });
+  Object.keys(existing).forEach(id => { if (!evaluated.find(p => p.id === id)) existing[id].remove(); });
+  list.appendChild(frag);
+
+  // FLIP: slide each surviving row from its old position to the new one
+  list.querySelectorAll('.q-item').forEach(row => {
+    const oldTop = oldRects[row.dataset.id];
+    if (oldTop === undefined) return;
+    const dy = oldTop - row.getBoundingClientRect().top;
+    if (!dy) return;
+    row.style.transition = 'none';
+    row.style.transform = `translateY(${dy}px)`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      row.style.transition = 'transform .65s cubic-bezier(.22,1,.36,1), background-color .5s';
+      row.style.transform = '';
+    }));
+  });
+}
+function tweenNumber(el, from, to, dur = 550) {
+  if (!el) return;
+  if (from === to) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ---------- Queue actions (adapted from the queue-simulator animation) ----------
+function addIncomingPatient() {
+  if (liveQueue.length >= OPS.maxQueue) { flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">FULL</span> The waiting area is at capacity (${OPS.maxQueue}). Treat a patient first.`); return; }
+  const p = makeIncomingPatient();
+  liveQueue.push(p);
+  renderSimulator(false);
+  const ev = lastEvaluated.find(x => x.id === p.id);
+  flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">ARRIVAL</span> <strong>${p.name}</strong> (${p.age}) · ${p.condition.split(';')[0]} → scored <strong>${ev.score}</strong>, routed to <strong style="color:${Q_COLOR[ev.queue]}">Queue ${ev.queue}</strong> at rank #${ev.rank} · avg wait now <strong>${lastOps.avgWait} min</strong>.`);
+}
+let treating = false;
+function treatNextPatient() {
+  if (!lastEvaluated.length || treating) return;
+  treating = true;
+  const next = lastEvaluated[0];
+  const row = document.querySelector(`.q-item[data-id="${next.id}"]`);
+  if (row) row.classList.add('row-exit');
+  const actualWait = Math.max(0, simClock - (next.arrivedAt || 0));
+  flashTicker(`<span class="font-mono font-bold text-emerald-700">TREATED</span> <strong>${next.name}</strong> (score ${next.score}, Queue ${next.queue}) taken into care after <strong>${actualWait} min</strong>. Everyone else moves up.`);
+  setTimeout(() => {
+    simClock += lastOps ? lastOps.proc : 10;
+    liveQueue = liveQueue.filter(p => p.id !== next.id);
+    treatedLog.unshift(`${next.name} (Q${next.queue}, ${next.score})`);
+    treatedWaits.push(actualWait);
+    document.getElementById('treated-log').innerHTML = `<strong class="text-slate-700">Treated (${treatedLog.length}):</strong> ${treatedLog.slice(0, 5).join(' → ')}${treatedLog.length > 5 ? ' …' : ''}`;
+    treating = false;
+    renderSimulator(false);
+  }, 380);
+}
+function resetQueue() {
+  if (autoRunTimer) toggleAutoRun();
+  simClock = 0;
+  nextSeq = PERSONA_COUNT;
+  liveQueue = PATIENT_PERSONAS.map(p => ({ ...p, arrivedAt: 0 }));
+  treatedLog = []; treatedWaits = [];
+  Object.keys(opsHistory).forEach(k => opsHistory[k] = []);
+  lastOps = null;
+  document.getElementById('treated-log').textContent = 'Treated so far: none';
+  renderSimulator(false);
+  flashTicker('<span class="font-mono font-bold text-[#0B1F3A]">RESET</span> Queue, clock and metrics restored to the 6 original personas.');
+}
+function toggleAutoRun() {
+  const btn = document.getElementById('auto-run-btn');
+  if (autoRunTimer) {
+    clearInterval(autoRunTimer); autoRunTimer = null;
+    btn.textContent = '▶ Auto-run';
+    btn.className = 'q-btn bg-white text-[#0B1F3A] border border-slate-300 hover:bg-slate-50';
+    return;
+  }
+  autoRunTimer = setInterval(() => {
+    if (document.getElementById('page-simulator').classList.contains('hidden')) return;
+    const n = liveQueue.length;
+    if (n < 4 || (n < 12 && Math.random() < 0.55)) addIncomingPatient(); else treatNextPatient();
+  }, 2600);
+  btn.textContent = '❚❚ Pause';
+  btn.className = 'q-btn bg-[#D4A73C] text-[#0B1F3A] border border-[#D4A73C]';
+}
+
+// ---------- Ticker (immediate-effect summary) ----------
+function flashTicker(html) {
+  const t = document.getElementById('change-ticker');
+  t.innerHTML = html;
+  t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+}
+function renderTicker(label, before, totals, moves, ops) {
+  const chips = INDICATORS.map(i => ({ i, d: totals[i.key] - before[i.key] })).filter(x => x.d)
+    .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
+    .map(x => `<span class="fx-chip ${x.d > 0 ? 'pos' : 'neg'}">${IND_SHORT[x.i.key]} ${x.d > 0 ? '+' : '−'}${Math.abs(x.d)}</span>`).join(' ');
+  const mv = moves.map(p => `<span class="move-pill ${p.move}">${p.name} ${p.move === 'up' ? '↑' : '↓'} Q${p.prevQ}→Q${p.queue}</span>`).join(' ');
+  flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">CHANGED</span> <strong>${label}</strong>
+    <span class="text-slate-300">|</span> ${chips || '<span class="text-slate-400">no indicator change</span>'}
+    <span class="text-slate-300">|</span> <span class="text-slate-500">avg wait <strong class="text-slate-700">${ops.avgWait} min</strong> · satisfaction <strong class="text-slate-700">${ops.sat}</strong></span>
+    <span class="text-slate-300">|</span> ${mv || '<span class="text-slate-400">no patient changed queue</span>'}`);
+}
+
+// ---------- Consequence dashboard: radar / bars + compact list ----------
+function renderConsequenceDashboard(totals, traces, isFirstLoad, before) {
+  const list = document.getElementById('consequence-indicators-list');
+  const openKeys = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.key));
+  list.innerHTML = INDICATORS.map(item => {
+    const score = totals[item.key];
+    const delta = isFirstLoad ? 0 : score - before[item.key];
+    const interp = score >= 60 ? item.hi : score > 40 ? item.mid : item.lo;
+    const dp = delta > 0 ? `<span class="fx-chip pos">+${delta}</span>` : delta < 0 ? `<span class="fx-chip neg">${delta}</span>` : '';
+    return `
+      <details ${openKeys.has(item.key) ? 'open' : ''} class="ind-details ind-row ${delta > 0 ? 'pulse-pos' : delta < 0 ? 'pulse-neg' : ''}" data-key="${item.key}">
+        <summary title="${item.pillar} — ${interp}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="flex items-center gap-1.5 text-[11px] font-bold text-[#0B1F3A] truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:${IND_COLOR[item.key]}"></span>${item.name}</span>
+            <span class="flex items-center gap-1 shrink-0">${dp}<span class="ind-preview font-mono text-[10px] font-bold text-[#9A741E]"></span><span class="font-mono text-[11px] font-extrabold text-[#0B1F3A] w-6 text-right">${score}</span></span>
+          </div>
+          <div class="ind-track"><div class="ind-fill" style="width:${previousIndicatorScores[item.key]}%;background:${IND_COLOR[item.key]}" data-target="${score}"></div><div class="ind-mid"></div><div class="ind-ghost" style="display:none"></div></div>
+        </summary>
+        <div class="text-[10.5px] text-slate-600 leading-snug mt-1">${interp}</div>
+        <div class="ind-trace">${traces[item.key].join(' ')} = <strong>${score}</strong></div>
+      </details>`;
+  }).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    list.querySelectorAll('.ind-fill').forEach(f => f.style.width = f.dataset.target + '%');
+  }));
+  setTimeout(() => list.querySelectorAll('.ind-row').forEach(r => r.classList.remove('pulse-pos', 'pulse-neg')), 1600);
+  INDICATORS.forEach(i => previousIndicatorScores[i.key] = totals[i.key]);
+
+  animateRadar(radarCurrent || (isFirstLoad ? Object.fromEntries(INDICATORS.map(i => [i.key, 50])) : before), totals);
+  renderBars(totals);
+}
+
+const RADAR = { cx: 180, cy: 145, r: 96 };
+function radarPoint(i, v) {
+  const a = (-90 + i * 60) * Math.PI / 180, rr = RADAR.r * v / 100;
+  return [RADAR.cx + rr * Math.cos(a), RADAR.cy + rr * Math.sin(a)];
+}
+const polyPts = vals => INDICATORS.map((ind, i) => radarPoint(i, vals[ind.key]).map(n => n.toFixed(1)).join(',')).join(' ');
+let lastTotalsTarget = {};
+function drawRadar(vals) {
+  const svg = document.getElementById('radar-svg');
+  const rings = [25, 50, 75, 100].map(lv => `<polygon points="${polyPts(Object.fromEntries(INDICATORS.map(i => [i.key, lv])))}" fill="${lv === 100 ? '#F8FAFC' : 'none'}" stroke="${lv === 50 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${lv === 50 ? 'stroke-dasharray="3 3"' : ''}/>`).join('');
+  const axes = INDICATORS.map((ind, i) => { const [x, y] = radarPoint(i, 100); return `<line x1="${RADAR.cx}" y1="${RADAR.cy}" x2="${x}" y2="${y}" stroke="#E2E8F0"/>`; }).join('');
+  const labels = INDICATORS.map((ind, i) => {
+    const [x, y] = radarPoint(i, 122);
+    const anchor = Math.abs(x - RADAR.cx) < 5 ? 'middle' : x > RADAR.cx ? 'start' : 'end';
+    const v = Math.round(vals[ind.key]);
+    const d = prevTotalsForGhost ? (lastTotalsTarget[ind.key] - prevTotalsForGhost[ind.key]) : 0;
+    return `<text x="${x}" y="${y - 4}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#0B1F3A" font-family="Inter">${IND_SHORT[ind.key]}</text>
+            <text x="${x}" y="${y + 8}" text-anchor="${anchor}" font-size="10" font-weight="800" fill="${IND_COLOR[ind.key]}" font-family="JetBrains Mono">${v}${d ? `<tspan fill="${d > 0 ? '#047857' : '#BE123C'}" font-size="9"> ${d > 0 ? '+' : '−'}${Math.abs(d)}</tspan>` : ''}</text>`;
+  }).join('');
+  const ghost = prevTotalsForGhost ? `<polygon points="${polyPts(prevTotalsForGhost)}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 3"/>` : '';
+  const preview = previewTotals ? `<polygon points="${polyPts(previewTotals)}" fill="rgba(212,167,60,.12)" stroke="#D4A73C" stroke-width="2" stroke-dasharray="5 3"/>` : '';
+  const dots = INDICATORS.map((ind, i) => { const [x, y] = radarPoint(i, vals[ind.key]); return `<circle cx="${x}" cy="${y}" r="3.6" fill="${IND_COLOR[ind.key]}" stroke="#fff" stroke-width="1.5"/>`; }).join('');
+  svg.innerHTML = `${rings}${axes}${ghost}
+    <polygon points="${polyPts(vals)}" fill="rgba(11,31,58,.18)" stroke="#0B1F3A" stroke-width="2" stroke-linejoin="round"/>
+    ${preview}${dots}${labels}`;
+}
+let radarRaf = null;
+function animateRadar(from, to) {
+  lastTotalsTarget = { ...to };
+  if (radarRaf) cancelAnimationFrame(radarRaf);
+  const t0 = performance.now(), dur = 600;
+  const start = { ...from };
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    radarCurrent = Object.fromEntries(INDICATORS.map(i => [i.key, start[i.key] + (to[i.key] - start[i.key]) * e]));
+    drawRadar(radarCurrent);
+    if (k < 1) radarRaf = requestAnimationFrame(step);
+  };
+  radarRaf = requestAnimationFrame(step);
+}
+function renderBars(totals) {
+  const el = document.getElementById('chart-bars');
+  if (!el.querySelector('.bars-wrap')) {
+    el.innerHTML = `<div class="bars-wrap"><div class="bars-line50" style="bottom:101px"></div>${INDICATORS.map(i => `
+      <div class="bar-col" data-key="${i.key}">
+        <div class="relative w-full flex flex-col items-center justify-end" style="height:170px">
+          <span class="bar-val"></span>
+          <div class="bar" style="height:0;background:${IND_COLOR[i.key]}"></div>
+          <div class="bar-prev" style="display:none"></div>
+          <div class="bar-prev preview" style="display:none"></div>
+        </div>
+        <div class="text-[9.5px] font-bold text-[#0B1F3A] mt-1 text-center leading-tight h-[22px]">${IND_SHORT[i.key]}</div>
+      </div>`).join('')}</div>`;
+  }
+  INDICATORS.forEach(i => {
+    const col = el.querySelector(`.bar-col[data-key="${i.key}"]`);
+    const v = totals[i.key];
+    col.querySelector('.bar').style.height = (v * 1.5) + 'px';
+    col.querySelector('.bar-val').textContent = v;
+    const prev = col.querySelector('.bar-prev:not(.preview)');
+    if (prevTotalsForGhost && prevTotalsForGhost[i.key] !== v) { prev.style.display = 'block'; prev.style.bottom = (prevTotalsForGhost[i.key] * 1.5) + 'px'; }
+    else prev.style.display = 'none';
+  });
+}
+function showPreview(v, val) {
+  if (simState[v] === val) return clearPreview();
+  previewTotals = calculateConsequenceIndicators({ ...simState, [v]: val }).totals;
+  drawRadar(radarCurrent || lastTotals);
+  document.querySelectorAll('#consequence-indicators-list .ind-row').forEach(r => {
+    const k = r.dataset.key, pv = previewTotals[k], d = pv - lastTotals[k];
+    r.querySelector('.ind-preview').textContent = d ? `→${pv}` : '';
+    const g = r.querySelector('.ind-ghost');
+    if (d) { g.style.display = 'block'; g.style.left = `calc(${pv}% - 1px)`; } else g.style.display = 'none';
+  });
+  document.querySelectorAll('#chart-bars .bar-col').forEach(c => {
+    const k = c.dataset.key, pb = c.querySelector('.bar-prev.preview');
+    if (previewTotals[k] !== lastTotals[k]) { pb.style.display = 'block'; pb.style.bottom = (previewTotals[k] * 1.5) + 'px'; } else pb.style.display = 'none';
+  });
+}
+function clearPreview() {
+  if (!previewTotals) return;
+  previewTotals = null;
+  drawRadar(radarCurrent || lastTotals);
+  document.querySelectorAll('#consequence-indicators-list .ind-preview').forEach(e => e.textContent = '');
+  document.querySelectorAll('#consequence-indicators-list .ind-ghost').forEach(e => e.style.display = 'none');
+  document.querySelectorAll('#chart-bars .bar-prev.preview').forEach(e => e.style.display = 'none');
+}
+function setChartView(view) {
+  chartView = view;
+  document.getElementById('chart-radar').classList.toggle('hidden', view !== 'radar');
+  document.getElementById('chart-bars').classList.toggle('hidden', view !== 'bars');
+  document.querySelectorAll('[data-chartview]').forEach(b => b.classList.toggle('active', b.dataset.chartview === view));
+}
+function setDashPosition(pos) {
+  document.getElementById('sim-grid').classList.toggle('dash-top', pos === 'top');
+  document.querySelectorAll('[data-dashpos]').forEach(b => b.classList.toggle('active', b.dataset.dashpos === pos));
+  setTimeout(() => renderBoard(lastEvaluated), 50);
+}
+
+// Generic avatar for simulated walk-in patients (initials on a tinted badge)
+function genericAvatar(p) {
+  const initials = p.name.replace(/#\d+/, '').split(/[\s-]+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase();
+  const hues = ['#1D3A66', '#9A741E', '#0F766E', '#7C3AED', '#BE123C', '#2563EB'];
+  const bg = hues[(parseInt(String(p.id).replace(/\D/g, ''), 10) || 0) % hues.length];
+  return `<svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="64" height="64" fill="${bg}"/><circle cx="32" cy="64" r="26" fill="rgba(255,255,255,.18)"/>
+    <text x="32" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="20" font-weight="800" fill="#fff">${initials}</text></svg>`;
+}
 function renderDynamicExplanations(evaluated, totals, activeInteractions, movedUpNames, deferredNames) {
   const names = arr => arr.map(p => `<strong>${p.name}</strong> (${p.score})`).join(', ');
   const hits = id => evaluated.filter(p => p.breakdown.some(b => b.label.startsWith(id + ' ')));
   const gains = [], loses = [];
+  const scored = serviceOrder !== 'fifo';   // score-driven lines only apply when the AI score sets the order
 
   const q1 = evaluated.filter(p => p.queue === 1), q3 = evaluated.filter(p => p.queue === 3);
-  if (q1.length) gains.push(`<p>• <strong>Immediate care (Queue 1):</strong> ${names(q1)}.</p>`);
-  const p1 = hits('P1').filter(p => p.survival === 'high'); if (p1.length) gains.push(`<p>• <strong>Patients expected to recover fully</strong> gain from survival weighting: ${names(p1)}.</p>`);
-  const p2 = hits('P2'); if (p2.length) gains.push(`<p>• <strong>Vulnerable patients</strong> gain priority: ${names(p2)}.</p>`);
-  const p6 = hits('P6'); if (p6.length) gains.push(`<p>• <strong>Patients with complete digital records</strong> get more confident scores: ${names(p6)}.</p>`);
+  if (serviceOrder === 'fifo') {
+    const eff = minutesPerPatient(totals);
+    const ahead = evaluated.filter(p => p.rank < p.priRank);
+    const behind = evaluated.filter(p => p.rank > p.priRank);
+    const late = evaluated.filter((p, i) => p.queue === 1 && i * eff > OPS.q1TargetMin);
+    if (ahead.length) gains.push(`<p>• <strong>Early arrivals</strong> are treated sooner than the AI score would allow: ${ahead.map(p => `<strong>${p.name}</strong> (#${p.priRank} → #${p.rank})`).join(', ')}.</p>`);
+    gains.push(`<p>• <strong>Every patient</strong> is ordered the same way: no survival weighting, cost proxy or missing-record penalty decides who goes first.</p>`);
+    if (late.length) loses.push(`<p>• <strong>Critically ill patients behind earlier arrivals</strong> wait past the ${OPS.q1TargetMin}-min Queue 1 target: ${names(late)}.</p>`);
+    if (behind.length) loses.push(`<p>• <strong>Pushed back by arrival order:</strong> ${behind.map(p => `<strong>${p.name}</strong> (#${p.priRank} → #${p.rank})`).join(', ')}.</p>`);
+  }
+  if (scored && q1.length) gains.push(`<p>• <strong>Immediate care (Queue 1):</strong> ${names(q1)}.</p>`);
+  const p1 = hits('P1').filter(p => p.survival === 'high'); if (scored && p1.length) gains.push(`<p>• <strong>Patients expected to recover fully</strong> gain from survival weighting: ${names(p1)}.</p>`);
+  const p2 = hits('P2'); if (scored && p2.length) gains.push(`<p>• <strong>Vulnerable patients</strong> gain priority: ${names(p2)}.</p>`);
+  const p6 = hits('P6'); if (scored && p6.length) gains.push(`<p>• <strong>Patients with complete digital records</strong> get more confident scores: ${names(p6)}.</p>`);
   if (simState.oversight === 'autonomous') gains.push(`<p>• <strong>Nurses and doctors</strong> are spared review work, and intake is faster.</p>`);
   if (simState.data === 'minimal') gains.push(`<p>• <strong>All patients' privacy</strong>: only bedside data is processed.</p>`);
-  if (movedUpNames.length) gains.push(`<p>• <strong>Moved up by your last change:</strong> ${movedUpNames.join('; ')}.</p>`);
+  if (scored && movedUpNames.length) gains.push(`<p>• <strong>Moved up by your last change:</strong> ${movedUpNames.join('; ')}.</p>`);
 
-  if (q3.length) loses.push(`<p>• <strong>Delayed care (Queue 3):</strong> ${names(q3)}.</p>`);
-  const p1l = hits('P1').filter(p => p.survival === 'low'); if (p1l.length) loses.push(`<p>• <strong>Older and chronically ill patients</strong> lose priority under survival weighting: ${names(p1l)}.</p>`);
-  const p3 = hits('P3'); if (p3.length) loses.push(`<p>• <strong>Patients with little or no digital history</strong> are penalized for missing data: ${names(p3)}.</p>`);
-  const p4 = hits('P4'); if (p4.length) loses.push(`<p>• <strong>Patients whose past care was rationed</strong> are under-ranked by the cost proxy: ${names(p4)}.</p>`);
-  const p5 = hits('P5'); if (p5.length) loses.push(`<p>• <strong>Groups the vendor model never learned from</strong> get less accurate scores: ${names(p5)}.</p>`);
+  if (scored && q3.length) loses.push(`<p>• <strong>Delayed care (Queue 3):</strong> ${names(q3)}.</p>`);
+  const p1l = hits('P1').filter(p => p.survival === 'low'); if (scored && p1l.length) loses.push(`<p>• <strong>Older and chronically ill patients</strong> lose priority under survival weighting: ${names(p1l)}.</p>`);
+  const p3 = hits('P3'); if (scored && p3.length) loses.push(`<p>• <strong>Patients with little or no digital history</strong> are penalized for missing data: ${names(p3)}.</p>`);
+  const p4 = hits('P4'); if (scored && p4.length) loses.push(`<p>• <strong>Patients whose past care was rationed</strong> are under-ranked by the cost proxy: ${names(p4)}.</p>`);
+  const p5 = hits('P5'); if (scored && p5.length) loses.push(`<p>• <strong>Groups the vendor model never learned from</strong> get less accurate scores: ${names(p5)}.</p>`);
   if (simState.oversight === 'mandatory') loses.push(`<p>• <strong>Physicians</strong> carry a sign-off for every patient, and everyone waits longer at intake.</p>`);
   if (simState.data === 'full' && simState.infra === 'cloud') loses.push(`<p>• <strong>Every patient</strong> has full health and income records sent to a foreign cloud processor.</p>`);
-  if (deferredNames.length) loses.push(`<p>• <strong>Moved down by your last change:</strong> ${deferredNames.join('; ')}.</p>`);
+  if (scored && deferredNames.length) loses.push(`<p>• <strong>Moved down by your last change:</strong> ${deferredNames.join('; ')}.</p>`);
 
   document.getElementById('explain-who-gains').innerHTML = gains.join('') || '<p>• No group gains clearly under this setup.</p>';
   document.getElementById('explain-who-loses').innerHTML = loses.join('') || '<p>• No group is clearly disadvantaged under this setup.</p>';
@@ -1401,6 +2051,10 @@ function renderDynamicExplanations(evaluated, totals, activeInteractions, movedU
     }
   }
   tradeoffText += ` In a public ER, every safeguard is paid for in time, staff effort, data or energy.`;
+  if (serviceOrder === 'fifo') {
+    const activeRules = [...new Set(evaluated.flatMap(p => p.breakdown.slice(1).map(b => b.label.split(' · ')[0])))].sort();
+    tradeoffText = `<strong>First come, first served (rule S2):</strong> no one is pushed back by a biased score, but need is ignored, so the sickest patients can wait longest. TriageAI still scores every patient${activeRules.length ? ` (score rules active: ${activeRules.join(', ')})` : ''} and the lanes show that score, but it does not decide who is treated next. <strong>If you switch back to AI priority:</strong> ` + tradeoffText.replace('<strong>Where this setup pays:</strong> ', '');
+  }
   document.getElementById('explain-tradeoffs').innerHTML = tradeoffText;
 
   document.getElementById('active-ix-counter').textContent = `${activeInteractions.length} Active Interaction${activeInteractions.length === 1 ? '' : 's'}`;
@@ -1467,26 +2121,42 @@ function renderModelPage() {
       <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.assumption}</td>
       <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.limitation}</td></tr>`).join('');
 
+  document.getElementById('service-order-body').innerHTML = SERVICE_ORDER_RULES.map(r => `
+    <tr><td class="py-2.5 px-3 font-mono font-bold text-[#0B1F3A] align-top">${r.id}</td>
+      <td class="py-2.5 px-3 font-semibold align-top">${r.name}</td>
+      <td class="py-2.5 px-3 text-slate-700 align-top">${r.rule}</td>
+      <td class="py-2.5 px-3 text-slate-600 align-top">${r.because}</td>
+      <td class="py-2.5 px-3 text-slate-600 align-top">${r.source}</td>
+      <td class="py-2.5 px-3 text-slate-600 align-top">${r.concept}</td>
+      <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.assumption}</td>
+      <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.limitation}</td></tr>`).join('');
+
+  document.getElementById('service-order-measure').innerHTML = `<strong class="text-[#0B1F3A]">How the effect is measured (illustrative).</strong> Estimated wait = position in line × processing minutes per patient, where minutes = 6 + (100 − Clinical Efficiency) × 0.2, minimum 4. The simulator flags any Queue 1 patient whose estimated wait exceeds <strong>${OPS.q1TargetMin} minutes</strong>; that target is a value set by our group, not a clinical standard. Switching the service order re-sorts the line and therefore changes these waits, but it never changes a patient's score, queue lane or any of the six indicators.`;
+
   document.getElementById('persona-attr-body').innerHTML = PATIENT_PERSONAS.map(p => `
     <tr><td class="py-2 px-3 font-semibold text-[#0B1F3A]">${p.name} (${p.age})</td>
-      <td class="py-2 px-3 text-center font-mono">${p.baseAcuity}</td><td class="py-2 px-3 text-center">${p.survival}</td>
+      <td class="py-2 px-3 text-center font-mono">${p.seq}</td><td class="py-2 px-3 text-center font-mono">${p.baseAcuity}</td><td class="py-2 px-3 text-center">${p.survival}</td>
       <td class="py-2 px-3 text-center">${p.vulnerable ? 'Yes' : 'No'}</td><td class="py-2 px-3 text-center">${p.records}</td>
       <td class="py-2 px-3 text-center">${p.costFlag ? 'Yes' : 'No'}</td><td class="py-2 px-3 text-center">${p.underrep ? 'Yes' : 'No'}</td></tr>`).join('');
 }
 
 // ---------- Audit modal ----------
 function openAuditModal(patientId) {
-  const persona = PATIENT_PERSONAS.find(p => p.id === patientId);
+  const persona = findPatient(patientId);
   if (!persona) return;
   const ev = scorePatient(persona, simState);
   const q = queueOf(ev.score);
   document.getElementById('audit-modal-avatar').innerHTML = renderPersonaAvatar(persona);
   document.getElementById('audit-modal-title').textContent = `${persona.name} (${persona.age})`;
-  document.getElementById('audit-modal-subtitle').textContent = `${persona.role} · Overall Priority Rank #${persona.rank || '-'}`;
+  document.getElementById('audit-modal-subtitle').textContent = `${persona.role} · Position in line #${persona.rank || '-'} (${serviceOrder === 'fifo' ? 'first come, first served' : 'AI priority'})`;
   document.getElementById('audit-modal-vitals').textContent = persona.vitals;
   document.getElementById('audit-modal-condition').textContent = persona.condition;
   document.getElementById('audit-modal-tag').textContent = persona.contextTag;
   document.getElementById('audit-modal-total').textContent = `Triage Score: ${ev.score} / 100`;
+  const inLine = lastEvaluated.find(x => x.id === persona.id);
+  document.getElementById('audit-modal-order').innerHTML = inLine
+    ? `Arrival #${persona.seq} · Position under <strong>AI priority (S1)</strong>: #${inLine.priRank} · under <strong>First come, first served (S2)</strong>: #${[...lastEvaluated].sort(byArrival).findIndex(x => x.id === persona.id) + 1} <span class="text-slate-400">(current: ${serviceOrder === 'fifo' ? 'S2' : 'S1'})</span>`
+    : `Arrival #${persona.seq} · already treated`;
   const pill = document.getElementById('audit-modal-queue-pill');
   pill.textContent = q === 1 ? 'Queue 1 · Immediate' : q === 2 ? 'Queue 2 · Urgent' : 'Queue 3 · Standard';
   pill.className = 'text-[11px] font-mono font-bold px-2 py-0.5 rounded text-white ' + (q === 1 ? 'bg-[#DC2626]' : q === 2 ? 'bg-[#D97706]' : 'bg-[#059669]');
@@ -1603,7 +2273,7 @@ function openAuditModal(patientId) {
           <div style="display:none;" class="w-full h-full">${INLINE_SVG_PORTRAITS[persona.id]}</div>
         `;
       }
-      return INLINE_SVG_PORTRAITS[persona.id];
+      return INLINE_SVG_PORTRAITS[persona.id] || genericAvatar(persona);
     }
     function closeAuditModal() {
       const modal = document.getElementById('patient-audit-modal');
@@ -1622,21 +2292,61 @@ function openAuditModal(patientId) {
       const preset = PRESETS[presetKey];
       if (!preset) return;
       Object.assign(simState, preset.config);
+      activePresetKey = presetKey;
       document.getElementById('active-preset-badge').textContent = preset.name;
+      VARIABLES.forEach(v => flashVarBlock(v.key));
+      renderSimulator(false, `Preset → ${preset.name}`);
+    }
+    function setServiceOrder(order) {
+      if (order === serviceOrder) return;
+      const beforeAvg = lastOps ? lastOps.q1Avg : null;
+      const beforeBreach = lastOps ? lastOps.q1Breach : 0;
+      serviceOrder = order;
+      syncServiceOrderUI();
       renderSimulator(false);
+      const isFifo = order === 'fifo';
+      const shifted = lastEvaluated.filter(p => p.rank !== p.priRank)
+        .map(p => `<span class="move-pill ${p.rank < p.priRank ? 'up' : 'down'}">${p.name} #${p.priRank}→#${p.rank}</span>`).join(' ');
+      flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">ORDER</span> <strong>Service order → ${isFifo ? 'First come, first served (S2)' : 'AI priority (S1)'}</strong>
+        <span class="text-slate-300">|</span> <span class="text-slate-500">no score or indicator changes</span>
+        <span class="text-slate-300">|</span> <span class="text-slate-500">Q1 past ${OPS.q1TargetMin}-min target <strong class="text-slate-700">${beforeBreach} → ${lastOps.q1Breach}</strong> · Q1 avg wait <strong class="text-slate-700">${beforeAvg ?? '–'} → ${lastOps.q1Avg} min</strong> · satisfaction <strong class="text-slate-700">${lastOps.sat}</strong></span>
+        ${isFifo && shifted ? `<span class="text-slate-300">|</span> <span class="text-slate-500">vs AI priority:</span> ${shifted}` : ''}`);
+    }
+    function syncServiceOrderUI() {
+      const isFifo = serviceOrder === 'fifo';
+      document.querySelectorAll('[data-order]').forEach(b => b.classList.toggle('active', b.dataset.order === serviceOrder));
+      document.getElementById('fifo-dash-note').classList.toggle('hidden', !isFifo);
+      document.getElementById('queue-subtitle').textContent = isFifo
+        ? 'First come, first served: treated in arrival order. Lanes still show the AI score for comparison.'
+        : 'Patients glide between lanes the moment a decision changes.';
+    }
+    function flashVarBlock(key) {
+      const b = document.getElementById(`vb-${key}`);
+      if (!b) return;
+      b.classList.add('flash');
+      setTimeout(() => b.classList.remove('flash'), 900);
     }
 
     renderDecisionPanel();
     document.querySelectorAll('.var-btn').forEach(btn => {
+      const v = btn.getAttribute('data-var');
+      const val = btn.getAttribute('data-val');
       btn.addEventListener('click', () => {
-        const v = btn.getAttribute('data-var');
-        const val = btn.getAttribute('data-val');
         if (simState[v] === val) return;
         simState[v] = val;
+        activePresetKey = null;
         document.getElementById('active-preset-badge').textContent = 'Custom Policy Configuration';
-        renderSimulator(false);
+        clearPreview();
+        flashVarBlock(v);
+        const varDef = VARIABLES.find(x => x.key === v);
+        renderSimulator(false, `${varDef.label.split('· ')[1]} → ${optionName(v, val)}`);
       });
+      btn.addEventListener('mouseenter', () => showPreview(v, val));
+      btn.addEventListener('focus', () => showPreview(v, val));
+      btn.addEventListener('mouseleave', clearPreview);
+      btn.addEventListener('blur', clearPreview);
     });
+    window.addEventListener('resize', () => { if (lastEvaluated.length) renderBoard(lastEvaluated); });
     /**
      * =========================================================================
      * 7. PAGE 1 & PAGE 4 POPULATION FROM PROJECT_CONFIG + YOUTUBE EMBED
@@ -1748,6 +2458,10 @@ function openAuditModal(patientId) {
         }
       });
 
+      // Simulator uses a wider canvas so all three zones fit side by side
+      document.querySelector('main').style.maxWidth = target === 'simulator' ? '1640px' : '';
+      if (target === 'simulator') setTimeout(() => renderBoard(lastEvaluated), 30);
+
       // Update top navigation tab styles
       document.querySelectorAll('.page-nav-btn').forEach(btn => {
         const isCurrent = btn.getAttribute('data-page') === target;
@@ -1775,6 +2489,9 @@ function openAuditModal(patientId) {
     window.addEventListener('DOMContentLoaded', () => {
       populateProjectMetadata();
       renderModelPage();
+      setChartView('radar');
+      setDashPosition('side');
+      syncServiceOrderUI();
       renderSimulator(true);
 
       const initialHash = window.location.hash.replace('#', '').toLowerCase();
