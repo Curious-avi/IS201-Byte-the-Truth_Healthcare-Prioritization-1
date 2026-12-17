@@ -603,10 +603,11 @@
                 <h2 class="text-sm font-bold text-[#0E3B43]">Live ER Triage Queue</h2>
                 <p id="queue-subtitle" class="text-[11px] text-slate-500">Patients glide between lanes the moment a decision changes.</p>
               </div>
-              <div class="flex items-center gap-1.5 text-[11px]" title="Service order decides who is treated next. 'AI priority' uses the TriageAI score; 'First come, first served' treats patients in arrival order and ignores the score.">
+              <div class="flex items-center gap-1.5 text-[11px]" title="Service order decides who is treated next. 'AI priority' uses the TriageAI score; 'Triage level, then arrival' uses the score only to pick the queue, then arrival order inside it; 'First come, first served' treats patients in arrival order and ignores the score.">
                 <span class="font-semibold text-slate-500">Service order:</span>
                 <div class="seg-group" role="group" aria-label="Service order">
                   <button type="button" class="seg-mini" data-order="priority" onclick="setServiceOrder('priority')">AI priority</button>
+                  <button type="button" class="seg-mini" data-order="lane" onclick="setServiceOrder('lane')" title="Queue 1 first, then Queue 2, then Queue 3; arrival order within each queue">Triage level, then arrival</button>
                   <button type="button" class="seg-mini" data-order="fifo" onclick="setServiceOrder('fifo')">First come, first served</button>
                 </div>
               </div>
@@ -807,7 +808,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
         <div>
           <h3 class="text-lg font-bold text-[#0E3B43]">5. Patient Attributes (hypothetical personas)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">Base acuity is a hypothetical severity score from vital signs. Arrival order is only used by service-order rule S2 (Section 4b). The other attributes decide which patient rules apply.</p>
+          <p class="text-xs text-slate-500 mt-0.5">Base acuity is a hypothetical severity score from vital signs. Arrival order is only used by service-order rules S2 and S3 (Section 4b). The other attributes decide which patient rules apply.</p>
         </div>
         <table class="w-full text-left border-collapse text-xs min-w-[680px]">
           <thead><tr class="bg-slate-50 text-[#0E3B43] font-mono border-b-2 border-slate-200"><th class="py-2.5 px-3">Patient</th><th class="py-2.5 px-3 text-center">Arrival order</th><th class="py-2.5 px-3 text-center">Base acuity</th><th class="py-2.5 px-3 text-center">Predicted survival</th><th class="py-2.5 px-3 text-center">Vulnerable</th><th class="py-2.5 px-3 text-center">Digital records</th><th class="py-2.5 px-3 text-center">Cost flag</th><th class="py-2.5 px-3 text-center">Under-represented in vendor data</th></tr></thead>
@@ -928,7 +929,7 @@
               </tr>
               <tr>
                 <td class="py-3 px-3 font-semibold text-[#0E3B43]">Claude (Anthropic)</td>
-                <td class="py-3 px-3">Reviewing the draft against the project instructions; redesigning the decision variables and rule weights; suggesting sources; restructuring the simulator code; drafting the assumption and limitation text for patient rules P1–P6; rewriting the trade-off explanation logic; adding the first-come, first-served service-order baseline (rules S1–S2); editing Page 1 wording to match the model; and running an automated check of all 216 decision combinations.</td>
+                <td class="py-3 px-3">Reviewing the draft against the project instructions; redesigning the decision variables and rule weights; suggesting sources; restructuring the simulator code; drafting the assumption and limitation text for patient rules P1–P6; rewriting the trade-off explanation logic; adding the first-come, first-served and triage-level service orders (rules S1–S3); restyling the colour scheme, navigation tabs and patient portraits; editing Page 1 wording to match the model; and running an automated check of all 216 decision combinations.</td>
                 <td class="py-3 px-3">Group members opened each cited source and confirmed it supports the rule that cites it, including the specific RA 10173 sections and ACM Code principles. We reviewed every rule weight, assumption and limitation as a group and revised those we disagreed with. We re-tested the three presets and a sample of custom combinations by hand in the browser, compared each patient's score with the audit breakdown, and confirmed the 216-combination results reported on Page 3.</td>
               </tr>
               <tr>
@@ -1355,7 +1356,13 @@ const SERVICE_ORDER_RULES = [
     because: 'FIFO treats everyone the same and uses no personal data, so no proxy or missing-data bias can push anyone back; but it ignores need, so critically ill late arrivals wait behind minor early ones.',
     source: 'Persad et al. (2009); Gilboy et al. (2020)', concept: 'Ethical frameworks (procedural equality vs. need); Equity',
     assumption: 'Arrival order is the only ordering information; the six personas arrive in the order shown in Table 5. Processing time per patient is kept the same as under AI priority, so only the order differs.',
-    limitation: 'Persad et al. (2009) point out that first-come, first-served favors people who can get in line sooner (closer, better connected, with transport). Real EDs never run pure FIFO for emergencies.' }
+    limitation: 'Persad et al. (2009) point out that first-come, first-served favors people who can get in line sooner (closer, better connected, with transport). Real EDs never run pure FIFO for emergencies.' },
+  { id: 'S3', name: 'Triage level, then arrival',
+    rule: 'IF Service order = Triage level, then arrival, THEN Queue 1 patients are treated before Queue 2, and Queue 2 before Queue 3; within the same queue, patients are treated in arrival order',
+    because: 'This is how triage levels are normally used in an ED: the level says how urgent a patient is, and patients at the same level wait their turn. The AI score only decides the queue, so small score differences inside a queue (including those caused by P1–P6) no longer decide who goes first.',
+    source: 'Gilboy et al. (2020); Persad et al. (2009)', concept: 'Ethical frameworks (need-based with procedural fairness); AI; Equity',
+    assumption: 'The three queues stand in for triage levels; the cut-offs (72 and 48) are the same hypothetical values used everywhere else. Processing time per patient is unchanged, so only the order differs.',
+    limitation: 'Biases in P1–P6 still matter whenever they move a patient across a cut-off (for example, from Queue 1 to Queue 2). A patient who scores 72 and one who scores 99 are treated as equally urgent.' }
 ];
 
 function scorePatient(p, cfg) {
@@ -1371,6 +1378,10 @@ const queueOf = s => s >= 72 ? 1 : (s >= 48 ? 2 : 3);
 // Service-order comparators. byPriority is the original order (stable sort by score).
 const byPriority = (a, b) => b.score - a.score;
 const byArrival = (a, b) => a.seq - b.seq;
+// S3: queue first (Q1 before Q2 before Q3), then arrival order inside the queue.
+const byLane = (a, b) => a.queue - b.queue || a.seq - b.seq;
+const ORDER_SORT = { priority: byPriority, lane: byLane, fifo: byArrival };
+const ORDER_LABEL = { priority: 'AI priority (S1)', fifo: 'First come, first served (S2)', lane: 'Triage level, then arrival (S3)' };
 
 function calculateConsequenceIndicators(cfg) {
   const totals = {}, traces = {};
@@ -1416,7 +1427,7 @@ const Q_COLOR = { 1: '#DC2626', 2: '#D97706', 3: '#059669' };
 
 // ---------- Live patient queue (starts with the 6 personas) ----------
 let simClock = 0;                       // simulated minutes elapsed
-let serviceOrder = 'priority';          // 'priority' = AI score order, 'fifo' = first come, first served
+let serviceOrder = 'priority';          // 'priority' = AI score order (S1), 'fifo' = first come, first served (S2), 'lane' = triage level then arrival (S3)
 const PERSONA_COUNT = PATIENT_PERSONAS.length;
 let nextSeq = PERSONA_COUNT;            // arrival order for walk-ins continues after the 6 personas
 let liveQueue = PATIENT_PERSONAS.map(p => ({ ...p, arrivedAt: 0 }));
@@ -1521,7 +1532,7 @@ function renderSimulator(isFirstLoad = false, changeLabel = null) {
   });
   // Priority rank (by AI score) is always computed so FIFO can be compared against it.
   [...evaluated].sort(byPriority).forEach((p, i) => p.priRank = i + 1);
-  evaluated.sort(serviceOrder === 'fifo' ? byArrival : byPriority);
+  evaluated.sort(ORDER_SORT[serviceOrder]);
 
   const movedUpNames = [], deferredNames = [], moves = [];
   evaluated.forEach((p, idx) => {
@@ -2015,6 +2026,12 @@ function renderDynamicExplanations(evaluated, totals, activeInteractions, movedU
     if (late.length) loses.push(`<p>• <strong>Critically ill patients behind earlier arrivals</strong> wait past the ${OPS.q1TargetMin}-min Queue 1 target: ${names(late)}.</p>`);
     if (behind.length) loses.push(`<p>• <strong>Pushed back by arrival order:</strong> ${behind.map(p => `<strong>${p.name}</strong> (#${p.priRank} → #${p.rank})`).join(', ')}.</p>`);
   }
+  if (serviceOrder === 'lane') {
+    const ahead = evaluated.filter(p => p.rank < p.priRank);
+    const behind = evaluated.filter(p => p.rank > p.priRank);
+    if (ahead.length) gains.push(`<p>• <strong>Earlier arrivals in the same queue</strong> are seen before higher-scored later arrivals: ${ahead.map(p => `<strong>${p.name}</strong> (#${p.priRank} → #${p.rank})`).join(', ')}.</p>`);
+    if (behind.length) loses.push(`<p>• <strong>Higher-scored patients who arrived later in the same queue</strong> wait longer: ${behind.map(p => `<strong>${p.name}</strong> (#${p.priRank} → #${p.rank})`).join(', ')}.</p>`);
+  }
   if (scored && q1.length) gains.push(`<p>• <strong>Immediate care (Queue 1):</strong> ${names(q1)}.</p>`);
   const p1 = hits('P1').filter(p => p.survival === 'high'); if (scored && p1.length) gains.push(`<p>• <strong>Patients expected to recover fully</strong> gain from survival weighting: ${names(p1)}.</p>`);
   const p2 = hits('P2'); if (scored && p2.length) gains.push(`<p>• <strong>Vulnerable patients</strong> gain priority: ${names(p2)}.</p>`);
@@ -2059,6 +2076,9 @@ function renderDynamicExplanations(evaluated, totals, activeInteractions, movedU
     }
   }
   tradeoffText += ` In a public ER, every safeguard is paid for in time, staff effort, data or energy.`;
+  if (serviceOrder === 'lane') {
+    tradeoffText = `<strong>Triage level, then arrival (rule S3):</strong> the AI score only decides which queue a patient joins; inside a queue, patients are seen in arrival order. Score differences inside a queue, and the biases behind them, stop deciding who goes first, but a bias that pushes someone across a cut-off still moves them a whole queue. <strong>With the current decisions:</strong> ` + tradeoffText.replace('<strong>Where this setup pays:</strong> ', '');
+  }
   if (serviceOrder === 'fifo') {
     const activeRules = [...new Set(evaluated.flatMap(p => p.breakdown.slice(1).map(b => b.label.split(' · ')[0])))].sort();
     tradeoffText = `<strong>First come, first served (rule S2):</strong> no one is pushed back by a biased score, but need is ignored, so the sickest patients can wait longest. TriageAI still scores every patient${activeRules.length ? ` (score rules active: ${activeRules.join(', ')})` : ''} and the lanes show that score, but it does not decide who is treated next. <strong>If you switch back to AI priority:</strong> ` + tradeoffText.replace('<strong>Where this setup pays:</strong> ', '');
@@ -2156,14 +2176,14 @@ function openAuditModal(patientId) {
   const q = queueOf(ev.score);
   document.getElementById('audit-modal-avatar').innerHTML = renderPersonaAvatar(persona);
   document.getElementById('audit-modal-title').textContent = `${persona.name} (${persona.age})`;
-  document.getElementById('audit-modal-subtitle').textContent = `${persona.role} · Position in line #${persona.rank || '-'} (${serviceOrder === 'fifo' ? 'first come, first served' : 'AI priority'})`;
+  document.getElementById('audit-modal-subtitle').textContent = `${persona.role} · Position in line #${persona.rank || '-'} (${ORDER_LABEL[serviceOrder]})`;
   document.getElementById('audit-modal-vitals').textContent = persona.vitals;
   document.getElementById('audit-modal-condition').textContent = persona.condition;
   document.getElementById('audit-modal-tag').textContent = persona.contextTag;
   document.getElementById('audit-modal-total').textContent = `Triage Score: ${ev.score} / 100`;
   const inLine = lastEvaluated.find(x => x.id === persona.id);
   document.getElementById('audit-modal-order').innerHTML = inLine
-    ? `Arrival #${persona.seq} · Position under <strong>AI priority (S1)</strong>: #${inLine.priRank} · under <strong>First come, first served (S2)</strong>: #${[...lastEvaluated].sort(byArrival).findIndex(x => x.id === persona.id) + 1} <span class="text-slate-400">(current: ${serviceOrder === 'fifo' ? 'S2' : 'S1'})</span>`
+    ? `Arrival #${persona.seq} · Position under <strong>AI priority (S1)</strong>: #${inLine.priRank} · under <strong>Triage level, then arrival (S3)</strong>: #${[...lastEvaluated].sort(byLane).findIndex(x => x.id === persona.id) + 1} · under <strong>First come, first served (S2)</strong>: #${[...lastEvaluated].sort(byArrival).findIndex(x => x.id === persona.id) + 1} <span class="text-slate-400">(current: ${ORDER_LABEL[serviceOrder].slice(-3, -1)})</span>`
     : `Arrival #${persona.seq} · already treated`;
   const pill = document.getElementById('audit-modal-queue-pill');
   pill.textContent = q === 1 ? 'Queue 1 · Immediate' : q === 2 ? 'Queue 2 · Urgent' : 'Queue 3 · Standard';
@@ -2318,13 +2338,12 @@ function openAuditModal(patientId) {
       serviceOrder = order;
       syncServiceOrderUI();
       renderSimulator(false);
-      const isFifo = order === 'fifo';
       const shifted = lastEvaluated.filter(p => p.rank !== p.priRank)
         .map(p => `<span class="move-pill ${p.rank < p.priRank ? 'up' : 'down'}">${p.name} #${p.priRank}→#${p.rank}</span>`).join(' ');
-      flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">ORDER</span> <strong>Service order → ${isFifo ? 'First come, first served (S2)' : 'AI priority (S1)'}</strong>
+      flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">ORDER</span> <strong>Service order → ${ORDER_LABEL[order]}</strong>
         <span class="text-slate-300">|</span> <span class="text-slate-500">no score or indicator changes</span>
         <span class="text-slate-300">|</span> <span class="text-slate-500">Q1 past ${OPS.q1TargetMin}-min target <strong class="text-slate-700">${beforeBreach} → ${lastOps.q1Breach}</strong> · Q1 avg wait <strong class="text-slate-700">${beforeAvg ?? '–'} → ${lastOps.q1Avg} min</strong> · satisfaction <strong class="text-slate-700">${lastOps.sat}</strong></span>
-        ${isFifo && shifted ? `<span class="text-slate-300">|</span> <span class="text-slate-500">vs AI priority:</span> ${shifted}` : ''}`);
+        ${order !== 'priority' && shifted ? `<span class="text-slate-300">|</span> <span class="text-slate-500">vs AI priority:</span> ${shifted}` : ''}`);
     }
     function syncServiceOrderUI() {
       const isFifo = serviceOrder === 'fifo';
@@ -2332,7 +2351,9 @@ function openAuditModal(patientId) {
       document.getElementById('fifo-dash-note').classList.toggle('hidden', !isFifo);
       document.getElementById('queue-subtitle').textContent = isFifo
         ? 'First come, first served: treated in arrival order. Lanes still show the AI score for comparison.'
-        : 'Patients glide between lanes the moment a decision changes.';
+        : serviceOrder === 'lane'
+          ? 'Triage level, then arrival: Queue 1 first, then Queue 2, then Queue 3; arrival order inside each queue.'
+          : 'Patients glide between lanes the moment a decision changes.';
     }
     function flashVarBlock(key) {
       const b = document.getElementById(`vb-${key}`);
