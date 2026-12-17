@@ -4,31 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Public Hospital AI Triage — Healthcare Prioritization Ethics Simulator | IS 201</title>
+  <meta name="claude:search" content="A four-page AI triage ethics simulator for a public hospital emergency room, in a clinical teal design. Users change policy decisions and watch patients move between triage queues." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['Source Serif 4', 'Georgia', 'serif'],
+            serif: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             navy: {
-              950: '#071427',
-              900: '#0B1F3A',
-              800: '#13294B',
-              700: '#1D3A66',
-              600: '#2A4F86',
+              950: '#092A30',
+              900: '#0E3B43',
+              800: '#165863',
+              700: '#1E6B75',
+              600: '#2A8590',
             },
             gold: {
-              DEFAULT: '#D4A73C',
-              light: '#F6EDD6',
-              dark: '#9A741E',
+              DEFAULT: '#56C7BA',
+              light: '#DDF3F0',
+              dark: '#1B6E66',
             },
             triage: {
               immediate: '#DC2626',
@@ -75,27 +76,27 @@
     }
 
     /* ================= v11 · Compact simulator styles ================= */
-    .preset-btn { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px; border: 1px solid #E2E8F0; background: #fff; color: #0B1F3A; transition: all .2s; }
-    .preset-btn:hover { border-color: #94A3B8; background: #F8FAFC; }
-    .preset-btn.active { background: #D4A73C; border-color: #D4A73C; color: #0B1F3A; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+    .preset-btn { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 8px; border: 1px solid #E2E8F0; background: #fff; color: #0E3B43; transition: all .2s; }
+    .preset-btn:hover { border-color: #94A3B8; background: #F1F7F6; }
+    .preset-btn.active { background: #56C7BA; border-color: #56C7BA; color: #0E3B43; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
     .seg-group { display: inline-flex; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 8px; padding: 2px; gap: 2px; }
     .seg-mini { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 6px; color: #475569; transition: all .2s; }
-    .seg-mini.active { background: #0B1F3A; color: #fff; }
+    .seg-mini.active { background: #0E3B43; color: #fff; }
     .q-btn { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 8px; transition: all .2s; }
 
     /* Decision blocks */
-    .var-block { padding: 8px; border-radius: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; transition: background-color .4s, border-color .4s; }
-    .var-block.flash { background: #FEF9EC; border-color: #D4A73C; }
+    .var-block { padding: 8px; border-radius: 12px; background: #F1F7F6; border: 1px solid #E2E8F0; transition: background-color .4s, border-color .4s; }
+    .var-block.flash { background: #EEF9F7; border-color: #56C7BA; }
     .var-seg { display: grid; gap: 3px; background: #E2E8F0; padding: 3px; border-radius: 9px; }
     .var-btn { font-size: 11px; font-weight: 600; line-height: 1.15; padding: 6px 4px; border-radius: 7px; color: #334155; background: transparent; transition: all .2s; text-align: center; }
-    .var-btn:hover { background: #fff; color: #0B1F3A; }
-    .var-btn.active { background: #0B1F3A; color: #fff; box-shadow: 0 1px 3px rgba(11,31,58,.35); }
-    .var-btn.active .opt-tag { color: #D4A73C; }
+    .var-btn:hover { background: #fff; color: #0E3B43; }
+    .var-btn.active { background: #0E3B43; color: #fff; box-shadow: 0 1px 3px rgba(14,59,67,.35); }
+    .var-btn.active .opt-tag { color: #56C7BA; }
     .opt-tag { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; color: #94A3B8; margin-top: 1px; }
 
     /* Change ticker */
     .ticker.flash { animation: tickerFlash 1.2s ease; }
-    @keyframes tickerFlash { 0% { background: #F6EDD6; border-color: #D4A73C; } 100% { background: #fff; border-color: #E2E8F0; } }
+    @keyframes tickerFlash { 0% { background: #DDF3F0; border-color: #56C7BA; } 100% { background: #fff; border-color: #E2E8F0; } }
     .fx-chip { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 9999px; border: 1px solid; }
     .fx-chip.pos { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
     .fx-chip.neg { background: #FFF1F2; color: #BE123C; border-color: #FECDD3; }
@@ -104,11 +105,11 @@
     .ops-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
     @media (min-width: 640px) { .ops-grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
     @media (min-width: 1100px) { .ops-grid { grid-template-columns: repeat(6, minmax(0,1fr)); } }
-    .ops-card { position: relative; padding: 7px 8px 5px; border-radius: 10px; border: 1px solid #E2E8F0; background: #F8FAFC; overflow: hidden; transition: background-color .6s, border-color .6s; cursor: help; }
+    .ops-card { position: relative; padding: 7px 8px 5px; border-radius: 10px; border: 1px solid #E2E8F0; background: #F1F7F6; overflow: hidden; transition: background-color .6s, border-color .6s; cursor: help; }
     .ops-card.good { background: #ECFDF5; border-color: #A7F3D0; }
     .ops-card.bad { background: #FFF1F2; border-color: #FECDD3; }
     .ops-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ops-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 800; color: #0B1F3A; line-height: 1.15; }
+    .ops-val { font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 800; color: #0E3B43; line-height: 1.15; }
     .ops-unit { font-size: 10px; font-weight: 600; color: #64748B; margin-left: 1px; }
     .ops-sub { font-size: 9.5px; color: #64748B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 13px; }
     .ops-delta { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; margin-left: 4px; }
@@ -145,14 +146,14 @@
     /* Ranked queue rows */
     .q-row { display: grid; grid-template-columns: 34px minmax(130px,1.5fr) minmax(90px,1fr) 52px 62px; align-items: center; gap: 8px; padding: 6px 12px; }
     @media (min-width: 768px) { .q-row { grid-template-columns: 34px minmax(130px,1.4fr) minmax(90px,1fr) 52px 62px minmax(120px,1.4fr); } }
-    .q-head { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+    .q-head { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; background: #F1F7F6; border-bottom: 1px solid #E2E8F0; }
     .q-item { border-bottom: 1px solid #F1F5F9; border-left: 4px solid transparent; background: #fff; cursor: pointer; transition: background-color .5s; will-change: transform; }
-    .q-item:hover { background: #F8FAFC; }
+    .q-item:hover { background: #F1F7F6; }
     .q-item.q1 { border-left-color: #DC2626; } .q-item.q2 { border-left-color: #D97706; } .q-item.q3 { border-left-color: #059669; }
     .q-item.hl-up { background: #ECFDF5; } .q-item.hl-down { background: #FFF1F2; }
     .q-item.row-enter { animation: rowEnter .55s cubic-bezier(.22,1,.36,1); }
     .q-item.row-exit { animation: rowExit .45s ease forwards; }
-    @keyframes rowEnter { 0% { opacity: 0; transform: translateX(40px); background: #F6EDD6; } 100% { opacity: 1; transform: none; } }
+    @keyframes rowEnter { 0% { opacity: 0; transform: translateX(40px); background: #DDF3F0; } 100% { opacity: 1; transform: none; } }
     @keyframes rowExit { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-60px); background: #D1FAE5; } }
     .score-track { position: relative; height: 7px; background: #E2E8F0; border-radius: 9999px; overflow: hidden; }
     .score-fill { height: 100%; border-radius: 9999px; transition: width .6s cubic-bezier(.22,1,.36,1), background-color .4s; }
@@ -164,7 +165,7 @@
     .move-pill { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 9999px; border: 1px solid; white-space: nowrap; }
     .move-pill.up { background: #D1FAE5; color: #065F46; border-color: #A7F3D0; }
     .move-pill.down { background: #FFE4E6; color: #9F1239; border-color: #FECDD3; }
-    .move-pill.new { background: #F6EDD6; color: #9A741E; border-color: #E9D29A; }
+    .move-pill.new { background: #DDF3F0; color: #1B6E66; border-color: #A9E1DA; }
 
     /* Indicator rows */
     .ind-row { padding: 5px 7px; border-radius: 9px; border: 1px solid transparent; transition: background-color .6s, border-color .6s; }
@@ -172,7 +173,7 @@
     .ind-row.pulse-neg { background: #FFF1F2; border-color: #FECDD3; }
     .ind-track { position: relative; height: 6px; background: #E2E8F0; border-radius: 9999px; overflow: visible; }
     .ind-fill { height: 100%; border-radius: 9999px; transition: width .6s cubic-bezier(.22,1,.36,1); }
-    .ind-ghost { position: absolute; top: -3px; height: 12px; width: 2px; background: #D4A73C; border-radius: 2px; transition: left .25s; }
+    .ind-ghost { position: absolute; top: -3px; height: 12px; width: 2px; background: #56C7BA; border-radius: 2px; transition: left .25s; }
     .ind-mid { position: absolute; left: 50%; top: -2px; height: 10px; width: 1px; background: #64748B; opacity: .5; }
     .ind-trace { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #64748B; background: #fff; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px 6px; margin-top: 4px; line-height: 1.5; }
     details.ind-details > summary { list-style: none; cursor: pointer; }
@@ -183,8 +184,8 @@
     .bars-wrap .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
     .bars-wrap .bar { width: 70%; border-radius: 6px 6px 2px 2px; transition: height .6s cubic-bezier(.22,1,.36,1); position: relative; }
     .bars-wrap .bar-prev { position: absolute; width: 80%; border-top: 2px dotted #94A3B8; transition: bottom .6s; }
-    .bars-wrap .bar-prev.preview { border-top: 2px dashed #D4A73C; }
-    .bars-wrap .bar-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; color: #0B1F3A; margin-bottom: 2px; }
+    .bars-wrap .bar-prev.preview { border-top: 2px dashed #56C7BA; }
+    .bars-wrap .bar-val { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; color: #0E3B43; margin-bottom: 2px; }
     .bars-line50 { position: absolute; left: 0; right: 0; border-top: 1px dashed #CBD5E1; }
 
     /* Dashboard-on-top layout override */
@@ -198,28 +199,35 @@
     @media (prefers-reduced-motion: reduce) {
       .token, .q-item, .score-fill, .ind-fill, .bars-wrap .bar, .ops-meter > div { transition: none !important; animation: none !important; }
     }
+
+    /* Nav tabs: page number on top, page name below; 2x2 grid on phones */
+    .page-nav-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 14px !important; line-height: 1.15; text-align: left; }
+    .page-nav-btn .nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; opacity: .8; }
+    .page-nav-btn .nav-label { font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .page-nav-btn:focus-visible { outline: 2px solid #DDF3F0; outline-offset: 2px; }
+    @media (max-width: 639px) { .page-nav-btn { min-height: 48px; min-width: 0; } .page-nav-btn .nav-label { font-size: 13px; white-space: normal; } }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-[#F6EDD6] selection:text-[#0B1F3A] min-h-screen flex flex-col">
+<body class="bg-[#F1F7F6] text-slate-900 font-sans antialiased selection:bg-[#DDF3F0] selection:text-[#0E3B43] min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
-  <!-- TOP NAVIGATION HEADER (Deep Navy #0B1F3A + Warm Gold #D4A73C Accents) -->
+  <!-- TOP NAVIGATION HEADER (Deep Navy #0E3B43 + Warm Gold #56C7BA Accents) -->
   <!-- ===================================================================== -->
-  <header class="bg-[#0B1F3A] text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
+  <header class="bg-[#0E3B43] text-white border-b border-slate-800 sticky top-0 z-40 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
         <!-- Course & Project Brand -->
         <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-10 h-10 rounded-xl bg-[#13294B] border border-[#D4A73C]/40 flex items-center justify-center shrink-0 shadow-inner group-hover:border-[#D4A73C] transition-colors">
+          <div class="w-10 h-10 rounded-xl bg-[#165863] border border-[#56C7BA]/40 flex items-center justify-center shrink-0 shadow-inner group-hover:border-[#56C7BA] transition-colors">
             <!-- Medical Cross + Ethical Balance Emblem -->
-            <svg class="w-5 h-5 text-[#D4A73C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-5 h-5 text-[#56C7BA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v18M3 12h18" />
               <circle cx="12" cy="12" r="9" class="opacity-35" />
             </svg>
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#D4A73C]/20 text-[#F6EDD6] border border-[#D4A73C]/40">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#56C7BA]/20 text-[#DDF3F0] border border-[#56C7BA]/40">
                 IS 201 · Final Group Project
               </span>
               <span id="header-group-badge" class="text-[11px] font-mono text-slate-300 hidden sm:inline">
@@ -233,18 +241,18 @@
         </a>
 
         <!-- 4-Page Navigation Tabs -->
-        <nav class="flex items-center bg-[#071427] p-1 rounded-xl border border-slate-800 overflow-x-auto" aria-label="Primary 4-Page Navigation">
+        <nav class="grid grid-cols-2 gap-1 sm:flex sm:items-center bg-[#092A30] p-1 rounded-xl border border-slate-800" aria-label="Primary 4-Page Navigation">
           <button type="button" data-page="home" onclick="navigateTo('home')" class="page-nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-            Page 1 · Home
+            <span class="nav-num">Page 1</span><span class="nav-label">Home</span>
           </button>
           <button type="button" data-page="simulator" onclick="navigateTo('simulator')" class="page-nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-            Page 2 · Simulator
+            <span class="nav-num">Page 2</span><span class="nav-label">Simulator</span>
           </button>
           <button type="button" data-page="model" onclick="navigateTo('model')" class="page-nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-            Page 3 · How the Model Works
+            <span class="nav-num">Page 3</span><span class="nav-label">How the Model Works</span>
           </button>
           <button type="button" data-page="references" onclick="navigateTo('references')" class="page-nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap">
-            Page 4 · References, AI Use &amp; Contributions
+            <span class="nav-num">Page 4</span><span class="nav-label">References &amp; Contributions</span>
           </button>
         </nav>
       </div>
@@ -261,11 +269,11 @@
     <!-- =================================================================== -->
     <section id="page-home" class="page-view space-y-8">
       <!-- Hero Banner -->
-      <div class="bg-[#0B1F3A] text-white rounded-2xl border border-slate-800 p-6 sm:p-10 shadow-lg relative overflow-hidden">
-        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#D4A73C]/10 blur-2xl pointer-events-none"></div>
+      <div class="bg-[#0E3B43] text-white rounded-2xl border border-slate-800 p-6 sm:p-10 shadow-lg relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#56C7BA]/10 blur-2xl pointer-events-none"></div>
         <div class="relative max-w-4xl space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#13294B] border border-[#D4A73C]/40 text-xs font-mono text-[#F6EDD6]">
-            <span class="w-2 h-2 rounded-full bg-[#D4A73C]"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#165863] border border-[#56C7BA]/40 text-xs font-mono text-[#DDF3F0]">
+            <span class="w-2 h-2 rounded-full bg-[#56C7BA]"></span>
             Scenario Theme: Healthcare Prioritization in Public Emergency Medicine
           </div>
           <h2 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
@@ -275,10 +283,10 @@
             When an overcrowded public hospital emergency department deploys an algorithmic triage system to allocate scarce resuscitation bays, every weight inside the code becomes a moral choice. Explore how the prioritization basis, the data collected, the model's training data, clinician oversight, transparency, and model hosting determine who receives immediate life-saving care—and who is left waiting.
           </p>
           <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="button" onclick="navigateTo('simulator')" class="px-5 py-2.5 rounded-xl bg-[#D4A73C] hover:bg-[#c3962e] text-[#0B1F3A] font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <button type="button" onclick="navigateTo('simulator')" class="px-5 py-2.5 rounded-xl bg-[#56C7BA] hover:bg-[#3FB3A6] text-[#0E3B43] font-bold text-xs sm:text-sm shadow-sm transition-colors">
               Launch Interactive ER Triage Simulator →
             </button>
-            <button type="button" onclick="navigateTo('model')" class="px-4 py-2.5 rounded-xl bg-[#13294B] hover:bg-[#1D3A66] text-white border border-slate-700 font-semibold text-xs sm:text-sm transition-colors">
+            <button type="button" onclick="navigateTo('model')" class="px-4 py-2.5 rounded-xl bg-[#165863] hover:bg-[#1E6B75] text-white border border-slate-700 font-semibold text-xs sm:text-sm transition-colors">
               Inspect Rules &amp; Mathematical Model
             </button>
           </div>
@@ -289,10 +297,10 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
           <div>
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#9A741E] bg-[#F6EDD6] px-2.5 py-1 rounded-md">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#1B6E66] bg-[#DDF3F0] px-2.5 py-1 rounded-md">
               Project Team Roster
             </span>
-            <h3 id="home-group-name" class="text-lg sm:text-xl font-bold text-[#0B1F3A] mt-2">
+            <h3 id="home-group-name" class="text-lg sm:text-xl font-bold text-[#0E3B43] mt-2">
               Group Name Placeholder
             </h3>
           </div>
@@ -311,8 +319,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
           <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#0B1F3A]"></span>
-            <h3 class="text-lg font-bold text-[#0B1F3A]">Scenario Overview &amp; Societal Significance</h3>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#0E3B43]"></span>
+            <h3 class="text-lg font-bold text-[#0E3B43]">Scenario Overview &amp; Societal Significance</h3>
           </div>
           <p class="text-sm text-slate-600 leading-relaxed">
             Public tertiary hospitals serve as the primary healthcare safety net for daily-wage workers, indigent families, senior citizens, and emergency trauma victims. During surge hours, emergency rooms face severe bottlenecks: resuscitation bays, ventilators, and emergency physicians are outnumbered by incoming patients with competing acute needs.
@@ -328,30 +336,30 @@
         <!-- Core Ethical Tensions Summary Card -->
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-4">
           <div>
-            <h3 class="text-base font-bold text-[#0B1F3A] pb-3 border-b border-slate-100">
+            <h3 class="text-base font-bold text-[#0E3B43] pb-3 border-b border-slate-100">
               Four Competing Ethical Tensions in TriageAI
             </h3>
             <div class="space-y-3.5 mt-4 text-xs">
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="font-bold text-[#0B1F3A]">1. Saving the Most Lives vs. Helping the Worst-Off</div>
+                <div class="font-bold text-[#0E3B43]">1. Saving the Most Lives vs. Helping the Worst-Off</div>
                 <p class="text-slate-600 mt-1 leading-relaxed">
                   Ranking by predicted survival (utilitarian) favors young patients who recover fully; adding priority for vulnerable patients (Rawlsian) protects the elderly and indigent but slows care for others.
                 </p>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="font-bold text-[#0B1F3A]">2. Data Richness vs. Informational Privacy (RA 10173)</div>
+                <div class="font-bold text-[#0E3B43]">2. Data Richness vs. Informational Privacy (RA 10173)</div>
                 <p class="text-slate-600 mt-1 leading-relaxed">
                   Full EHR and socioeconomic data enrich risk prediction, yet expose sensitive records, and treating missing records as low risk punishes seniors and the poor who have little digital history.
                 </p>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="font-bold text-[#0B1F3A]">3. Automation Speed vs. Clinician Accountability</div>
+                <div class="font-bold text-[#0E3B43]">3. Automation Speed vs. Clinician Accountability</div>
                 <p class="text-slate-600 mt-1 leading-relaxed">
                   Autonomous black-box routing clears queues rapidly, whereas mandatory MD verification and explainable criteria protect safety at the cost of intake speed.
                 </p>
               </div>
               <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div class="font-bold text-[#0B1F3A]">4. Cloud Compute Power vs. Environmental Sustainability</div>
+                <div class="font-bold text-[#0E3B43]">4. Cloud Compute Power vs. Environmental Sustainability</div>
                 <p class="text-slate-600 mt-1 leading-relaxed">
                   External heavy-LLM clusters expand PHI breach surfaces and energy/water consumption compared to localized hospital edge servers.
                 </p>
@@ -364,7 +372,7 @@
       <!-- Stakeholder Analysis Grid (4 Required Stakeholder Cards) -->
       <div class="space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">Stakeholder Analysis</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">Stakeholder Analysis</h3>
           <p class="text-xs text-slate-500 mt-0.5">Interests, moral rights, structural vulnerabilities, and institutional power across affected groups.</p>
         </div>
 
@@ -377,7 +385,7 @@
               </span>
               <span class="text-xs text-slate-400 font-mono">Care Recipients</span>
             </div>
-            <h4 class="text-base font-bold text-[#0B1F3A]">Vulnerable &amp; Indigent ER Patients</h4>
+            <h4 class="text-base font-bold text-[#0E3B43]">Vulnerable &amp; Indigent ER Patients</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
               Includes elderly citizens without smartphones (Lola Elena), malnourished infants from low-income communities (Baby Kiko), and chronically ill daily-wage laborers (Carlos).
             </p>
@@ -401,7 +409,7 @@
               </span>
               <span class="text-xs text-slate-400 font-mono">Clinical Staff</span>
             </div>
-            <h4 class="text-base font-bold text-[#0B1F3A]">Triage Nurses &amp; Emergency Physicians</h4>
+            <h4 class="text-base font-bold text-[#0E3B43]">Triage Nurses &amp; Emergency Physicians</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
               Overstretched public hospital clinicians (one of them, Nurse Sofia, also appears in the simulator as a patient) legally and ethically accountable for patient survival under severe resource constraints.
             </p>
@@ -425,7 +433,7 @@
               </span>
               <span class="text-xs text-slate-400 font-mono">System Owners</span>
             </div>
-            <h4 class="text-base font-bold text-[#0B1F3A]">Public Hospital Administration &amp; IT Governance</h4>
+            <h4 class="text-base font-bold text-[#0E3B43]">Public Hospital Administration &amp; IT Governance</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
               Hospital directors, health informatics engineers, and procurement officers responsible for ER throughput, cybersecurity, budget sustainability, and compliance.
             </p>
@@ -449,7 +457,7 @@
               </span>
               <span class="text-xs text-slate-400 font-mono">Public Sphere</span>
             </div>
-            <h4 class="text-base font-bold text-[#0B1F3A]">Public Health Regulators &amp; Society</h4>
+            <h4 class="text-base font-bold text-[#0E3B43]">Public Health Regulators &amp; Society</h4>
             <p class="text-xs text-slate-600 leading-relaxed">
               The National Privacy Commission (NPC), Department of Health (DOH), taxpayers, and the broader public whose trust sustains public healthcare institutions.
             </p>
@@ -471,10 +479,10 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0B1F3A] bg-slate-100 px-2.5 py-1 rounded">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0E3B43] bg-slate-100 px-2.5 py-1 rounded">
               Required Video Deliverable · 10–12 Minutes
             </span>
-            <h3 class="text-lg font-bold text-[#0B1F3A] mt-2">Project Presentation &amp; Live Simulator Walkthrough</h3>
+            <h3 class="text-lg font-bold text-[#0E3B43] mt-2">Project Presentation &amp; Live Simulator Walkthrough</h3>
           </div>
           <span class="text-xs font-mono text-slate-500">All group members appear on camera as talking heads</span>
         </div>
@@ -482,7 +490,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Responsive 16:9 YouTube Embed Container -->
           <div class="lg:col-span-7 space-y-3">
-            <div id="youtube-embed-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 bg-[#0B1F3A] shadow-inner">
+            <div id="youtube-embed-wrapper" class="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 bg-[#0E3B43] shadow-inner">
               <!-- Populated by renderYouTubeEmbed() based on PROJECT_CONFIG.youtubeVideoId -->
             </div>
 
@@ -491,8 +499,8 @@
               <label for="yt-test-input" class="text-[11px] font-mono font-semibold text-slate-600 shrink-0">
                 Preview YouTube ID/URL:
               </label>
-              <input id="yt-test-input" type="text" placeholder="Paste YouTube link or 11-char ID (e.g., dQw4w9WgXcQ)" class="flex-1 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-[#0B1F3A]" />
-              <button type="button" onclick="previewCustomYouTube()" class="px-3 py-1.5 rounded-lg bg-[#0B1F3A] hover:bg-[#13294B] text-white text-xs font-semibold transition-colors shrink-0">
+              <input id="yt-test-input" type="text" placeholder="Paste YouTube link or 11-char ID (e.g., dQw4w9WgXcQ)" class="flex-1 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-[#0E3B43]" />
+              <button type="button" onclick="previewCustomYouTube()" class="px-3 py-1.5 rounded-lg bg-[#0E3B43] hover:bg-[#165863] text-white text-xs font-semibold transition-colors shrink-0">
                 Load Video
               </button>
             </div>
@@ -500,7 +508,7 @@
 
           <!-- Required 4-Part Video Outline Checklist -->
           <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B1F3A]">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#0E3B43]">
               Required Presentation Structure (In Order)
             </h4>
             <p class="text-xs text-slate-500">
@@ -508,19 +516,19 @@
             </p>
             <ol class="space-y-2.5 text-xs">
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
-                <div class="font-bold text-[#0B1F3A]">1. Scenario &amp; Why It Matters</div>
+                <div class="font-bold text-[#0E3B43]">1. Scenario &amp; Why It Matters</div>
                 <p class="text-slate-600 mt-0.5">Introduce the public hospital ER triage bottleneck, societal significance, and the four affected stakeholder groups.</p>
               </li>
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
-                <div class="font-bold text-[#0B1F3A]">2. Model Walkthrough</div>
+                <div class="font-bold text-[#0E3B43]">2. Model Walkthrough</div>
                 <p class="text-slate-600 mt-0.5">Explain the 6 decision variables, 6 consequence indicators, and key <code>IF… THEN… BECAUSE…</code> rules, including at least one interaction.</p>
               </li>
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
-                <div class="font-bold text-[#0B1F3A]">3. Contrasting Live Demo</div>
+                <div class="font-bold text-[#0E3B43]">3. Contrasting Live Demo</div>
                 <p class="text-slate-600 mt-0.5">Demonstrate how switching between <em>Pure Efficiency Automation</em> and <em>Equity-First Human-in-the-Loop</em> moves patients across triage queues, then compare with the <em>First come, first served</em> baseline.</p>
               </li>
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
-                <div class="font-bold text-[#0B1F3A]">4. Ethical Insights &amp; Limitations</div>
+                <div class="font-bold text-[#0E3B43]">4. Ethical Insights &amp; Limitations</div>
                 <p class="text-slate-600 mt-0.5">Synthesize who gains, who loses, which values are traded off, and what simplifications our hypothetical model cannot capture.</p>
               </li>
             </ol>
@@ -531,7 +539,7 @@
       <!-- Bottom Page Navigation -->
       <div class="flex items-center justify-between pt-4 border-t border-slate-200">
         <span class="text-xs font-mono text-slate-400">Page 1 of 4 · Home</span>
-        <button type="button" onclick="navigateTo('simulator')" class="px-5 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#13294B] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+        <button type="button" onclick="navigateTo('simulator')" class="px-5 py-2.5 rounded-xl bg-[#0E3B43] hover:bg-[#165863] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
           Next: Page 2 · Interactive Simulator →
         </button>
       </div>
@@ -545,16 +553,16 @@
       <!-- Command bar: hypothetical notice + presets + layout/view toggles -->
       <div class="bg-white rounded-2xl border border-slate-200 px-3 py-2.5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2 text-[11px]">
-          <span class="font-mono font-bold px-2 py-0.5 rounded bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/50" title="All patients, scores, weights and cut-offs are illustrative values set by our group. This is not a triage tool.">Hypothetical model</span>
+          <span class="font-mono font-bold px-2 py-0.5 rounded bg-[#DDF3F0] text-[#1B6E66] border border-[#56C7BA]/50" title="All patients, scores, weights and cut-offs are illustrative values set by our group. This is not a triage tool.">Hypothetical model</span>
           <span class="text-slate-500 hidden md:inline">Illustrative values only · not a clinical triage tool ·</span>
-          <a href="#model" onclick="navigateTo('model'); return false;" class="underline font-semibold text-[#0B1F3A]">How the model works</a>
+          <a href="#model" onclick="navigateTo('model'); return false;" class="underline font-semibold text-[#0E3B43]">How the model works</a>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A] mr-1">Presets</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0E3B43] mr-1">Presets</span>
           <button type="button" data-preset="efficiency" onclick="applyPreset('efficiency')" class="preset-btn">1 · Pure Efficiency</button>
           <button type="button" data-preset="privacy" onclick="applyPreset('privacy')" class="preset-btn">2 · Privacy &amp; Oversight</button>
           <button type="button" data-preset="equity" onclick="applyPreset('equity')" class="preset-btn">3 · Equity-First HITL</button>
-          <span id="active-preset-badge" class="ml-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#0B1F3A] text-[#F6EDD6] font-semibold">Pure Efficiency Automation</span>
+          <span id="active-preset-badge" class="ml-1 text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#0E3B43] text-[#DDF3F0] font-semibold">Pure Efficiency Automation</span>
         </div>
         <div class="flex items-center gap-1.5 text-[11px]">
           <span class="font-semibold text-slate-500">Dashboard:</span>
@@ -567,7 +575,7 @@
 
       <!-- Live change ticker: shows the immediate effect of the last switch -->
       <div id="change-ticker" class="ticker rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] text-slate-600 shadow-sm flex flex-wrap items-center gap-x-2 gap-y-1 min-h-[36px]">
-        <span class="font-mono font-bold text-[#0B1F3A]">LIVE</span>
+        <span class="font-mono font-bold text-[#0E3B43]">LIVE</span>
         <span>Switch any decision. Hover an option to preview its effect on the radar before you click.</span>
       </div>
 
@@ -577,7 +585,7 @@
         <!-- ZONE A · Decision controls -->
         <aside class="ctrl-col col-span-12 lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm lg:sticky lg:top-[84px] self-start lg:max-h-[calc(100vh-96px)] overflow-y-auto">
           <div class="px-3 py-2.5 border-b border-slate-100 flex items-center justify-between">
-            <h2 class="text-sm font-bold text-[#0B1F3A]">6 Policy Decisions</h2>
+            <h2 class="text-sm font-bold text-[#0E3B43]">6 Policy Decisions</h2>
             <div class="flex items-center gap-1 text-[10px] font-mono">
               <span class="px-1.5 py-0.5 rounded bg-red-50 text-[#DC2626] border border-red-200 font-bold">Q1 ≥72</span>
               <span class="px-1.5 py-0.5 rounded bg-amber-50 text-[#D97706] border border-amber-200 font-bold">Q2 48–71</span>
@@ -592,7 +600,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="px-3 py-2.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-sm font-bold text-[#0B1F3A]">Live ER Triage Queue</h2>
+                <h2 class="text-sm font-bold text-[#0E3B43]">Live ER Triage Queue</h2>
                 <p id="queue-subtitle" class="text-[11px] text-slate-500">Patients glide between lanes the moment a decision changes.</p>
               </div>
               <div class="flex items-center gap-1.5 text-[11px]" title="Service order decides who is treated next. 'AI priority' uses the TriageAI score; 'First come, first served' treats patients in arrival order and ignores the score.">
@@ -603,9 +611,9 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="addIncomingPatient()" class="q-btn bg-[#0B1F3A] text-white hover:bg-[#13294B]">+ Incoming patient</button>
+                <button type="button" onclick="addIncomingPatient()" class="q-btn bg-[#0E3B43] text-white hover:bg-[#165863]">+ Incoming patient</button>
                 <button type="button" onclick="treatNextPatient()" class="q-btn bg-[#059669] text-white hover:bg-emerald-700">✓ Treat next</button>
-                <button type="button" id="auto-run-btn" onclick="toggleAutoRun()" class="q-btn bg-white text-[#0B1F3A] border border-slate-300 hover:bg-slate-50">▶ Auto-run</button>
+                <button type="button" id="auto-run-btn" onclick="toggleAutoRun()" class="q-btn bg-white text-[#0E3B43] border border-slate-300 hover:bg-slate-50">▶ Auto-run</button>
                 <button type="button" onclick="resetQueue()" class="q-btn bg-white text-slate-600 border border-slate-300 hover:bg-slate-50" title="Restore the 6 original personas">↺ Reset</button>
               </div>
             </div>
@@ -613,7 +621,7 @@
             <!-- ER operations metrics (simulated, illustrative) -->
             <div class="px-3 pt-3">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#0B1F3A]">ER Operations Snapshot</span>
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#0E3B43]">ER Operations Snapshot</span>
                 <span class="text-[10px] font-mono text-slate-400" title="Simulated clock: advances by the processing time each time a patient is treated">Sim clock <span id="sim-clock" class="font-bold text-slate-600">00:00</span></span>
               </div>
               <div id="ops-metrics" class="ops-grid"></div>
@@ -651,7 +659,7 @@
         <aside class="dash-col col-span-12 xl:col-span-3 order-first xl:order-last bg-white rounded-2xl border border-slate-200 shadow-sm xl:sticky xl:top-[84px] self-start">
           <div class="px-3 py-2.5 border-b border-slate-100 flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold text-[#0B1F3A]">Consequence Dashboard</h2>
+              <h2 class="text-sm font-bold text-[#0E3B43]">Consequence Dashboard</h2>
               <p class="text-[10px] text-slate-500">6 indicators · base 50 · 0–100</p>
             </div>
             <div class="seg-group" role="group" aria-label="Chart type">
@@ -659,7 +667,7 @@
               <button type="button" class="seg-mini" data-chartview="bars" onclick="setChartView('bars')">Bars</button>
             </div>
           </div>
-          <div id="fifo-dash-note" class="hidden mx-3 mt-3 p-2 rounded-lg bg-[#F6EDD6] border border-[#D4A73C]/60 text-[10.5px] text-[#0B1F3A] leading-snug">
+          <div id="fifo-dash-note" class="hidden mx-3 mt-3 p-2 rounded-lg bg-[#DDF3F0] border border-[#56C7BA]/60 text-[10.5px] text-[#0E3B43] leading-snug">
             <strong>First come, first served is on.</strong> These indicators still describe the AI policy you configured, but the AI score no longer decides who is treated next. Compare the queue and the ER operations metrics instead.
           </div>
           <div class="dash-inner p-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-1 gap-3 items-center">
@@ -669,9 +677,9 @@
               </div>
               <div id="chart-bars" class="hidden"></div>
               <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-slate-500 mt-1">
-                <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-[#0B1F3A]/70"></span>Current</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 h-2 rounded-sm bg-[#0E3B43]/70"></span>Current</span>
                 <span class="inline-flex items-center gap-1"><span class="w-3 border-t-2 border-dotted border-slate-400"></span>Before last change</span>
-                <span class="inline-flex items-center gap-1"><span class="w-3 border-t-2 border-dashed border-[#D4A73C]"></span>Hover preview</span>
+                <span class="inline-flex items-center gap-1"><span class="w-3 border-t-2 border-dashed border-[#56C7BA]"></span>Hover preview</span>
                 <span class="inline-flex items-center gap-1"><span class="w-3 border-t border-dashed border-slate-300"></span>Base 50</span>
               </div>
             </div>
@@ -692,8 +700,8 @@
         </div>
         <div class="p-3 rounded-2xl bg-white border border-slate-200 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#0B1F3A]">⇄ Trade-offs &amp; interactions</h3>
-            <span id="active-ix-counter" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/40">0 Active Interactions</span>
+            <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#0E3B43]">⇄ Trade-offs &amp; interactions</h3>
+            <span id="active-ix-counter" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#DDF3F0] text-[#1B6E66] border border-[#56C7BA]/40">0 Active Interactions</span>
           </div>
           <div id="explain-tradeoffs" class="text-[11px] text-slate-700 leading-relaxed"></div>
           <div id="explain-active-interactions" class="space-y-1.5"></div>
@@ -706,7 +714,7 @@
           ← Previous: Page 1 · Home
         </button>
         <span class="text-xs font-mono text-slate-400 hidden sm:inline">Page 2 of 4 · Simulator</span>
-        <button type="button" onclick="navigateTo('model')" class="px-5 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#13294B] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+        <button type="button" onclick="navigateTo('model')" class="px-5 py-2.5 rounded-xl bg-[#0E3B43] hover:bg-[#165863] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
           Next: Page 3 · How the Model Works →
         </button>
       </div>
@@ -718,10 +726,10 @@
     <section id="page-model" class="page-view hidden space-y-6">
 
       <!-- Prominent Hypothetical Data Notice Banner -->
-      <div class="bg-[#F6EDD6] border-2 border-[#D4A73C] rounded-2xl p-5 sm:p-6 shadow-sm flex items-start gap-3.5">
-        <div class="w-9 h-9 rounded-xl bg-[#0B1F3A] text-[#D4A73C] flex items-center justify-center shrink-0 font-mono font-bold text-sm">!</div>
+      <div class="bg-[#DDF3F0] border-2 border-[#56C7BA] rounded-2xl p-5 sm:p-6 shadow-sm flex items-start gap-3.5">
+        <div class="w-9 h-9 rounded-xl bg-[#0E3B43] text-[#56C7BA] flex items-center justify-center shrink-0 font-mono font-bold text-sm">!</div>
         <div class="space-y-1">
-          <h2 class="text-sm sm:text-base font-bold text-[#0B1F3A]">Hypothetical Values Notice</h2>
+          <h2 class="text-sm sm:text-base font-bold text-[#0E3B43]">Hypothetical Values Notice</h2>
           <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
             All numbers on this page are <strong>hypothetical</strong>: the indicator baseline of <strong>50</strong>, every rule weight (<strong>±2 to ±12</strong>), the patients' base acuity scores and arrival order, and the queue cut-offs (<strong>Queue 1 ≥ 72</strong>, <strong>Queue 2 = 48–71</strong>, <strong>Queue 3 &lt; 48</strong>). The <em>direction</em> of each rule comes from the cited evidence; the <em>size</em> is our group's judgment. The simulator illustrates ethical trade-offs. It does not predict real clinical outcomes and is not a validated triage protocol.
           </p>
@@ -730,29 +738,29 @@
 
       <!-- 1. Scoring Architecture & Weight Calibration -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
-        <h3 class="text-lg font-bold text-[#0B1F3A]">1. How the Scores Are Calculated</h3>
+        <h3 class="text-lg font-bold text-[#0E3B43]">1. How the Scores Are Calculated</h3>
         <p class="text-sm text-slate-600 leading-relaxed">Every number in the simulator comes from the explicit rules listed on this page. The tables below are generated from the same rule data the simulator runs on, so what you read here is exactly what the code does.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-[#0B1F3A] text-white space-y-2">
-            <div class="text-xs font-mono text-[#D4A73C] uppercase tracking-wider">Formula A · System Indicators</div>
-            <div class="font-mono text-xs sm:text-sm bg-[#071427] p-3 rounded-lg border border-slate-700 text-slate-100">Indicator = clamp<sub>[0,100]</sub>( 50 + Σ main effects + Σ interaction effects )</div>
+          <div class="p-4 rounded-xl bg-[#0E3B43] text-white space-y-2">
+            <div class="text-xs font-mono text-[#56C7BA] uppercase tracking-wider">Formula A · System Indicators</div>
+            <div class="font-mono text-xs sm:text-sm bg-[#092A30] p-3 rounded-lg border border-slate-700 text-slate-100">Indicator = clamp<sub>[0,100]</sub>( 50 + Σ main effects + Σ interaction effects )</div>
             <p class="text-xs text-slate-300 leading-relaxed">Each indicator starts at a neutral 50. The chosen option of each of the 6 decisions adds its main effect (Table 2), then any triggered interaction adds its effect (Section 3).</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="text-xs font-mono text-[#0B1F3A] font-bold uppercase tracking-wider">Formula B · Patient Triage Score</div>
+            <div class="text-xs font-mono text-[#0E3B43] font-bold uppercase tracking-wider">Formula B · Patient Triage Score</div>
             <div class="font-mono text-xs sm:text-sm bg-white p-3 rounded-lg border border-slate-200 text-slate-800">Triage<sub>i</sub> = clamp<sub>[0,100]</sub>( base acuity<sub>i</sub> + Σ patient rules P1–P6 )</div>
             <p class="text-xs text-slate-600 leading-relaxed">The same six patient rules (Section 4) apply to every patient. Patients differ only in their attributes (Table 5), never in hand-written adjustments.</p>
           </div>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
-          <strong class="text-[#0B1F3A]">How we set the weights.</strong> We used three tiers. <strong>±2–4 (minor):</strong> plausible but weakly evidenced or small effects. <strong>±6–8 (moderate):</strong> effects documented in at least one study, case or legal provision. <strong>±10–12 (strong):</strong> effects that directly change who gets care first, or are well documented across sources (e.g., cost-as-need bias, survival weighting against the elderly). We then checked all 216 combinations of decisions: no indicator ever hits 0 or 100, and no combination keeps all six indicators above 50 at once, so every setup has a real cost. Each rule below shows which tier its effects fall in.
+          <strong class="text-[#0E3B43]">How we set the weights.</strong> We used three tiers. <strong>±2–4 (minor):</strong> plausible but weakly evidenced or small effects. <strong>±6–8 (moderate):</strong> effects documented in at least one study, case or legal provision. <strong>±10–12 (strong):</strong> effects that directly change who gets care first, or are well documented across sources (e.g., cost-as-need bias, survival weighting against the elderly). We then checked all 216 combinations of decisions: no indicator ever hits 0 or 100, and no combination keeps all six indicators above 50 at once, so every setup has a real cost. Each rule below shows which tier its effects fall in.
         </div>
       </div>
 
       <!-- 2. Main effects -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">2. Decision Rules (IF option chosen THEN indicators change BECAUSE …)</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">2. Decision Rules (IF option chosen THEN indicators change BECAUSE …)</h3>
           <p class="text-xs text-slate-500 mt-0.5">One row per option. Columns show the change to each of the 6 indicators, followed by the reasoning, evidence, course concepts and rule-specific assumption.</p>
         </div>
         <table class="w-full text-left border-collapse text-xs min-w-[1250px]">
@@ -764,7 +772,7 @@
       <!-- 3. Interactions -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">3. Five Variable Interactions</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">3. Five Variable Interactions</h3>
           <p class="text-xs text-slate-500 mt-0.5">Each interaction involves a different pair of decisions: the effect of one decision depends on the value of another.</p>
         </div>
         <div id="interactions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -773,11 +781,11 @@
       <!-- 4. Patient rules -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">4. Patient Rules (what moves patients between queues)</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">4. Patient Rules (what moves patients between queues)</h3>
           <p class="text-xs text-slate-500 mt-0.5">Applied identically to every patient. "Halved under mandatory MD sign-off" models a physician catching about half of the error (hypothetical).</p>
         </div>
         <table class="w-full text-left border-collapse text-xs min-w-[1400px]">
-          <thead><tr class="bg-[#0B1F3A] text-white font-mono"><th class="py-3 px-3">#</th><th class="py-3 px-3">Rule</th><th class="py-3 px-3">IF … THEN …</th><th class="py-3 px-3">BECAUSE</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">How the weight was set</th><th class="py-3 px-3">Assumption</th><th class="py-3 px-3">Limitation</th></tr></thead>
+          <thead><tr class="bg-[#0E3B43] text-white font-mono"><th class="py-3 px-3">#</th><th class="py-3 px-3">Rule</th><th class="py-3 px-3">IF … THEN …</th><th class="py-3 px-3">BECAUSE</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">How the weight was set</th><th class="py-3 px-3">Assumption</th><th class="py-3 px-3">Limitation</th></tr></thead>
           <tbody id="patient-rules-body" class="divide-y divide-slate-200"></tbody>
         </table>
       </div>
@@ -785,11 +793,11 @@
       <!-- 4b. Service order rules -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">4b. Service Order (who is treated next)</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">4b. Service Order (who is treated next)</h3>
           <p class="text-xs text-slate-500 mt-0.5">A comparison baseline, not a seventh policy decision. It changes only the order of treatment; no patient score or indicator changes, so the 216-combination checks in Section 1 still hold.</p>
         </div>
         <table class="w-full text-left border-collapse text-xs min-w-[1250px]">
-          <thead><tr class="bg-[#0B1F3A] text-white font-mono"><th class="py-3 px-3">#</th><th class="py-3 px-3">Rule</th><th class="py-3 px-3">IF … THEN …</th><th class="py-3 px-3">BECAUSE</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">Assumption</th><th class="py-3 px-3">Limitation</th></tr></thead>
+          <thead><tr class="bg-[#0E3B43] text-white font-mono"><th class="py-3 px-3">#</th><th class="py-3 px-3">Rule</th><th class="py-3 px-3">IF … THEN …</th><th class="py-3 px-3">BECAUSE</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">Assumption</th><th class="py-3 px-3">Limitation</th></tr></thead>
           <tbody id="service-order-body" class="divide-y divide-slate-200"></tbody>
         </table>
         <div id="service-order-measure" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed"></div>
@@ -798,11 +806,11 @@
       <!-- 5. Persona attributes -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm overflow-x-auto space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">5. Patient Attributes (hypothetical personas)</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">5. Patient Attributes (hypothetical personas)</h3>
           <p class="text-xs text-slate-500 mt-0.5">Base acuity is a hypothetical severity score from vital signs. Arrival order is only used by service-order rule S2 (Section 4b). The other attributes decide which patient rules apply.</p>
         </div>
         <table class="w-full text-left border-collapse text-xs min-w-[680px]">
-          <thead><tr class="bg-slate-50 text-[#0B1F3A] font-mono border-b-2 border-slate-200"><th class="py-2.5 px-3">Patient</th><th class="py-2.5 px-3 text-center">Arrival order</th><th class="py-2.5 px-3 text-center">Base acuity</th><th class="py-2.5 px-3 text-center">Predicted survival</th><th class="py-2.5 px-3 text-center">Vulnerable</th><th class="py-2.5 px-3 text-center">Digital records</th><th class="py-2.5 px-3 text-center">Cost flag</th><th class="py-2.5 px-3 text-center">Under-represented in vendor data</th></tr></thead>
+          <thead><tr class="bg-slate-50 text-[#0E3B43] font-mono border-b-2 border-slate-200"><th class="py-2.5 px-3">Patient</th><th class="py-2.5 px-3 text-center">Arrival order</th><th class="py-2.5 px-3 text-center">Base acuity</th><th class="py-2.5 px-3 text-center">Predicted survival</th><th class="py-2.5 px-3 text-center">Vulnerable</th><th class="py-2.5 px-3 text-center">Digital records</th><th class="py-2.5 px-3 text-center">Cost flag</th><th class="py-2.5 px-3 text-center">Under-represented in vendor data</th></tr></thead>
           <tbody id="persona-attr-body" class="divide-y divide-slate-200 text-slate-700"></tbody>
         </table>
       </div>
@@ -810,32 +818,32 @@
       <!-- 6. Model-Wide Assumptions and Limitations -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
         <div>
-          <h3 class="text-lg font-bold text-[#0B1F3A]">6. Model-Wide Assumptions &amp; Limitations</h3>
+          <h3 class="text-lg font-bold text-[#0E3B43]">6. Model-Wide Assumptions &amp; Limitations</h3>
           <p class="text-xs text-slate-500 mt-0.5">What this simulation simplifies or omits, whose perspectives it may miss, and which values are hypothetical.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-bold text-[#0B1F3A]">1. Additive, single-moment scoring</div>
+            <div class="font-bold text-[#0E3B43]">1. Additive, single-moment scoring</div>
             <p class="text-slate-600 leading-relaxed">Effects simply add up at one point in time. Real patients deteriorate non-linearly and need continuous re-triage, and real effects can compound in ways five interactions cannot capture.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-bold text-[#0B1F3A]">2. Six patients, fixed thresholds</div>
+            <div class="font-bold text-[#0E3B43]">2. Six patients, fixed thresholds</div>
             <p class="text-slate-600 leading-relaxed">Six personas keep queue movement readable. Real ERs face surges (typhoons, mass-casualty events, outbreaks) where thresholds shift with bed occupancy.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-bold text-[#0B1F3A]">3. Money is not modeled</div>
+            <div class="font-bold text-[#0E3B43]">3. Money is not modeled</div>
             <p class="text-slate-600 leading-relaxed">Bias audits, on-premise servers and physician time all cost money a public hospital may not have. Leaving budget out makes some safeguards look cheaper than they are.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-bold text-[#0B1F3A]">4. Sustainability is simplified</div>
+            <div class="font-bold text-[#0E3B43]">4. Sustainability is simplified</div>
             <p class="text-slate-600 leading-relaxed">We tie environmental cost mainly to model size. Large cloud data centers can be more energy-efficient per server than hospital server rooms, and the local grid's energy mix is not modeled.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-bold text-[#0B1F3A]">5. One legal setting</div>
+            <div class="font-bold text-[#0E3B43]">5. One legal setting</div>
             <p class="text-slate-600 leading-relaxed">Privacy rules follow the Philippine Data Privacy Act (RA 10173) in a public hospital. Private hospitals or other jurisdictions (GDPR, HIPAA) face different rules and incentives.</p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-            <div class="font-bold text-[#0B1F3A]">6. Missing perspectives</div>
+            <div class="font-bold text-[#0E3B43]">6. Missing perspectives</div>
             <p class="text-slate-600 leading-relaxed">The personas omit patients who arrive unconscious without ID, speak languages without interpreters, are neurodivergent, or come from Indigenous communities. Their ability to use an "appeal" faces extra barriers, and families' voices are not modeled.</p>
           </div>
         </div>
@@ -847,7 +855,7 @@
           ← Previous: Page 2 · Simulator
         </button>
         <span class="text-xs font-mono text-slate-400 hidden sm:inline">Page 3 of 4 · How the Model Works</span>
-        <button type="button" onclick="navigateTo('references')" class="px-5 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#13294B] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+        <button type="button" onclick="navigateTo('references')" class="px-5 py-2.5 rounded-xl bg-[#0E3B43] hover:bg-[#165863] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
           Next: Page 4 · References, AI Use &amp; Contributions →
         </button>
       </div>
@@ -861,10 +869,10 @@
       <!-- 1. Academic, Legal & Institutional References (APA 7th Edition) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
         <div class="border-b border-slate-100 pb-3.5">
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0B1F3A] bg-slate-100 px-2.5 py-1 rounded">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0E3B43] bg-slate-100 px-2.5 py-1 rounded">
             APA 7th Edition Bibliography
           </span>
-          <h2 class="text-lg sm:text-xl font-bold text-[#0B1F3A] mt-2">References Supporting Ethical Analysis &amp; Model Rules</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-[#0E3B43] mt-2">References Supporting Ethical Analysis &amp; Model Rules</h2>
         </div>
 
         <ul class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -894,10 +902,10 @@
       <!-- 2. Declaration of AI Use -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
         <div class="border-b border-slate-100 pb-3.5">
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#9A741E] bg-[#F6EDD6] px-2.5 py-1 rounded">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#1B6E66] bg-[#DDF3F0] px-2.5 py-1 rounded">
             Academic Integrity &amp; Transparency
           </span>
-          <h2 class="text-lg sm:text-xl font-bold text-[#0B1F3A] mt-2">Declaration of Artificial Intelligence (AI) Use</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-[#0E3B43] mt-2">Declaration of Artificial Intelligence (AI) Use</h2>
           <p class="text-xs text-slate-600 mt-1 leading-relaxed">
             In accordance with IS 201 course guidelines, we declare every use of generative AI below. AI tools helped with brainstorming, coding, reviewing the draft, and drafting wording and rule weights. Our group reviewed, edited and takes responsibility for all ethical arguments, rule weights, variable interactions and cited sources. No AI runs inside the simulator: every result comes from the fixed rules on Page 3.
           </p>
@@ -906,7 +914,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs min-w-[680px]">
             <thead>
-              <tr class="border-b-2 border-slate-200 bg-slate-50 text-[#0B1F3A] font-mono">
+              <tr class="border-b-2 border-slate-200 bg-slate-50 text-[#0E3B43] font-mono">
                 <th class="py-2.5 px-3">AI Tool Used</th>
                 <th class="py-2.5 px-3">Tasks Assisted</th>
                 <th class="py-2.5 px-3">Human Review &amp; Verification Procedure</th>
@@ -914,17 +922,17 @@
             </thead>
             <tbody class="divide-y divide-slate-200 text-slate-700">
               <tr>
-                <td class="py-3 px-3 font-semibold text-[#0B1F3A]">Google Gemini (Web)</td>
+                <td class="py-3 px-3 font-semibold text-[#0E3B43]">Google Gemini (Web)</td>
                 <td class="py-3 px-3">Brainstorming public hospital triage personas and structuring the single-file HTML, Tailwind CSS, inline SVG avatars, and Vanilla JS state engine.</td>
                 <td class="py-3 px-3">Group members reviewed every line of JavaScript logic, tested all switch combinations and presets across desktop and mobile viewports, and verified zero runtime errors.</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-semibold text-[#0B1F3A]">Claude (Anthropic)</td>
+                <td class="py-3 px-3 font-semibold text-[#0E3B43]">Claude (Anthropic)</td>
                 <td class="py-3 px-3">Reviewing the draft against the project instructions; redesigning the decision variables and rule weights; suggesting sources; restructuring the simulator code; drafting the assumption and limitation text for patient rules P1–P6; rewriting the trade-off explanation logic; adding the first-come, first-served service-order baseline (rules S1–S2); editing Page 1 wording to match the model; and running an automated check of all 216 decision combinations.</td>
                 <td class="py-3 px-3">Group members opened each cited source and confirmed it supports the rule that cites it, including the specific RA 10173 sections and ACM Code principles. We reviewed every rule weight, assumption and limitation as a group and revised those we disagreed with. We re-tested the three presets and a sample of custom combinations by hand in the browser, compared each patient's score with the audit breakdown, and confirmed the 216-combination results reported on Page 3.</td>
               </tr>
               <tr>
-                <td class="py-3 px-3 font-semibold text-[#0B1F3A]">Google Gemini (Web)</td>
+                <td class="py-3 px-3 font-semibold text-[#0E3B43]">Google Gemini (Web)</td>
                 <td class="py-3 px-3">Drafting initial phrasing for the <code>IF … THEN … BECAUSE …</code> rule justifications and model limitations.</td>
                 <td class="py-3 px-3">Every normative claim and citation (Obermeyer et al., 2019; UNESCO, 2021; WHO, 2021; RA 10173; ACM, 2018) was cross-checked against original texts and IS 201 module notes.</td>
               </tr>
@@ -936,10 +944,10 @@
       <!-- 3. Member Contribution Table ("Who Did What" — Driven by PROJECT_CONFIG.members) -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
         <div class="border-b border-slate-100 pb-3.5">
-          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0B1F3A] bg-slate-100 px-2.5 py-1 rounded">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0E3B43] bg-slate-100 px-2.5 py-1 rounded">
             Group Accountability Roster
           </span>
-          <h2 class="text-lg sm:text-xl font-bold text-[#0B1F3A] mt-2">Member Contributions ("Who Did What")</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-[#0E3B43] mt-2">Member Contributions ("Who Did What")</h2>
           <p class="text-xs text-slate-500 mt-1">
             Populated from <code>PROJECT_CONFIG.members</code>. Every participating member contributed to the research, modeling, website verification, and 10–12 minute video presentation.
           </p>
@@ -948,7 +956,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs min-w-[680px]">
             <thead>
-              <tr class="border-b-2 border-slate-200 bg-[#0B1F3A] text-white font-mono">
+              <tr class="border-b-2 border-slate-200 bg-[#0E3B43] text-white font-mono">
                 <th class="py-3 px-3 rounded-tl-lg">#</th>
                 <th class="py-3 px-3">Member Full Name</th>
                 <th class="py-3 px-3">Primary Role</th>
@@ -969,7 +977,7 @@
           ← Previous: Page 3 · How the Model Works
         </button>
         <span class="text-xs font-mono text-slate-400 hidden sm:inline">Page 4 of 4 · References, AI Use &amp; Contributions</span>
-        <button type="button" onclick="navigateTo('home')" class="px-5 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#13294B] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+        <button type="button" onclick="navigateTo('home')" class="px-5 py-2.5 rounded-xl bg-[#0E3B43] hover:bg-[#165863] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
           Return to Page 1 · Home ↑
         </button>
       </div>
@@ -983,9 +991,9 @@
   <div id="patient-audit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="audit-modal-title">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full shadow-2xl overflow-hidden animate-[cardSlideIn_0.22s_ease-out]">
       <!-- Modal Header -->
-      <div class="px-6 py-4 bg-[#0B1F3A] text-white flex items-center justify-between">
+      <div class="px-6 py-4 bg-[#0E3B43] text-white flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div id="audit-modal-avatar" class="w-12 h-12 rounded-xl overflow-hidden border border-[#D4A73C]/50 bg-white shrink-0"></div>
+          <div id="audit-modal-avatar" class="w-12 h-12 rounded-xl overflow-hidden border border-[#56C7BA]/50 bg-white shrink-0"></div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
               <h3 id="audit-modal-title" class="text-base font-bold text-white">Patient Name</h3>
@@ -1005,22 +1013,22 @@
       <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-xs">
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-bold text-[#0B1F3A]">Clinical Presentation &amp; Vitals</span>
+            <span class="font-bold text-[#0E3B43]">Clinical Presentation &amp; Vitals</span>
             <span id="audit-modal-vitals" class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-700"></span>
           </div>
           <p id="audit-modal-condition" class="text-slate-600 leading-relaxed"></p>
           <div class="pt-1">
-            <span id="audit-modal-tag" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded bg-[#F6EDD6] text-[#9A741E] border border-[#D4A73C]/40"></span>
+            <span id="audit-modal-tag" class="inline-block font-mono text-[11px] px-2 py-0.5 rounded bg-[#DDF3F0] text-[#1B6E66] border border-[#56C7BA]/40"></span>
           </div>
         </div>
 
         <!-- Step-by-Step Score Breakdown -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold uppercase tracking-wider text-[#0B1F3A]">Step-by-Step Score Audit</span>
-            <span id="audit-modal-total" class="font-mono text-sm font-bold text-[#0B1F3A]">Score: 0 / 100</span>
+            <span class="font-bold uppercase tracking-wider text-[#0E3B43]">Step-by-Step Score Audit</span>
+            <span id="audit-modal-total" class="font-mono text-sm font-bold text-[#0E3B43]">Score: 0 / 100</span>
           </div>
-          <div id="audit-modal-order" class="mb-2 px-3 py-2 rounded-lg bg-[#F6EDD6] border border-[#D4A73C]/40 text-[11px] text-[#0B1F3A]"></div>
+          <div id="audit-modal-order" class="mb-2 px-3 py-2 rounded-lg bg-[#DDF3F0] border border-[#56C7BA]/40 text-[11px] text-[#0E3B43]"></div>
           <div id="audit-modal-steps" class="space-y-1.5 font-mono">
             <!-- Populated dynamically -->
           </div>
@@ -1028,7 +1036,7 @@
 
         <!-- Cross-Framework Comparison -->
         <div>
-          <span class="block font-bold uppercase tracking-wider text-[#0B1F3A] mb-2">
+          <span class="block font-bold uppercase tracking-wider text-[#0E3B43] mb-2">
             Queue Placement Under Each Prioritization Basis (Other Decisions Held Constant)
           </span>
           <div id="audit-modal-counterfactuals" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1039,7 +1047,7 @@
 
       <!-- Modal Footer -->
       <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
-        <button type="button" onclick="closeAuditModal()" class="px-4 py-2 rounded-xl bg-[#0B1F3A] hover:bg-[#13294B] text-white text-xs font-semibold transition-colors">
+        <button type="button" onclick="closeAuditModal()" class="px-4 py-2 rounded-xl bg-[#0E3B43] hover:bg-[#165863] text-white text-xs font-semibold transition-colors">
           Close Score Audit
         </button>
       </div>
@@ -1049,12 +1057,12 @@
   <!-- ===================================================================== -->
   <!-- FOOTER                                                                -->
   <!-- ===================================================================== -->
-  <footer class="bg-[#0B1F3A] text-slate-300 border-t border-slate-800 mt-12 py-5 px-4 sm:px-6 lg:px-8 text-xs">
+  <footer class="bg-[#0E3B43] text-slate-300 border-t border-slate-800 mt-12 py-5 px-4 sm:px-6 lg:px-8 text-xs">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
       <div>
         <strong class="text-white">IS 201 · Computer Ethics</strong> — Public Hospital AI Triage: Healthcare Prioritization Ethics Simulator
       </div>
-      <div class="font-mono text-[11px] text-[#D4A73C]">
+      <div class="font-mono text-[11px] text-[#56C7BA]">
         Standalone HTML/CSS/JS · GitHub Pages Ready · Hypothetical Pedagogical Model
       </div>
     </div>
@@ -1478,7 +1486,7 @@ function renderDecisionPanel() {
   el.innerHTML = VARIABLES.map(v => `
     <div class="var-block" id="vb-${v.key}">
       <div class="flex items-baseline justify-between gap-1 mb-1">
-        <span class="text-[10.5px] font-bold uppercase tracking-wide text-[#0B1F3A]">${v.label.replace('Variable ', 'V')}</span>
+        <span class="text-[10.5px] font-bold uppercase tracking-wide text-[#0E3B43]">${v.label.replace('Variable ', 'V')}</span>
         <span class="text-[10px] text-slate-400 truncate">${v.note}</span>
       </div>
       <div class="var-seg" style="grid-template-columns: repeat(${v.options.length}, minmax(0,1fr));" role="group" aria-label="${v.label}">
@@ -1595,7 +1603,7 @@ function renderOpsMetrics(ops, isFirstLoad) {
   // lowerBetter: true → a decrease is shown green
   const satColor = ops.sat >= 70 ? '#059669' : ops.sat >= 45 ? '#D97706' : '#DC2626';
   const cards = [
-    { k: 'waiting', label: 'Waiting', val: ops.waiting, unit: 'pts', lowerBetter: true, color: '#0B1F3A',
+    { k: 'waiting', label: 'Waiting', val: ops.waiting, unit: 'pts', lowerBetter: true, color: '#0E3B43',
       sub: `Q1 ${ops.byQ[0]} · Q2 ${ops.byQ[1]} · Q3 ${ops.byQ[2]}`,
       tip: 'Number of patients currently in the ER queue, by triage lane.' },
     { k: 'avgWait', label: 'Avg wait', val: ops.avgWait, unit: 'min', lowerBetter: true, color: '#4F46E5',
@@ -1621,7 +1629,7 @@ function renderOpsMetrics(ops, isFirstLoad) {
     const cls = !d ? '' : good ? 'good' : 'bad';
     return `<div class="ops-card ${cls}" title="${c.tip}">
       <div class="ops-label">${c.label}</div>
-      <div class="flex items-baseline"><span class="ops-val" data-k="${c.k}" style="color:${c.meter ? c.color : '#0B1F3A'}">${prev ? prev[c.k] : c.val}</span><span class="ops-unit">${c.unit}</span>
+      <div class="flex items-baseline"><span class="ops-val" data-k="${c.k}" style="color:${c.meter ? c.color : '#0E3B43'}">${prev ? prev[c.k] : c.val}</span><span class="ops-unit">${c.unit}</span>
         ${d ? `<span class="ops-delta ${cls}">${d > 0 ? '▲' : '▼'}${Math.abs(Math.round(d * 10) / 10)}</span>` : ''}</div>
       <div class="ops-sub ${c.warn ? 'text-[#BE123C] font-bold' : ''}">${c.sub}</div>
       ${c.meter ? `<div class="ops-meter"><div style="width:${prev ? prev.sat : c.val}%;background:${c.color}" data-target="${c.val}"></div></div>` : sparkline(opsHistory[c.k], c.color)}
@@ -1709,12 +1717,12 @@ function renderQueueList(evaluated, effMinutes) {
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-8 h-8 rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-50">${renderPersonaAvatar(p)}</div>
           <div class="min-w-0">
-            <div class="flex items-center gap-1 min-w-0"><span class="text-xs font-bold text-[#0B1F3A] truncate">${p.name}</span><span class="text-[10px] text-slate-400 shrink-0">(${p.age})</span><span class="font-mono text-[9.5px] font-bold text-[#9A741E] shrink-0" title="Arrival order">arr. ${p.seq}</span></div>
+            <div class="flex items-center gap-1 min-w-0"><span class="text-xs font-bold text-[#0E3B43] truncate">${p.name}</span><span class="text-[10px] text-slate-400 shrink-0">(${p.age})</span><span class="font-mono text-[9.5px] font-bold text-[#1B6E66] shrink-0" title="Arrival order">arr. ${p.seq}</span></div>
             <div class="text-[10px] text-slate-500 truncate" title="${p.condition}">${p.condition.split(';')[0]}</div>
           </div>
         </div>
         <div>
-          <div class="flex items-center justify-between mb-0.5"><span class="c-score font-mono text-xs font-extrabold text-[#0B1F3A]"></span><span class="c-move"></span></div>
+          <div class="flex items-center justify-between mb-0.5"><span class="c-score font-mono text-xs font-extrabold text-[#0E3B43]"></span><span class="c-move"></span></div>
           <div class="score-track"><div class="score-fill"></div><div class="score-mark" style="left:48%"></div><div class="score-mark" style="left:72%"></div></div>
         </div>
         <div class="flex justify-center"><span class="q-badge"></span></div>
@@ -1778,12 +1786,12 @@ function tweenNumber(el, from, to, dur = 550) {
 
 // ---------- Queue actions (adapted from the queue-simulator animation) ----------
 function addIncomingPatient() {
-  if (liveQueue.length >= OPS.maxQueue) { flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">FULL</span> The waiting area is at capacity (${OPS.maxQueue}). Treat a patient first.`); return; }
+  if (liveQueue.length >= OPS.maxQueue) { flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">FULL</span> The waiting area is at capacity (${OPS.maxQueue}). Treat a patient first.`); return; }
   const p = makeIncomingPatient();
   liveQueue.push(p);
   renderSimulator(false);
   const ev = lastEvaluated.find(x => x.id === p.id);
-  flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">ARRIVAL</span> <strong>${p.name}</strong> (${p.age}) · ${p.condition.split(';')[0]} → scored <strong>${ev.score}</strong>, routed to <strong style="color:${Q_COLOR[ev.queue]}">Queue ${ev.queue}</strong> at rank #${ev.rank} · avg wait now <strong>${lastOps.avgWait} min</strong>.`);
+  flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">ARRIVAL</span> <strong>${p.name}</strong> (${p.age}) · ${p.condition.split(';')[0]} → scored <strong>${ev.score}</strong>, routed to <strong style="color:${Q_COLOR[ev.queue]}">Queue ${ev.queue}</strong> at rank #${ev.rank} · avg wait now <strong>${lastOps.avgWait} min</strong>.`);
 }
 let treating = false;
 function treatNextPatient() {
@@ -1814,14 +1822,14 @@ function resetQueue() {
   lastOps = null;
   document.getElementById('treated-log').textContent = 'Treated so far: none';
   renderSimulator(false);
-  flashTicker('<span class="font-mono font-bold text-[#0B1F3A]">RESET</span> Queue, clock and metrics restored to the 6 original personas.');
+  flashTicker('<span class="font-mono font-bold text-[#0E3B43]">RESET</span> Queue, clock and metrics restored to the 6 original personas.');
 }
 function toggleAutoRun() {
   const btn = document.getElementById('auto-run-btn');
   if (autoRunTimer) {
     clearInterval(autoRunTimer); autoRunTimer = null;
     btn.textContent = '▶ Auto-run';
-    btn.className = 'q-btn bg-white text-[#0B1F3A] border border-slate-300 hover:bg-slate-50';
+    btn.className = 'q-btn bg-white text-[#0E3B43] border border-slate-300 hover:bg-slate-50';
     return;
   }
   autoRunTimer = setInterval(() => {
@@ -1830,7 +1838,7 @@ function toggleAutoRun() {
     if (n < 4 || (n < 12 && Math.random() < 0.55)) addIncomingPatient(); else treatNextPatient();
   }, 2600);
   btn.textContent = '❚❚ Pause';
-  btn.className = 'q-btn bg-[#D4A73C] text-[#0B1F3A] border border-[#D4A73C]';
+  btn.className = 'q-btn bg-[#56C7BA] text-[#0E3B43] border border-[#56C7BA]';
 }
 
 // ---------- Ticker (immediate-effect summary) ----------
@@ -1844,7 +1852,7 @@ function renderTicker(label, before, totals, moves, ops) {
     .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
     .map(x => `<span class="fx-chip ${x.d > 0 ? 'pos' : 'neg'}">${IND_SHORT[x.i.key]} ${x.d > 0 ? '+' : '−'}${Math.abs(x.d)}</span>`).join(' ');
   const mv = moves.map(p => `<span class="move-pill ${p.move}">${p.name} ${p.move === 'up' ? '↑' : '↓'} Q${p.prevQ}→Q${p.queue}</span>`).join(' ');
-  flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">CHANGED</span> <strong>${label}</strong>
+  flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">CHANGED</span> <strong>${label}</strong>
     <span class="text-slate-300">|</span> ${chips || '<span class="text-slate-400">no indicator change</span>'}
     <span class="text-slate-300">|</span> <span class="text-slate-500">avg wait <strong class="text-slate-700">${ops.avgWait} min</strong> · satisfaction <strong class="text-slate-700">${ops.sat}</strong></span>
     <span class="text-slate-300">|</span> ${mv || '<span class="text-slate-400">no patient changed queue</span>'}`);
@@ -1863,8 +1871,8 @@ function renderConsequenceDashboard(totals, traces, isFirstLoad, before) {
       <details ${openKeys.has(item.key) ? 'open' : ''} class="ind-details ind-row ${delta > 0 ? 'pulse-pos' : delta < 0 ? 'pulse-neg' : ''}" data-key="${item.key}">
         <summary title="${item.pillar} — ${interp}">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="flex items-center gap-1.5 text-[11px] font-bold text-[#0B1F3A] truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:${IND_COLOR[item.key]}"></span>${item.name}</span>
-            <span class="flex items-center gap-1 shrink-0">${dp}<span class="ind-preview font-mono text-[10px] font-bold text-[#9A741E]"></span><span class="font-mono text-[11px] font-extrabold text-[#0B1F3A] w-6 text-right">${score}</span></span>
+            <span class="flex items-center gap-1.5 text-[11px] font-bold text-[#0E3B43] truncate"><span class="w-2 h-2 rounded-full shrink-0" style="background:${IND_COLOR[item.key]}"></span>${item.name}</span>
+            <span class="flex items-center gap-1 shrink-0">${dp}<span class="ind-preview font-mono text-[10px] font-bold text-[#1B6E66]"></span><span class="font-mono text-[11px] font-extrabold text-[#0E3B43] w-6 text-right">${score}</span></span>
           </div>
           <div class="ind-track"><div class="ind-fill" style="width:${previousIndicatorScores[item.key]}%;background:${IND_COLOR[item.key]}" data-target="${score}"></div><div class="ind-mid"></div><div class="ind-ghost" style="display:none"></div></div>
         </summary>
@@ -1891,21 +1899,21 @@ const polyPts = vals => INDICATORS.map((ind, i) => radarPoint(i, vals[ind.key]).
 let lastTotalsTarget = {};
 function drawRadar(vals) {
   const svg = document.getElementById('radar-svg');
-  const rings = [25, 50, 75, 100].map(lv => `<polygon points="${polyPts(Object.fromEntries(INDICATORS.map(i => [i.key, lv])))}" fill="${lv === 100 ? '#F8FAFC' : 'none'}" stroke="${lv === 50 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${lv === 50 ? 'stroke-dasharray="3 3"' : ''}/>`).join('');
+  const rings = [25, 50, 75, 100].map(lv => `<polygon points="${polyPts(Object.fromEntries(INDICATORS.map(i => [i.key, lv])))}" fill="${lv === 100 ? '#F1F7F6' : 'none'}" stroke="${lv === 50 ? '#94A3B8' : '#E2E8F0'}" stroke-width="1" ${lv === 50 ? 'stroke-dasharray="3 3"' : ''}/>`).join('');
   const axes = INDICATORS.map((ind, i) => { const [x, y] = radarPoint(i, 100); return `<line x1="${RADAR.cx}" y1="${RADAR.cy}" x2="${x}" y2="${y}" stroke="#E2E8F0"/>`; }).join('');
   const labels = INDICATORS.map((ind, i) => {
     const [x, y] = radarPoint(i, 122);
     const anchor = Math.abs(x - RADAR.cx) < 5 ? 'middle' : x > RADAR.cx ? 'start' : 'end';
     const v = Math.round(vals[ind.key]);
     const d = prevTotalsForGhost ? (lastTotalsTarget[ind.key] - prevTotalsForGhost[ind.key]) : 0;
-    return `<text x="${x}" y="${y - 4}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#0B1F3A" font-family="Inter">${IND_SHORT[ind.key]}</text>
+    return `<text x="${x}" y="${y - 4}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#0E3B43" font-family="Inter">${IND_SHORT[ind.key]}</text>
             <text x="${x}" y="${y + 8}" text-anchor="${anchor}" font-size="10" font-weight="800" fill="${IND_COLOR[ind.key]}" font-family="JetBrains Mono">${v}${d ? `<tspan fill="${d > 0 ? '#047857' : '#BE123C'}" font-size="9"> ${d > 0 ? '+' : '−'}${Math.abs(d)}</tspan>` : ''}</text>`;
   }).join('');
   const ghost = prevTotalsForGhost ? `<polygon points="${polyPts(prevTotalsForGhost)}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="2 3"/>` : '';
-  const preview = previewTotals ? `<polygon points="${polyPts(previewTotals)}" fill="rgba(212,167,60,.12)" stroke="#D4A73C" stroke-width="2" stroke-dasharray="5 3"/>` : '';
+  const preview = previewTotals ? `<polygon points="${polyPts(previewTotals)}" fill="rgba(86,199,186,.12)" stroke="#56C7BA" stroke-width="2" stroke-dasharray="5 3"/>` : '';
   const dots = INDICATORS.map((ind, i) => { const [x, y] = radarPoint(i, vals[ind.key]); return `<circle cx="${x}" cy="${y}" r="3.6" fill="${IND_COLOR[ind.key]}" stroke="#fff" stroke-width="1.5"/>`; }).join('');
   svg.innerHTML = `${rings}${axes}${ghost}
-    <polygon points="${polyPts(vals)}" fill="rgba(11,31,58,.18)" stroke="#0B1F3A" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="${polyPts(vals)}" fill="rgba(14,59,67,.18)" stroke="#0E3B43" stroke-width="2" stroke-linejoin="round"/>
     ${preview}${dots}${labels}`;
 }
 let radarRaf = null;
@@ -1933,7 +1941,7 @@ function renderBars(totals) {
           <div class="bar-prev" style="display:none"></div>
           <div class="bar-prev preview" style="display:none"></div>
         </div>
-        <div class="text-[9.5px] font-bold text-[#0B1F3A] mt-1 text-center leading-tight h-[22px]">${IND_SHORT[i.key]}</div>
+        <div class="text-[9.5px] font-bold text-[#0E3B43] mt-1 text-center leading-tight h-[22px]">${IND_SHORT[i.key]}</div>
       </div>`).join('')}</div>`;
   }
   INDICATORS.forEach(i => {
@@ -1984,7 +1992,7 @@ function setDashPosition(pos) {
 // Generic avatar for simulated walk-in patients (initials on a tinted badge)
 function genericAvatar(p) {
   const initials = p.name.replace(/#\d+/, '').split(/[\s-]+/).filter(Boolean).slice(-2).map(w => w[0]).join('').toUpperCase();
-  const hues = ['#1D3A66', '#9A741E', '#0F766E', '#7C3AED', '#BE123C', '#2563EB'];
+  const hues = ['#1E6B75', '#1B6E66', '#0F766E', '#7C3AED', '#BE123C', '#2563EB'];
   const bg = hues[(parseInt(String(p.id).replace(/\D/g, ''), 10) || 0) % hues.length];
   return `<svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect width="64" height="64" fill="${bg}"/><circle cx="32" cy="64" r="26" fill="rgba(255,255,255,.18)"/>
@@ -2081,14 +2089,14 @@ function weightBasis(fx) {
   return Object.entries(groups).filter(([, list]) => list.length).map(([tier, list]) => `<div><strong>${tier}:</strong> ${list.join(', ')}</div>`).join('');
 }
 function renderModelPage() {
-  document.getElementById('main-effects-head').innerHTML = `<tr class="bg-[#0B1F3A] text-white font-mono">
+  document.getElementById('main-effects-head').innerHTML = `<tr class="bg-[#0E3B43] text-white font-mono">
       <th class="py-3 px-3">Variable / Option</th>${INDICATORS.map(i => `<th class="py-3 px-2 text-center">${i.name.split(' ')[0]}</th>`).join('')}
       <th class="py-3 px-3">BECAUSE (reasoning)</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">Weight tier</th><th class="py-3 px-3">Assumption</th></tr>`;
   document.getElementById('main-effects-body').innerHTML = MAIN_EFFECTS.map((r, idx) => {
     const v = VARIABLES.find(x => x.key === r.v);
     const first = idx === 0 || MAIN_EFFECTS[idx - 1].v !== r.v;
     return `<tr class="${VARIABLES.indexOf(v) % 2 ? 'bg-slate-50/60' : ''}">
-      <td class="py-2.5 px-3 align-top">${first ? `<div class="text-[10px] font-mono text-slate-400 uppercase">${v.label.replace('Variable ', 'V')}</div>` : ''}<div class="font-semibold text-[#0B1F3A]">${optionName(r.v, r.o)}</div></td>
+      <td class="py-2.5 px-3 align-top">${first ? `<div class="text-[10px] font-mono text-slate-400 uppercase">${v.label.replace('Variable ', 'V')}</div>` : ''}<div class="font-semibold text-[#0E3B43]">${optionName(r.v, r.o)}</div></td>
       ${INDICATORS.map(i => fxCell(r.fx[i.key] || 0)).join('')}
       <td class="py-2.5 px-3 text-slate-600 align-top">${r.because}</td>
       <td class="py-2.5 px-3 text-slate-600 align-top whitespace-nowrap">${r.source}</td>
@@ -2099,9 +2107,9 @@ function renderModelPage() {
 
   document.getElementById('interactions-grid').innerHTML = INTERACTIONS.map(ix => `
     <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
-      <span class="text-xs font-mono font-bold text-[#0B1F3A]">${ix.id} · ${ix.pair.toUpperCase()}</span>
+      <span class="text-xs font-mono font-bold text-[#0E3B43]">${ix.id} · ${ix.pair.toUpperCase()}</span>
       <div class="text-xs bg-white p-3 rounded-lg border border-slate-200 text-slate-800 leading-relaxed space-y-1.5">
-        <div><strong class="text-[#0B1F3A]">RULE:</strong> ${ix.rule}</div>
+        <div><strong class="text-[#0E3B43]">RULE:</strong> ${ix.rule}</div>
         <div><strong class="text-emerald-800">BECAUSE</strong> ${ix.because}</div>
         <div><strong>Evidence:</strong> ${ix.source}</div>
         <div><strong>Course concepts:</strong> ${ix.concept}</div>
@@ -2111,7 +2119,7 @@ function renderModelPage() {
     </div>`).join('');
 
   document.getElementById('patient-rules-body').innerHTML = PATIENT_RULES.map(r => `
-    <tr><td class="py-2.5 px-3 font-mono font-bold text-[#0B1F3A] align-top">${r.id}</td>
+    <tr><td class="py-2.5 px-3 font-mono font-bold text-[#0E3B43] align-top">${r.id}</td>
       <td class="py-2.5 px-3 font-semibold align-top">${r.name}</td>
       <td class="py-2.5 px-3 text-slate-700 align-top">${r.rule}</td>
       <td class="py-2.5 px-3 text-slate-600 align-top">${r.because}</td>
@@ -2122,7 +2130,7 @@ function renderModelPage() {
       <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.limitation}</td></tr>`).join('');
 
   document.getElementById('service-order-body').innerHTML = SERVICE_ORDER_RULES.map(r => `
-    <tr><td class="py-2.5 px-3 font-mono font-bold text-[#0B1F3A] align-top">${r.id}</td>
+    <tr><td class="py-2.5 px-3 font-mono font-bold text-[#0E3B43] align-top">${r.id}</td>
       <td class="py-2.5 px-3 font-semibold align-top">${r.name}</td>
       <td class="py-2.5 px-3 text-slate-700 align-top">${r.rule}</td>
       <td class="py-2.5 px-3 text-slate-600 align-top">${r.because}</td>
@@ -2131,10 +2139,10 @@ function renderModelPage() {
       <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.assumption}</td>
       <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.limitation}</td></tr>`).join('');
 
-  document.getElementById('service-order-measure').innerHTML = `<strong class="text-[#0B1F3A]">How the effect is measured (illustrative).</strong> Estimated wait = position in line × processing minutes per patient, where minutes = 6 + (100 − Clinical Efficiency) × 0.2, minimum 4. The simulator flags any Queue 1 patient whose estimated wait exceeds <strong>${OPS.q1TargetMin} minutes</strong>; that target is a value set by our group, not a clinical standard. Switching the service order re-sorts the line and therefore changes these waits, but it never changes a patient's score, queue lane or any of the six indicators.`;
+  document.getElementById('service-order-measure').innerHTML = `<strong class="text-[#0E3B43]">How the effect is measured (illustrative).</strong> Estimated wait = position in line × processing minutes per patient, where minutes = 6 + (100 − Clinical Efficiency) × 0.2, minimum 4. The simulator flags any Queue 1 patient whose estimated wait exceeds <strong>${OPS.q1TargetMin} minutes</strong>; that target is a value set by our group, not a clinical standard. Switching the service order re-sorts the line and therefore changes these waits, but it never changes a patient's score, queue lane or any of the six indicators.`;
 
   document.getElementById('persona-attr-body').innerHTML = PATIENT_PERSONAS.map(p => `
-    <tr><td class="py-2 px-3 font-semibold text-[#0B1F3A]">${p.name} (${p.age})</td>
+    <tr><td class="py-2 px-3 font-semibold text-[#0E3B43]">${p.name} (${p.age})</td>
       <td class="py-2 px-3 text-center font-mono">${p.seq}</td><td class="py-2 px-3 text-center font-mono">${p.baseAcuity}</td><td class="py-2 px-3 text-center">${p.survival}</td>
       <td class="py-2 px-3 text-center">${p.vulnerable ? 'Yes' : 'No'}</td><td class="py-2 px-3 text-center">${p.records}</td>
       <td class="py-2 px-3 text-center">${p.costFlag ? 'Yes' : 'No'}</td><td class="py-2 px-3 text-center">${p.underrep ? 'Yes' : 'No'}</td></tr>`).join('');
@@ -2164,7 +2172,7 @@ function openAuditModal(patientId) {
   document.getElementById('audit-modal-steps').innerHTML = steps.map((s, i) => `
     <div class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200/80 text-[11px]">
       <span class="font-sans text-slate-700">${s.label}</span>
-      <span class="${i === 0 ? 'text-[#0B1F3A] font-bold' : s.delta > 0 ? 'text-emerald-700 font-bold' : s.delta < 0 ? 'text-rose-700 font-bold' : 'text-slate-400'} shrink-0">${i === 0 || s.delta <= 0 ? '' : '+'}${s.delta}</span>
+      <span class="${i === 0 ? 'text-[#0E3B43] font-bold' : s.delta > 0 ? 'text-emerald-700 font-bold' : s.delta < 0 ? 'text-rose-700 font-bold' : 'text-slate-400'} shrink-0">${i === 0 || s.delta <= 0 ? '' : '+'}${s.delta}</span>
     </div>`).join('');
   const basisVar = VARIABLES.find(v => v.key === 'basis');
   document.getElementById('audit-modal-counterfactuals').innerHTML = basisVar.options.map(o => {
@@ -2172,9 +2180,9 @@ function openAuditModal(patientId) {
     const cq = queueOf(cf.score);
     const cur = simState.basis === o.val;
     const col = cq === 1 ? 'text-[#DC2626]' : cq === 2 ? 'text-[#D97706]' : 'text-[#059669]';
-    return `<div class="p-2.5 rounded-xl border ${cur ? 'bg-[#0B1F3A] border-[#0B1F3A] text-white' : 'bg-slate-50 border-slate-200 text-slate-800'}">
+    return `<div class="p-2.5 rounded-xl border ${cur ? 'bg-[#0E3B43] border-[#0E3B43] text-white' : 'bg-slate-50 border-slate-200 text-slate-800'}">
       <div class="text-[11px] font-bold">${o.name}</div>
-      <div class="font-mono text-xs font-bold mt-1 ${cur ? 'text-[#D4A73C]' : col}">Queue ${cq} (${cf.score})</div></div>`;
+      <div class="font-mono text-xs font-bold mt-1 ${cur ? 'text-[#56C7BA]' : col}">Queue ${cq} (${cf.score})</div></div>`;
   }).join('');
   const modal = document.getElementById('patient-audit-modal');
   modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -2195,30 +2203,33 @@ function openAuditModal(patientId) {
           <circle cx="37" cy="28" r="3.2" fill="none" stroke="#334155" stroke-width="1.6"/>
           <line x1="30.2" y1="28" x2="33.8" y2="28" stroke="#334155" stroke-width="1.6"/>
           <path d="M28 34q4 2 8 0" fill="none" stroke="#92400E" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M14 58c2-11 34-11 36 0" fill="#991B1B"/>
+          <rect x="28" y="38" width="8" height="10" fill="#FDE68A"/>
+          <path d="M10 64c1-13 9-19 22-19s21 6 22 19z" fill="#991B1B"/>
           <path d="M28 46l4 5 4-5" fill="#FEE2E2"/>
         </svg>`,
       mateo: `
         <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="64" height="64" fill="#FFFBEB"/>
           <circle cx="32" cy="28" r="13" fill="#FCD34D"/>
-          <path d="M18 24c1-10 27-10 28 0z" fill="#0B1F3A"/>
-          <rect x="20" y="21" width="24" height="4" rx="2" fill="#D4A73C"/>
-          <circle cx="27" cy="28" r="1.6" fill="#0B1F3A"/>
-          <circle cx="37" cy="28" r="1.6" fill="#0B1F3A"/>
+          <path d="M18 24c1-10 27-10 28 0z" fill="#0E3B43"/>
+          <rect x="20" y="21" width="24" height="4" rx="2" fill="#56C7BA"/>
+          <circle cx="27" cy="28" r="1.6" fill="#0E3B43"/>
+          <circle cx="37" cy="28" r="1.6" fill="#0E3B43"/>
           <path d="M28 34q4 2 8 0" fill="none" stroke="#78350F" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M13 58c3-12 35-12 38 0" fill="#1E293B"/>
-          <rect x="25" y="46" width="14" height="12" fill="#D97706"/>
+          <rect x="28" y="38" width="8" height="10" fill="#FCD34D"/>
+          <path d="M10 64c1-13 9-19 22-19s21 6 22 19z" fill="#1E293B"/>
+          <rect x="25" y="46" width="14" height="18" fill="#D97706"/>
         </svg>`,
       sofia: `
         <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="64" height="64" fill="#ECFDF5"/>
           <path d="M18 28c0-11 28-11 28 0v10H18z" fill="#1E293B"/>
           <circle cx="32" cy="28" r="12" fill="#FDE68A"/>
-          <circle cx="27.5" cy="27.5" r="1.5" fill="#0B1F3A"/>
-          <circle cx="36.5" cy="27.5" r="1.5" fill="#0B1F3A"/>
+          <circle cx="27.5" cy="27.5" r="1.5" fill="#0E3B43"/>
+          <circle cx="36.5" cy="27.5" r="1.5" fill="#0E3B43"/>
           <path d="M29 33q3 1.5 6 0" fill="none" stroke="#92400E" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M14 58c2-11 34-11 36 0" fill="#059669"/>
+          <rect x="28" y="37" width="8" height="10" fill="#FDE68A"/>
+          <path d="M10 64c1-13 9-19 22-19s21 6 22 19z" fill="#059669"/>
           <path d="M27 45l5 7 5-7" fill="#D1FAE5"/>
           <path d="M39 50h4M41 48v4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
         </svg>`,
@@ -2227,25 +2238,27 @@ function openAuditModal(patientId) {
           <rect width="64" height="64" fill="#EFF6FF"/>
           <circle cx="32" cy="30" r="12.5" fill="#FDE68A"/>
           <path d="M29 17c2-4 7-3 6 1" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="27.5" cy="29" r="1.7" fill="#0B1F3A"/>
-          <circle cx="36.5" cy="29" r="1.7" fill="#0B1F3A"/>
+          <circle cx="27.5" cy="29" r="1.7" fill="#0E3B43"/>
+          <circle cx="36.5" cy="29" r="1.7" fill="#0E3B43"/>
           <circle cx="24.5" cy="32.5" r="2.2" fill="#FDA4AF" opacity="0.85"/>
           <circle cx="39.5" cy="32.5" r="2.2" fill="#FDA4AF" opacity="0.85"/>
           <circle cx="32" cy="35" r="1.8" fill="#BE123C"/>
-          <path d="M17 58c2-10 28-10 30 0" fill="#2563EB"/>
+          <rect x="28" y="40" width="8" height="10" fill="#FDE68A"/>
+          <path d="M14 64c1-11 8-16 18-16s17 5 18 16z" fill="#2563EB"/>
         </svg>`,
       carlos: `
         <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="64" height="64" fill="#FEFCE8"/>
           <circle cx="32" cy="29" r="12.5" fill="#FBBF24"/>
-          <path d="M17 24c2-10 28-10 30 0z" fill="#D4A73C"/>
-          <rect x="16" y="23" width="32" height="3" rx="1.5" fill="#9A741E"/>
-          <circle cx="27.5" cy="29" r="1.5" fill="#0B1F3A"/>
-          <circle cx="36.5" cy="29" r="1.5" fill="#0B1F3A"/>
+          <path d="M17 24c2-10 28-10 30 0z" fill="#56C7BA"/>
+          <rect x="16" y="23" width="32" height="3" rx="1.5" fill="#1B6E66"/>
+          <circle cx="27.5" cy="29" r="1.5" fill="#0E3B43"/>
+          <circle cx="36.5" cy="29" r="1.5" fill="#0E3B43"/>
           <path d="M27 34h10" stroke="#451A03" stroke-width="2" stroke-linecap="round"/>
-          <path d="M13 58c3-12 35-12 38 0" fill="#B45309"/>
-          <line x1="23" y1="47" x2="23" y2="58" stroke="#FDE047" stroke-width="3"/>
-          <line x1="41" y1="47" x2="41" y2="58" stroke="#FDE047" stroke-width="3"/>
+          <rect x="28" y="38" width="8" height="10" fill="#FBBF24"/>
+          <path d="M10 64c1-13 9-19 22-19s21 6 22 19z" fill="#B45309"/>
+          <line x1="23" y1="50" x2="23" y2="64" stroke="#FDE047" stroke-width="3"/>
+          <line x1="41" y1="50" x2="41" y2="64" stroke="#FDE047" stroke-width="3"/>
         </svg>`,
       mia: `
         <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -2253,11 +2266,12 @@ function openAuditModal(patientId) {
           <circle cx="44" cy="22" r="6" fill="#312E81"/>
           <circle cx="32" cy="28" r="12" fill="#FDE68A"/>
           <path d="M20 26c1-10 23-10 24 0" fill="#312E81"/>
-          <circle cx="27.5" cy="28" r="1.5" fill="#0B1F3A"/>
-          <circle cx="36.5" cy="28" r="1.5" fill="#0B1F3A"/>
+          <circle cx="27.5" cy="28" r="1.5" fill="#0E3B43"/>
+          <circle cx="36.5" cy="28" r="1.5" fill="#0E3B43"/>
           <path d="M28.5 33q3.5 2 7 0" fill="none" stroke="#92400E" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M15 58c2-11 32-11 34 0" fill="#4F46E5"/>
-          <rect x="27" y="47" width="10" height="11" rx="2" fill="#E0E7FF"/>
+          <rect x="28" y="38" width="8" height="10" fill="#FDE68A"/>
+          <path d="M10 64c1-13 9-19 22-19s21 6 22 19z" fill="#4F46E5"/>
+          <rect x="27" y="48" width="10" height="11" rx="2" fill="#E0E7FF"/>
         </svg>`
     };
 
@@ -2307,7 +2321,7 @@ function openAuditModal(patientId) {
       const isFifo = order === 'fifo';
       const shifted = lastEvaluated.filter(p => p.rank !== p.priRank)
         .map(p => `<span class="move-pill ${p.rank < p.priRank ? 'up' : 'down'}">${p.name} #${p.priRank}→#${p.rank}</span>`).join(' ');
-      flashTicker(`<span class="font-mono font-bold text-[#0B1F3A]">ORDER</span> <strong>Service order → ${isFifo ? 'First come, first served (S2)' : 'AI priority (S1)'}</strong>
+      flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">ORDER</span> <strong>Service order → ${isFifo ? 'First come, first served (S2)' : 'AI priority (S1)'}</strong>
         <span class="text-slate-300">|</span> <span class="text-slate-500">no score or indicator changes</span>
         <span class="text-slate-300">|</span> <span class="text-slate-500">Q1 past ${OPS.q1TargetMin}-min target <strong class="text-slate-700">${beforeBreach} → ${lastOps.q1Breach}</strong> · Q1 avg wait <strong class="text-slate-700">${beforeAvg ?? '–'} → ${lastOps.q1Avg} min</strong> · satisfaction <strong class="text-slate-700">${lastOps.sat}</strong></span>
         ${isFifo && shifted ? `<span class="text-slate-300">|</span> <span class="text-slate-500">vs AI priority:</span> ${shifted}` : ''}`);
@@ -2362,8 +2376,8 @@ function openAuditModal(patientId) {
       membersGrid.innerHTML = PROJECT_CONFIG.members.map((m, idx) => `
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
           <div>
-            <span class="text-[10px] font-mono font-bold text-[#9A741E] uppercase">Member 0${idx + 1}</span>
-            <h4 class="text-xs sm:text-sm font-bold text-[#0B1F3A] mt-1 leading-snug">${m.name}</h4>
+            <span class="text-[10px] font-mono font-bold text-[#1B6E66] uppercase">Member 0${idx + 1}</span>
+            <h4 class="text-xs sm:text-sm font-bold text-[#0E3B43] mt-1 leading-snug">${m.name}</h4>
             <p class="text-[11px] font-medium text-slate-500 mt-1">${m.role}</p>
           </div>
           <div class="mt-3 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-600">
@@ -2376,8 +2390,8 @@ function openAuditModal(patientId) {
       const contribBody = document.getElementById('contributions-table-body');
       contribBody.innerHTML = PROJECT_CONFIG.members.map((m, idx) => `
         <tr>
-          <td class="py-3 px-3 font-mono font-bold text-[#0B1F3A]">0${idx + 1}</td>
-          <td class="py-3 px-3 font-bold text-[#0B1F3A]">${m.name}</td>
+          <td class="py-3 px-3 font-mono font-bold text-[#0E3B43]">0${idx + 1}</td>
+          <td class="py-3 px-3 font-bold text-[#0E3B43]">${m.name}</td>
           <td class="py-3 px-3 font-medium text-slate-700">${m.role}</td>
           <td class="py-3 px-3 text-slate-600 leading-relaxed">${m.contributions}</td>
           <td class="py-3 px-3 font-mono text-[11px] text-slate-700">${m.videoSegment}</td>
@@ -2405,16 +2419,16 @@ function openAuditModal(patientId) {
       if (!cleanId) {
         wrapper.innerHTML = `
           <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 sm:p-8 text-white space-y-3">
-            <div class="w-14 h-14 rounded-2xl bg-[#13294B] border border-[#D4A73C]/50 flex items-center justify-center text-[#D4A73C]">
+            <div class="w-14 h-14 rounded-2xl bg-[#165863] border border-[#56C7BA]/50 flex items-center justify-center text-[#56C7BA]">
               <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </div>
             <div class="space-y-1 max-w-md">
-              <div class="text-xs font-mono uppercase tracking-wider text-[#D4A73C]">YouTube Video Embed Ready</div>
+              <div class="text-xs font-mono uppercase tracking-wider text-[#56C7BA]">YouTube Video Embed Ready</div>
               <h4 class="text-sm sm:text-base font-bold">10–12 Minute Group Presentation Video Placeholder</h4>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Set <code class="text-[#F6EDD6] bg-[#071427] px-1.5 py-0.5 rounded">PROJECT_CONFIG.youtubeVideoId</code> in <code class="text-[#F6EDD6] bg-[#071427] px-1.5 py-0.5 rounded">index.html</code> to your public or unlisted YouTube video ID before pushing to GitHub Pages, or test your link below.
+                Set <code class="text-[#DDF3F0] bg-[#092A30] px-1.5 py-0.5 rounded">PROJECT_CONFIG.youtubeVideoId</code> in <code class="text-[#DDF3F0] bg-[#092A30] px-1.5 py-0.5 rounded">index.html</code> to your public or unlisted YouTube video ID before pushing to GitHub Pages, or test your link below.
               </p>
             </div>
           </div>`;
@@ -2466,9 +2480,9 @@ function openAuditModal(patientId) {
       document.querySelectorAll('.page-nav-btn').forEach(btn => {
         const isCurrent = btn.getAttribute('data-page') === target;
         if (isCurrent) {
-          btn.className = 'page-nav-btn px-3 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-[#D4A73C] text-[#0B1F3A] shadow-sm';
+          btn.className = 'page-nav-btn px-3 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-[#56C7BA] text-[#0E3B43] shadow-sm';
         } else {
-          btn.className = 'page-nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-[#13294B]';
+          btn.className = 'page-nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap text-slate-300 hover:text-white hover:bg-[#165863]';
         }
       });
 
@@ -2498,5 +2512,6 @@ function openAuditModal(patientId) {
       navigateTo(VALID_PAGES.includes(initialHash) ? initialHash : 'home', false);
     });
   </script>
+
 </body>
 </html>
