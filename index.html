@@ -475,12 +475,12 @@
         </div>
       </div>
 
-      <!-- Embedded 10–12 Minute YouTube Video Section -->
+      <!-- Embedded YouTube Video Section -->
       <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
           <div>
             <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0E3B43] bg-slate-100 px-2.5 py-1 rounded">
-              Required Video Deliverable · 10–12 Minutes
+              Group Presentation Video
             </span>
             <h3 class="text-lg font-bold text-[#0E3B43] mt-2">Project Presentation &amp; Live Simulator Walkthrough</h3>
           </div>
@@ -494,16 +494,6 @@
               <!-- Populated by renderYouTubeEmbed() based on PROJECT_CONFIG.youtubeVideoId -->
             </div>
 
-            <!-- Live YouTube ID / URL Tester for Group Verification -->
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <label for="yt-test-input" class="text-[11px] font-mono font-semibold text-slate-600 shrink-0">
-                Preview YouTube ID/URL:
-              </label>
-              <input id="yt-test-input" type="text" placeholder="Paste YouTube link or 11-char ID (e.g., dQw4w9WgXcQ)" class="flex-1 text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:border-[#0E3B43]" />
-              <button type="button" onclick="previewCustomYouTube()" class="px-3 py-1.5 rounded-lg bg-[#0E3B43] hover:bg-[#165863] text-white text-xs font-semibold transition-colors shrink-0">
-                Load Video
-              </button>
-            </div>
           </div>
 
           <!-- Required 4-Part Video Outline Checklist -->
@@ -512,7 +502,7 @@
               Required Presentation Structure (In Order)
             </h4>
             <p class="text-xs text-slate-500">
-              Ensure your 10–12 minute YouTube video covers these four segments sequentially with every member speaking on camera:
+              The video covers these four segments in order, with every member speaking on camera:
             </p>
             <ol class="space-y-2.5 text-xs">
               <li class="p-3 rounded-xl bg-white border border-slate-200/90">
@@ -2474,9 +2464,9 @@ function openAuditModal(patientId) {
             </div>
             <div class="space-y-1 max-w-md">
               <div class="text-xs font-mono uppercase tracking-wider text-[#56C7BA]">YouTube Video Embed Ready</div>
-              <h4 class="text-sm sm:text-base font-bold">10–12 Minute Group Presentation Video Placeholder</h4>
+              <h4 class="text-sm sm:text-base font-bold">Group Presentation Video Placeholder</h4>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Set <code class="text-[#DDF3F0] bg-[#092A30] px-1.5 py-0.5 rounded">PROJECT_CONFIG.youtubeVideoId</code> in <code class="text-[#DDF3F0] bg-[#092A30] px-1.5 py-0.5 rounded">index.html</code> to your public or unlisted YouTube video ID before pushing to GitHub Pages, or test your link below.
+                Set <code class="text-[#DDF3F0] bg-[#092A30] px-1.5 py-0.5 rounded">PROJECT_CONFIG.youtubeVideoId</code> in <code class="text-[#DDF3F0] bg-[#092A30] px-1.5 py-0.5 rounded">index.html</code> to your public or unlisted YouTube video ID before pushing to GitHub Pages.
               </p>
             </div>
           </div>`;
@@ -2493,10 +2483,6 @@ function openAuditModal(patientId) {
         </iframe>`;
     }
 
-    function previewCustomYouTube() {
-      const inputVal = document.getElementById('yt-test-input').value;
-      renderYouTubeEmbed(inputVal);
-    }
 
     /**
      * =========================================================================
