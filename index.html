@@ -1090,7 +1090,7 @@
         { name: 'Nicdao, John Rich', contributions: 'Project lead. Started the project and laid its foundation: the initial simulator design, the patient triage queues and the patient score audit.', videoSegment: 'Part 1: Scenario & Why It Matters' },
         { name: 'Tabelona, Zander Roi', contributions: 'Redesigned the model\'s decisions and indicators (prioritization basis, training data, clinician wellbeing), built the five variable interactions, and rebalanced the weights, testing all 216 combinations.', videoSegment: 'Part 2: Model Walkthrough (Variables & Indicators)' },
         { name: 'Suarez, Michael Nico', contributions: 'Added assumptions and limitations to patient rules P1 to P6, the hypothetical-values notice and the live trade-off explanation, aligned the Home page with the model, and added the first-come, first-served service order.', videoSegment: 'Part 2: Model Walkthrough (Rules & Interactions)' },
-        { name: 'Jacinto, Robbie Gale T.', contributions: 'Managed the GitHub repository and Pages hosting, added the triage-level service order, redesigned the site\'s colours, navigation and patient portraits, led quality assurance, and edited the presentation video.', videoSegment: 'Part 3: Live Contrasting Demo' },
+        { name: 'Jacinto, Robbie Gale T.', contributions: 'Managed the GitHub repository and Pages hosting, added the triage-level service order, redesigned the site\'s colours, navigation, patient portraits and change ticker, led quality assurance, and edited the presentation video.', videoSegment: 'Part 3: Live Contrasting Demo' },
         { name: 'Calamba, Melrose', contributions: 'Created the group\'s GitHub repository.', videoSegment: 'Part 4: Ethical Insights & Limitations' }
       ]
     };
@@ -1533,12 +1533,13 @@ function renderSimulator(isFirstLoad = false, changeLabel = null) {
   [1, 2, 3].forEach(q => document.getElementById(`queue-count-${q}`).textContent = `${evaluated.filter(p => p.queue === q).length} pts`);
 
   const ops = computeOpsMetrics(evaluated, effMinutes, totals);
+  const prevOps = lastOps;
   renderOpsMetrics(ops, isFirstLoad);
 
   prevTotalsForGhost = isFirstLoad ? null : (changeLabel ? before : prevTotalsForGhost);
   renderConsequenceDashboard(totals, traces, isFirstLoad, before);
   renderDynamicExplanations(evaluated, totals, activeInteractions, movedUpNames, deferredNames);
-  if (changeLabel && !isFirstLoad) renderTicker(changeLabel, before, totals, moves, ops);
+  if (changeLabel && !isFirstLoad) renderTicker(changeLabel, before, totals, moves, ops, prevOps);
 
   evaluated.forEach(p => { previousQueues[p.id] = p.queue; previousRanks[p.id] = p.rank; });
   lastEvaluated = evaluated;
@@ -1833,15 +1834,51 @@ function flashTicker(html) {
   t.innerHTML = html;
   t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
 }
-function renderTicker(label, before, totals, moves, ops) {
+// Grouped change ticker: what changed (with Undo) · indicators before → after · ER impact · patients.
+let lastChange = null;          // { title, from, to } of the latest decision or preset change
+const undoStack = [];           // decisions + preset before each change, newest last
+function rememberForUndo() {
+  undoStack.push({ state: { ...simState }, preset: activePresetKey });
+  if (undoStack.length > 30) undoStack.shift();
+}
+function undoLastChange() {
+  const prev = undoStack.pop(); if (!prev) return;
+  const from = activePresetKey ? PRESETS[activePresetKey].name : 'Custom setup';
+  Object.assign(simState, prev.state); activePresetKey = prev.preset;
+  document.getElementById('active-preset-badge').textContent = activePresetKey ? PRESETS[activePresetKey].name : 'Custom Policy Configuration';
+  VARIABLES.forEach(v => flashVarBlock(v.key));
+  lastChange = { title: 'Undo', from, to: activePresetKey ? PRESETS[activePresetKey].name : 'previous custom setup' };
+  renderSimulator(false, 'Undo');
+}
+function renderTicker(label, before, totals, moves, ops, prevOps) {
+  const ch = lastChange || { title: label, from: '', to: '' };
   const chips = INDICATORS.map(i => ({ i, d: totals[i.key] - before[i.key] })).filter(x => x.d)
     .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
-    .map(x => `<span class="fx-chip ${x.d > 0 ? 'pos' : 'neg'}">${IND_SHORT[x.i.key]} ${x.d > 0 ? '+' : '−'}${Math.abs(x.d)}</span>`).join(' ');
-  const mv = moves.map(p => `<span class="move-pill ${p.move}">${p.name} ${p.move === 'up' ? '↑' : '↓'} Q${p.prevQ}→Q${p.queue}</span>`).join(' ');
-  flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">CHANGED</span> <strong>${label}</strong>
-    <span class="text-slate-300">|</span> ${chips || '<span class="text-slate-400">no indicator change</span>'}
-    <span class="text-slate-300">|</span> <span class="text-slate-500">avg wait <strong class="text-slate-700">${ops.avgWait} min</strong> · satisfaction <strong class="text-slate-700">${ops.sat}</strong></span>
-    <span class="text-slate-300">|</span> ${mv || '<span class="text-slate-400">no patient changed queue</span>'}`);
+    .map(x => `<span class="fx-chip ${x.d > 0 ? 'pos' : 'neg'}" title="${x.i.name}: ${before[x.i.key]} → ${totals[x.i.key]} (${x.d > 0 ? '+' : '−'}${Math.abs(x.d)})">${IND_SHORT[x.i.key]} ${before[x.i.key]} → ${totals[x.i.key]}</span>`).join('');
+  const delta = (now, was, lowerBetter, unit = '') => {
+    if (was === undefined || was === null || now === was) return '<span class="text-slate-400 font-mono">no change</span>';
+    const d = now - was, good = (d < 0) === lowerBetter;
+    return `<span class="font-mono font-bold ${good ? 'text-emerald-700' : 'text-rose-700'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}${unit}</span>`;
+  };
+  const mv = moves.map(p => `<span class="move-pill ${p.move}">${p.name} ${p.move === 'up' ? '↑' : '↓'} Q${p.prevQ}→Q${p.queue}</span>`).join('');
+  const lab = t => `<div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">${t}</div>`;
+  flashTicker(`<div class="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.2fr_1.8fr_1fr_1.3fr] gap-y-2 text-xs">
+    <div class="pr-3 min-w-0">${lab(ch.title === 'Undo' ? 'You undid a change' : 'You changed')}
+      <div class="font-semibold text-[#0E3B43] leading-snug">${ch.title === 'Undo' ? 'Back to ' + ch.to : ch.title}</div>
+      ${ch.title !== 'Undo' && ch.from ? `<div class="text-slate-600 leading-snug">${ch.from} → ${ch.to}</div>` : ''}
+      ${undoStack.length ? `<button type="button" onclick="undoLastChange()" class="q-btn mt-1.5 bg-white text-[#0E3B43] border border-slate-300 hover:bg-slate-50">↶ Undo</button>` : ''}
+    </div>
+    <div class="sm:pl-3 sm:border-l border-slate-200 min-w-0">${lab('Indicators')}
+      <div class="flex flex-wrap gap-1">${chips || '<span class="text-slate-500">No indicator changed</span>'}</div>
+    </div>
+    <div class="xl:pl-3 xl:border-l border-slate-200 min-w-0">${lab('ER impact')}
+      <div class="leading-relaxed">Avg wait <strong class="text-slate-800">${ops.avgWait} min</strong> ${delta(ops.avgWait, prevOps && prevOps.avgWait, true, ' min')}</div>
+      <div class="leading-relaxed">Satisfaction <strong class="text-slate-800">${ops.sat}</strong> ${delta(ops.sat, prevOps && prevOps.sat, false)}</div>
+    </div>
+    <div class="sm:pl-3 sm:border-l border-slate-200 min-w-0">${lab('Patients')}
+      <div class="flex flex-wrap gap-1">${mv || '<span class="text-slate-500">No one changed queue</span>'}</div>
+    </div>
+  </div>`);
 }
 
 // ---------- Consequence dashboard: radar / bars + compact list ----------
@@ -2300,6 +2337,9 @@ function openAuditModal(patientId) {
     function applyPreset(presetKey) {
       const preset = PRESETS[presetKey];
       if (!preset) return;
+      const fromName = activePresetKey ? PRESETS[activePresetKey].name : 'Custom setup';
+      rememberForUndo();
+      lastChange = { title: 'Preset', from: fromName, to: preset.name };
       Object.assign(simState, preset.config);
       activePresetKey = presetKey;
       document.getElementById('active-preset-badge').textContent = preset.name;
@@ -2343,6 +2383,9 @@ function openAuditModal(patientId) {
       const val = btn.getAttribute('data-val');
       btn.addEventListener('click', () => {
         if (simState[v] === val) return;
+        const varDef0 = VARIABLES.find(x => x.key === v);
+        rememberForUndo();
+        lastChange = { title: varDef0.label.split('· ')[1], from: optionName(v, simState[v]), to: optionName(v, val) };
         simState[v] = val;
         activePresetKey = null;
         document.getElementById('active-preset-badge').textContent = 'Custom Policy Configuration';
