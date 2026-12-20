@@ -960,7 +960,6 @@
               <tr class="border-b-2 border-slate-200 bg-[#0E3B43] text-white font-mono">
                 <th class="py-3 px-3 rounded-tl-lg">#</th>
                 <th class="py-3 px-3">Member Full Name</th>
-                <th class="py-3 px-3">Primary Role</th>
                 <th class="py-3 px-3">Specific Project Contributions</th>
                 <th class="py-3 px-3 rounded-tr-lg">Video Segment</th>
               </tr>
@@ -1081,42 +1080,18 @@
      * Both Page 1 (Home) and Page 4 (Contributions) update automatically.
      */
     const PROJECT_CONFIG = {
-      groupName: 'Group [Insert Group Number / Name] — HealthTech Ethics Collective',
+      groupName: 'Byte the Truth',
       courseInfo: 'IS 201 · Computer Ethics (Final Group Project)',
       submissionDate: 'December 20, 2026',
       // Replace with your 11-character YouTube video ID (e.g., 'dQw4w9WgXcQ') once uploaded:
       youtubeVideoId: 'REPLACE_WITH_YOUR_YOUTUBE_VIDEO_ID',
+      // Listed in presentation order. Fill in each member's specific contributions.
       members: [
-        {
-          name: 'Member 1 [Surname, First Name M.I.]',
-          role: 'Project Lead & Normative Ethics Analyst',
-          contributions: 'Scenario framing, stakeholder analysis, prioritization-basis rules, and literature verification.',
-          videoSegment: 'Part 1: Scenario & Why It Matters'
-        },
-        {
-          name: 'Member 2 [Surname, First Name M.I.]',
-          role: 'Algorithmic Fairness & Justice Researcher',
-          contributions: 'Training-data and bias-audit rules, Obermeyer et al. (2019) cost-proxy rule, and patient attribute calibration.',
-          videoSegment: 'Part 2: Model Walkthrough & Interactions'
-        },
-        {
-          name: 'Member 3 [Surname, First Name M.I.]',
-          role: 'Data Privacy & Legal Compliance Specialist',
-          contributions: 'Philippine Data Privacy Act (RA 10173) analysis, Minimal Vitals vs. Full EHR rules, and Privacy × Infrastructure interaction.',
-          videoSegment: 'Part 3: Live Contrasting Simulator Demo'
-        },
-        {
-          name: 'Member 4 [Surname, First Name M.I.]',
-          role: 'Lead Web Developer & UI/UX Designer',
-          contributions: 'Standalone HTML/CSS/JS simulator architecture, 4-page hash routing, inline SVG character portraits, and GitHub Pages deployment.',
-          videoSegment: 'Part 3 & 4: Demo & Technical Limitations'
-        },
-        {
-          name: 'Member 5 [Surname, First Name M.I.] (Optional)',
-          role: 'Quality Assurance & Video Production Lead',
-          contributions: 'Boundary testing across all 216 decision combinations, model limitation audit, APA 7th bibliography, and video editing.',
-          videoSegment: 'Part 4: Ethical Insights & Synthesis'
-        }
+        { name: 'Nicdao, John Rich', contributions: 'Contributions to be added.', videoSegment: 'Part 1: Scenario & Why It Matters' },
+        { name: 'Tabelona, Zander Roi', contributions: 'Contributions to be added.', videoSegment: 'Part 2: Model Walkthrough (Variables & Indicators)' },
+        { name: 'Suarez, Michael Nico', contributions: 'Contributions to be added.', videoSegment: 'Part 2: Model Walkthrough (Rules & Interactions)' },
+        { name: 'Jacinto, Robbie Gale T.', contributions: 'Contributions to be added.', videoSegment: 'Part 3: Live Contrasting Demo' },
+        { name: 'Calamba, Melrose', contributions: 'Contributions to be added.', videoSegment: 'Part 4: Ethical Insights & Limitations' }
       ]
     };
 // ===== MODEL DEFINITION (single source of truth for Simulator AND Page 3) =====
@@ -2399,7 +2374,6 @@ function openAuditModal(patientId) {
           <div>
             <span class="text-[10px] font-mono font-bold text-[#1B6E66] uppercase">Member 0${idx + 1}</span>
             <h4 class="text-xs sm:text-sm font-bold text-[#0E3B43] mt-1 leading-snug">${m.name}</h4>
-            <p class="text-[11px] font-medium text-slate-500 mt-1">${m.role}</p>
           </div>
           <div class="mt-3 pt-2 border-t border-slate-200/70 text-[10px] font-mono text-slate-600">
             ${m.videoSegment}
@@ -2413,7 +2387,6 @@ function openAuditModal(patientId) {
         <tr>
           <td class="py-3 px-3 font-mono font-bold text-[#0E3B43]">0${idx + 1}</td>
           <td class="py-3 px-3 font-bold text-[#0E3B43]">${m.name}</td>
-          <td class="py-3 px-3 font-medium text-slate-700">${m.role}</td>
           <td class="py-3 px-3 text-slate-600 leading-relaxed">${m.contributions}</td>
           <td class="py-3 px-3 font-mono text-[11px] text-slate-700">${m.videoSegment}</td>
         </tr>
