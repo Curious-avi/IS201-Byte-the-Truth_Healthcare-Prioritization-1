@@ -950,7 +950,7 @@
           </span>
           <h2 class="text-lg sm:text-xl font-bold text-[#0E3B43] mt-2">Member Contributions ("Who Did What")</h2>
           <p class="text-xs text-slate-500 mt-1">
-            Populated from <code>PROJECT_CONFIG.members</code>. Every participating member contributed to the research, modeling, website verification, and 10–12 minute video presentation.
+            Each member's specific contributions to the project and their part in the presentation video.
           </p>
         </div>
 
@@ -1087,11 +1087,11 @@
       youtubeVideoId: 'REPLACE_WITH_YOUR_YOUTUBE_VIDEO_ID',
       // Listed in presentation order. Fill in each member's specific contributions.
       members: [
-        { name: 'Nicdao, John Rich', contributions: 'Contributions to be added.', videoSegment: 'Part 1: Scenario & Why It Matters' },
-        { name: 'Tabelona, Zander Roi', contributions: 'Contributions to be added.', videoSegment: 'Part 2: Model Walkthrough (Variables & Indicators)' },
-        { name: 'Suarez, Michael Nico', contributions: 'Contributions to be added.', videoSegment: 'Part 2: Model Walkthrough (Rules & Interactions)' },
-        { name: 'Jacinto, Robbie Gale T.', contributions: 'Contributions to be added.', videoSegment: 'Part 3: Live Contrasting Demo' },
-        { name: 'Calamba, Melrose', contributions: 'Contributions to be added.', videoSegment: 'Part 4: Ethical Insights & Limitations' }
+        { name: 'Nicdao, John Rich', contributions: 'Project lead. Started the project and laid its foundation: the initial simulator design, the patient triage queues and the patient score audit.', videoSegment: 'Part 1: Scenario & Why It Matters' },
+        { name: 'Tabelona, Zander Roi', contributions: 'Redesigned the model: replaced the ethical-framework decision with prioritization basis, added the training-data decision and the clinician wellbeing indicator, built the five variable interactions, moved patient scores onto shared attribute-based rules, rebalanced the weights and tested all 216 combinations, and made Page 3 generate from the same rule data as the simulator.', videoSegment: 'Part 2: Model Walkthrough (Variables & Indicators)' },
+        { name: 'Suarez, Michael Nico', contributions: 'Strengthened the model\'s transparency: added assumptions and limitations to patient rules P1 to P6, rewrote the trade-off explanation to name the decision behind the weakest indicator, added the hypothetical-values notice to the simulator, aligned the Home page overview and stakeholder cards with the model, and added the first-come, first-served service order.', videoSegment: 'Part 2: Model Walkthrough (Rules & Interactions)' },
+        { name: 'Jacinto, Robbie Gale T.', contributions: 'Added the triage-level-then-arrival service order, redesigned the site\'s colours, navigation and patient portraits, set up GitHub Pages hosting, edited the presentation video, and led quality assurance.', videoSegment: 'Part 3: Live Contrasting Demo' },
+        { name: 'Calamba, Melrose', contributions: 'Created the group\'s GitHub repository.', videoSegment: 'Part 4: Ethical Insights & Limitations' }
       ]
     };
 // ===== MODEL DEFINITION (single source of truth for Simulator AND Page 3) =====
