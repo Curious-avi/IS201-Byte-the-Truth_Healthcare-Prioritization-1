@@ -1838,47 +1838,50 @@ function flashTicker(html) {
 let lastChange = null;          // { title, from, to } of the latest decision or preset change
 const undoStack = [];           // decisions + preset before each change, newest last
 function rememberForUndo() {
-  undoStack.push({ state: { ...simState }, preset: activePresetKey });
+  undoStack.push({ state: { ...simState }, preset: activePresetKey, order: serviceOrder });
   if (undoStack.length > 30) undoStack.shift();
 }
 function undoLastChange() {
   const prev = undoStack.pop(); if (!prev) return;
   const from = activePresetKey ? PRESETS[activePresetKey].name : 'Custom setup';
+  const orderChanged = prev.order && prev.order !== serviceOrder;
   Object.assign(simState, prev.state); activePresetKey = prev.preset;
+  if (orderChanged) { serviceOrder = prev.order; syncServiceOrderUI(); lastChange = { title: 'Undo', from, to: ORDER_LABEL[serviceOrder] }; renderSimulator(false, 'Undo'); return; }
   document.getElementById('active-preset-badge').textContent = activePresetKey ? PRESETS[activePresetKey].name : 'Custom Policy Configuration';
   VARIABLES.forEach(v => flashVarBlock(v.key));
   lastChange = { title: 'Undo', from, to: activePresetKey ? PRESETS[activePresetKey].name : 'previous custom setup' };
   renderSimulator(false, 'Undo');
 }
+const tkLab = t => `<div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">${t}</div>`;
+const tkDelta = (now, was, lowerBetter, unit = '') => {
+  if (was === undefined || was === null || now === was) return '<span class="text-slate-400 font-mono">no change</span>';
+  const d = now - was, good = (d < 0) === lowerBetter;
+  return `<span class="font-mono font-bold ${good ? 'text-emerald-700' : 'text-rose-700'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}${unit}</span>`;
+};
+function tickerGrid(changedLabel, changedHtml, indHtml, erHtml, patHtml) {
+  return `<div class="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.2fr_1.8fr_1fr_1.3fr] gap-y-2 text-xs">
+    <div class="pr-3 min-w-0">${tkLab(changedLabel)}${changedHtml}
+      ${undoStack.length ? `<button type="button" onclick="undoLastChange()" class="q-btn mt-1.5 bg-white text-[#0E3B43] border border-slate-300 hover:bg-slate-50">↶ Undo</button>` : ''}
+    </div>
+    <div class="sm:pl-3 sm:border-l border-slate-200 min-w-0">${tkLab('Indicators')}<div class="flex flex-wrap gap-1">${indHtml}</div></div>
+    <div class="xl:pl-3 xl:border-l border-slate-200 min-w-0">${tkLab('ER impact')}${erHtml}</div>
+    <div class="sm:pl-3 sm:border-l border-slate-200 min-w-0">${tkLab('Patients')}<div class="flex flex-wrap gap-1">${patHtml}</div></div>
+  </div>`;
+}
 function renderTicker(label, before, totals, moves, ops, prevOps) {
   const ch = lastChange || { title: label, from: '', to: '' };
+  const undo = ch.title === 'Undo';
   const chips = INDICATORS.map(i => ({ i, d: totals[i.key] - before[i.key] })).filter(x => x.d)
     .sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
     .map(x => `<span class="fx-chip ${x.d > 0 ? 'pos' : 'neg'}" title="${x.i.name}: ${before[x.i.key]} → ${totals[x.i.key]} (${x.d > 0 ? '+' : '−'}${Math.abs(x.d)})">${IND_SHORT[x.i.key]} ${before[x.i.key]} → ${totals[x.i.key]}</span>`).join('');
-  const delta = (now, was, lowerBetter, unit = '') => {
-    if (was === undefined || was === null || now === was) return '<span class="text-slate-400 font-mono">no change</span>';
-    const d = now - was, good = (d < 0) === lowerBetter;
-    return `<span class="font-mono font-bold ${good ? 'text-emerald-700' : 'text-rose-700'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}${unit}</span>`;
-  };
   const mv = moves.map(p => `<span class="move-pill ${p.move}">${p.name} ${p.move === 'up' ? '↑' : '↓'} Q${p.prevQ}→Q${p.queue}</span>`).join('');
-  const lab = t => `<div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-500 mb-1">${t}</div>`;
-  flashTicker(`<div class="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-[1.2fr_1.8fr_1fr_1.3fr] gap-y-2 text-xs">
-    <div class="pr-3 min-w-0">${lab(ch.title === 'Undo' ? 'You undid a change' : 'You changed')}
-      <div class="font-semibold text-[#0E3B43] leading-snug">${ch.title === 'Undo' ? 'Back to ' + ch.to : ch.title}</div>
-      ${ch.title !== 'Undo' && ch.from ? `<div class="text-slate-600 leading-snug">${ch.from} → ${ch.to}</div>` : ''}
-      ${undoStack.length ? `<button type="button" onclick="undoLastChange()" class="q-btn mt-1.5 bg-white text-[#0E3B43] border border-slate-300 hover:bg-slate-50">↶ Undo</button>` : ''}
-    </div>
-    <div class="sm:pl-3 sm:border-l border-slate-200 min-w-0">${lab('Indicators')}
-      <div class="flex flex-wrap gap-1">${chips || '<span class="text-slate-500">No indicator changed</span>'}</div>
-    </div>
-    <div class="xl:pl-3 xl:border-l border-slate-200 min-w-0">${lab('ER impact')}
-      <div class="leading-relaxed">Avg wait <strong class="text-slate-800">${ops.avgWait} min</strong> ${delta(ops.avgWait, prevOps && prevOps.avgWait, true, ' min')}</div>
-      <div class="leading-relaxed">Satisfaction <strong class="text-slate-800">${ops.sat}</strong> ${delta(ops.sat, prevOps && prevOps.sat, false)}</div>
-    </div>
-    <div class="sm:pl-3 sm:border-l border-slate-200 min-w-0">${lab('Patients')}
-      <div class="flex flex-wrap gap-1">${mv || '<span class="text-slate-500">No one changed queue</span>'}</div>
-    </div>
-  </div>`);
+  flashTicker(tickerGrid(undo ? 'You undid a change' : 'You changed',
+    `<div class="font-semibold text-[#0E3B43] leading-snug">${undo ? 'Back to ' + ch.to : ch.title}</div>
+     ${!undo && ch.from ? `<div class="text-slate-600 leading-snug">${ch.from} → ${ch.to}</div>` : ''}`,
+    chips || '<span class="text-slate-500">No indicator changed</span>',
+    `<div class="leading-relaxed">Avg wait <strong class="text-slate-800">${ops.avgWait} min</strong> ${tkDelta(ops.avgWait, prevOps && prevOps.avgWait, true, ' min')}</div>
+     <div class="leading-relaxed">Satisfaction <strong class="text-slate-800">${ops.sat}</strong> ${tkDelta(ops.sat, prevOps && prevOps.sat, false)}</div>`,
+    mv || '<span class="text-slate-500">No one changed queue</span>'));
 }
 
 // ---------- Consequence dashboard: radar / bars + compact list ----------
@@ -2348,17 +2351,25 @@ function openAuditModal(patientId) {
     }
     function setServiceOrder(order) {
       if (order === serviceOrder) return;
-      const beforeAvg = lastOps ? lastOps.q1Avg : null;
-      const beforeBreach = lastOps ? lastOps.q1Breach : 0;
+      const prev = lastOps ? { ...lastOps } : null;
+      const prevRank = Object.fromEntries(lastEvaluated.map(p => [p.id, p.rank]));
+      const fromOrder = serviceOrder;
+      rememberForUndo();
       serviceOrder = order;
       syncServiceOrderUI();
       renderSimulator(false);
-      const shifted = lastEvaluated.filter(p => p.rank !== p.priRank)
-        .map(p => `<span class="move-pill ${p.rank < p.priRank ? 'up' : 'down'}">${p.name} #${p.priRank}→#${p.rank}</span>`).join(' ');
-      flashTicker(`<span class="font-mono font-bold text-[#0E3B43]">ORDER</span> <strong>Service order → ${ORDER_LABEL[order]}</strong>
-        <span class="text-slate-300">|</span> <span class="text-slate-500">no score or indicator changes</span>
-        <span class="text-slate-300">|</span> <span class="text-slate-500">Q1 past ${OPS.q1TargetMin}-min target <strong class="text-slate-700">${beforeBreach} → ${lastOps.q1Breach}</strong> · Q1 avg wait <strong class="text-slate-700">${beforeAvg ?? '–'} → ${lastOps.q1Avg} min</strong> · satisfaction <strong class="text-slate-700">${lastOps.sat}</strong></span>
-        ${order !== 'priority' && shifted ? `<span class="text-slate-300">|</span> <span class="text-slate-500">vs AI priority:</span> ${shifted}` : ''}`);
+      const shifted = lastEvaluated.filter(p => prevRank[p.id] && prevRank[p.id] !== p.rank)
+        .sort((a, b) => a.rank - b.rank)
+        .map(p => `<span class="move-pill ${p.rank < prevRank[p.id] ? 'up' : 'down'}">${p.name} ${p.rank < prevRank[p.id] ? '↑' : '↓'} #${prevRank[p.id]}→#${p.rank}</span>`).join('');
+      const o = lastOps;
+      flashTicker(tickerGrid('You changed',
+        `<div class="font-semibold text-[#0E3B43] leading-snug">Service order</div>
+         <div class="text-slate-600 leading-snug">${ORDER_LABEL[fromOrder]} → ${ORDER_LABEL[order]}</div>`,
+        '<span class="text-slate-500">No indicator changed. Scores stay the same; only the order of treatment changes.</span>',
+        `<div class="leading-relaxed">Q1 past ${OPS.q1TargetMin}-min target <strong class="text-slate-800">${o.q1Breach}</strong> ${tkDelta(o.q1Breach, prev && prev.q1Breach, true)}</div>
+         <div class="leading-relaxed">Q1 avg wait <strong class="text-slate-800">${o.q1Avg} min</strong> ${tkDelta(o.q1Avg, prev && prev.q1Avg, true, ' min')}</div>
+         <div class="leading-relaxed">Satisfaction <strong class="text-slate-800">${o.sat}</strong> ${tkDelta(o.sat, prev && prev.sat, false)}</div>`,
+        shifted || '<span class="text-slate-500">No one changed place in line</span>'));
     }
     function syncServiceOrderUI() {
       const isFifo = serviceOrder === 'fifo';
