@@ -764,7 +764,7 @@
           <h3 class="text-lg font-bold text-[#0E3B43]">2. Decision Rules (IF option chosen THEN indicators change BECAUSE …)</h3>
           <p class="text-xs text-slate-500 mt-0.5">One row per option. Columns show the change to each of the 6 indicators, followed by the reasoning, evidence, course concepts and rule-specific assumption.</p>
         </div>
-        <table class="w-full text-left border-collapse text-xs min-w-[1250px]">
+        <table class="w-full text-left border-collapse text-xs min-w-[1700px]">
           <thead id="main-effects-head"></thead>
           <tbody id="main-effects-body" class="divide-y divide-slate-200"></tbody>
         </table>
@@ -960,7 +960,7 @@
               <tr class="border-b-2 border-slate-200 bg-[#0E3B43] text-white font-mono">
                 <th class="py-3 px-3 rounded-tl-lg">#</th>
                 <th class="py-3 px-3">Member Full Name</th>
-                <th class="py-3 px-3">Specific Project Contributions</th>
+                <th class="py-3 px-3 w-[55%]">Specific Project Contributions</th>
                 <th class="py-3 px-3 rounded-tr-lg">Video Segment</th>
               </tr>
             </thead>
@@ -2085,8 +2085,8 @@ function weightBasis(fx) {
 }
 function renderModelPage() {
   document.getElementById('main-effects-head').innerHTML = `<tr class="bg-[#0E3B43] text-white font-mono">
-      <th class="py-3 px-3">Variable / Option</th>${INDICATORS.map(i => `<th class="py-3 px-2 text-center">${i.name.split(' ')[0]}</th>`).join('')}
-      <th class="py-3 px-3">BECAUSE (reasoning)</th><th class="py-3 px-3">Evidence</th><th class="py-3 px-3">Course concepts</th><th class="py-3 px-3">Weight tier</th><th class="py-3 px-3">Assumption</th></tr>`;
+      <th class="py-3 px-3 min-w-[170px]">Variable / Option</th>${INDICATORS.map(i => `<th class="py-3 px-2 text-center">${i.name.split(' ')[0]}</th>`).join('')}
+      <th class="py-3 px-3 min-w-[360px]">BECAUSE (reasoning)</th><th class="py-3 px-3 min-w-[180px]">Evidence</th><th class="py-3 px-3 min-w-[170px]">Course concepts</th><th class="py-3 px-3">Weight tier</th><th class="py-3 px-3 min-w-[240px]">Assumption</th></tr>`;
   document.getElementById('main-effects-body').innerHTML = MAIN_EFFECTS.map((r, idx) => {
     const v = VARIABLES.find(x => x.key === r.v);
     const first = idx === 0 || MAIN_EFFECTS[idx - 1].v !== r.v;
@@ -2094,7 +2094,7 @@ function renderModelPage() {
       <td class="py-2.5 px-3 align-top">${first ? `<div class="text-[10px] font-mono text-slate-400 uppercase">${v.label.replace('Variable ', 'V')}</div>` : ''}<div class="font-semibold text-[#0E3B43]">${optionName(r.v, r.o)}</div></td>
       ${INDICATORS.map(i => fxCell(r.fx[i.key] || 0)).join('')}
       <td class="py-2.5 px-3 text-slate-600 align-top">${r.because}</td>
-      <td class="py-2.5 px-3 text-slate-600 align-top whitespace-nowrap">${r.source}</td>
+      <td class="py-2.5 px-3 text-slate-600 align-top">${r.source}</td>
       <td class="py-2.5 px-3 text-slate-600 align-top">${r.concept}</td>
       <td class="py-2.5 px-3 text-slate-600 align-top whitespace-nowrap">${weightBasis(r.fx)}</td>
       <td class="py-2.5 px-3 text-slate-500 italic align-top">${r.assumption}</td></tr>`;
@@ -2386,7 +2386,7 @@ function openAuditModal(patientId) {
       contribBody.innerHTML = PROJECT_CONFIG.members.map((m, idx) => `
         <tr>
           <td class="py-3 px-3 font-mono font-bold text-[#0E3B43]">0${idx + 1}</td>
-          <td class="py-3 px-3 font-bold text-[#0E3B43]">${m.name}</td>
+          <td class="py-3 px-3 font-bold text-[#0E3B43] whitespace-nowrap">${m.name}</td>
           <td class="py-3 px-3 text-slate-600 leading-relaxed">${m.contributions}</td>
           <td class="py-3 px-3 font-mono text-[11px] text-slate-700">${m.videoSegment}</td>
         </tr>
